@@ -22,7 +22,7 @@ public sealed partial class ProductFeedCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ProductFeedCreateData>> Execute(ProductFeedCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ProductFeedCreate($input: ProductFeedInput) { productFeedCreate(input: $input) { productFeed { country id language status } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation ProductFeedCreate($input: ProductFeedInput) { productFeedCreate(input: $input) { productFeed { country createdAt id language status } userErrors { code field message } } }";
         return _graphQlClient.Execute<ProductFeedCreateData>(gqlQuery, request, cancellationToken);
     }
 

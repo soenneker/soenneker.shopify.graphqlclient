@@ -22,7 +22,7 @@ public sealed partial class SegmentUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<SegmentUpdateData>> Execute(SegmentUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation SegmentUpdate($id: ID!, $name: String, $query: String) { segmentUpdate(id: $id, name: $name, query: $query) { segment { creationDate id lastEditDate name query } userErrors { field message } } }";
+        const string gqlQuery = @"mutation SegmentUpdate($id: ID!, $name: String, $query: String) { segmentUpdate(id: $id, name: $name, query: $query) { segment { createdAt creationDate id lastEditDate name query } userErrors { field message } } }";
         return _graphQlClient.Execute<SegmentUpdateData>(gqlQuery, request, cancellationToken);
     }
 

@@ -18,6 +18,13 @@ public sealed partial class Image : HasMetafields, HasPublishedTranslations
     public string? AltText { get; init; }
 
     /// <summary>
+    /// The date and time when the image was created.
+    /// Returns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset? CreatedAt { get; init; }
+
+    /// <summary>
     /// The original height of the image in pixels. Returns `null` if the image isn't hosted by Shopify.
     /// </summary>
     [JsonPropertyName("height")]

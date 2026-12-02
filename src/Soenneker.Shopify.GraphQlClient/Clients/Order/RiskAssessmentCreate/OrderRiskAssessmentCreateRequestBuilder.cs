@@ -22,7 +22,7 @@ public sealed partial class OrderRiskAssessmentCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<OrderRiskAssessmentCreateData>> Execute(OrderRiskAssessmentCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation OrderRiskAssessmentCreate($orderRiskAssessmentInput: OrderRiskAssessmentCreateInput!) { orderRiskAssessmentCreate(orderRiskAssessmentInput: $orderRiskAssessmentInput) { orderRiskAssessment { facts { description sentiment } provider { apiKey appStoreAppUrl appStoreDeveloperUrl description developerName developerType developerUrl embedded features handle id installUrl isPostPurchaseAppInUse launchUrl previouslyInstalled pricingDetails pricingDetailsSummary privacyPolicyUrl publicCategory published shopifyDeveloped title uninstallMessage uninstallUrl webhookApiVersion } riskLevel } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation OrderRiskAssessmentCreate($orderRiskAssessmentInput: OrderRiskAssessmentCreateInput!) { orderRiskAssessmentCreate(orderRiskAssessmentInput: $orderRiskAssessmentInput) { orderRiskAssessment { facts { description sentiment } provider { apiKey appStoreAppUrl appStoreDeveloperUrl createdAt description developerName developerType developerUrl embedded features handle id installUrl isPostPurchaseAppInUse launchUrl previouslyInstalled pricingDetails pricingDetailsSummary privacyPolicyUrl publicCategory published shopifyDeveloped title uninstallMessage uninstallUrl webhookApiVersion } riskLevel } userErrors { code field message } } }";
         return _graphQlClient.Execute<OrderRiskAssessmentCreateData>(gqlQuery, request, cancellationToken);
     }
 

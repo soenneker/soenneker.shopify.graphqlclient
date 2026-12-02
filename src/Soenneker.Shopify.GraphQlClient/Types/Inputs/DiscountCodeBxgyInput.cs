@@ -49,7 +49,7 @@ public sealed partial class DiscountCodeBxgyInput
     public DateTimeOffset? EndsAt { get; init; }
 
     /// <summary>
-    /// Whether a customer can only use the discount once.
+    /// Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
     /// </summary>
     [JsonPropertyName("appliesOncePerCustomer")]
     public bool? AppliesOncePerCustomer { get; init; }

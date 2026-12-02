@@ -8,34 +8,14 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryTransferCreateUserErrorCode
 {
     /// <summary>
-    /// The transfer was not found.
+    /// Bundled items cannot be used for this operation.
     /// </summary>
-    TRANSFERNOTFOUND,
+    BUNDLEDITEM,
 
     /// <summary>
-    /// The location selected can't be found.
+    /// A single item can't be listed twice.
     /// </summary>
-    LOCATIONNOTFOUND,
-
-    /// <summary>
-    /// The location selected is not active.
-    /// </summary>
-    LOCATIONNOTACTIVE,
-
-    /// <summary>
-    /// The origin location cannot be the same as the destination location.
-    /// </summary>
-    TRANSFERORIGINCANNOTBETHESAMEASDESTINATION,
-
-    /// <summary>
-    /// The tag exceeds the maximum length.
-    /// </summary>
-    TAGEXCEEDSMAXLENGTH,
-
-    /// <summary>
-    /// One or more tags are not valid.
-    /// </summary>
-    INVALIDTAG,
+    DUPLICATEITEM,
 
     /// <summary>
     /// This request is currently in progress, please try again.
@@ -43,29 +23,14 @@ public enum InventoryTransferCreateUserErrorCode
     IDEMPOTENCYCONCURRENTREQUEST,
 
     /// <summary>
-    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
-    /// </summary>
-    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
-
-    /// <summary>
     /// The same idempotency key cannot be used with different operation parameters.
     /// </summary>
     IDEMPOTENCYKEYPARAMETERMISMATCH,
 
     /// <summary>
-    /// Bundled items cannot be used for this operation.
+    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
     /// </summary>
-    BUNDLEDITEM,
-
-    /// <summary>
-    /// The item does not track inventory.
-    /// </summary>
-    UNTRACKEDITEM,
-
-    /// <summary>
-    /// The item was not found.
-    /// </summary>
-    ITEMNOTFOUND,
+    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
 
     /// <summary>
     /// The quantity is invalid.
@@ -73,9 +38,44 @@ public enum InventoryTransferCreateUserErrorCode
     INVALIDQUANTITY,
 
     /// <summary>
-    /// A single item can't be listed twice.
+    /// One or more tags are not valid.
     /// </summary>
-    DUPLICATEITEM,
+    INVALIDTAG,
+
+    /// <summary>
+    /// The item was not found.
+    /// </summary>
+    ITEMNOTFOUND,
+
+    /// <summary>
+    /// The location selected is not active.
+    /// </summary>
+    LOCATIONNOTACTIVE,
+
+    /// <summary>
+    /// The location selected can't be found.
+    /// </summary>
+    LOCATIONNOTFOUND,
+
+    /// <summary>
+    /// The tag exceeds the maximum length.
+    /// </summary>
+    TAGEXCEEDSMAXLENGTH,
+
+    /// <summary>
+    /// The transfer was not found.
+    /// </summary>
+    TRANSFERNOTFOUND,
+
+    /// <summary>
+    /// The origin location cannot be the same as the destination location.
+    /// </summary>
+    TRANSFERORIGINCANNOTBETHESAMEASDESTINATION,
+
+    /// <summary>
+    /// The item does not track inventory.
+    /// </summary>
+    UNTRACKEDITEM,
 
     /// <summary>
     /// The item is not stocked at the intended location.

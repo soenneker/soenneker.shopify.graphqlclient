@@ -17,6 +17,12 @@ public sealed partial class ShopifyPaymentsDispute : LegacyInteroperability, Nod
     public MoneyV2 Amount { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the dispute was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The evidence associated with the dispute.
     /// </summary>
     [JsonPropertyName("disputeEvidence")]

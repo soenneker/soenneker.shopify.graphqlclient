@@ -184,7 +184,9 @@ public sealed partial class QueryRoot
     public List<MarketRegion> AvailableBackupRegions { get; init; } = [];
 
     /// <summary>
-    /// Returns a list of activated carrier services and associated shop locations that support them.
+    /// Returns the carrier services that are active at checkout, with the shop locations that support each one. The list includes carriers that Shopify provides, carrier accounts that the merchant connected, and carrier services that apps registered.
+    /// 
+    /// To list app carrier services, including inactive ones, use the [`carrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/carrierServices) query.
     /// </summary>
     [JsonPropertyName("availableCarrierServices")]
     public List<DeliveryCarrierServiceAndLocations> AvailableCarrierServices { get; init; } = [];
@@ -256,7 +258,9 @@ public sealed partial class QueryRoot
     public DeliveryCarrierService? CarrierService { get; init; }
 
     /// <summary>
-    /// A paginated list of carrier services configured for the shop. Carrier services provide real-time shipping rates from external providers like FedEx, UPS, or custom shipping solutions. Use the `query` parameter to filter results by attributes such as active status.
+    /// A paginated list of the carrier services that apps registered on the shop with the [`carrierServiceCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/carrierServiceCreate) mutation, whether they're active or not. Use the `query` argument to filter results by attributes such as active status.
+    /// 
+    /// To get the carrier services that are active at checkout and the locations that support each one, use the [`availableCarrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/availableCarrierServices) query. That query also includes carriers that Shopify provides and carrier accounts that the merchant connected.
     /// </summary>
     [JsonPropertyName("carrierServices")]
     public DeliveryCarrierServiceConnection CarrierServices { get; init; } = null!;
@@ -274,7 +278,7 @@ public sealed partial class QueryRoot
     public CartTransformConnection CartTransforms { get; init; } = null!;
 
     /// <summary>
-    /// Returns a `CashTrackingSession` resource by ID.
+    /// Returns a `CashTrackingSession` resource by ID. Returns `null` if the session's location doesn't have a POS Pro subscription.
     /// </summary>
     [JsonPropertyName("cashTrackingSession")]
     public CashTrackingSession? CashTrackingSession { get; init; }
@@ -340,7 +344,7 @@ public sealed partial class QueryRoot
     public Channel? Channel { get; init; }
 
     /// <summary>
-    /// The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system.
+    /// The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned, unless the application has the `read_all_channels` access scope. With that scope, channels that other applications established are returned too. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system.
     /// </summary>
     [JsonPropertyName("channels")]
     public ChannelConnection Channels { get; init; } = null!;
@@ -524,7 +528,9 @@ public sealed partial class QueryRoot
     public CompanyContact? CompanyContact { get; init; }
 
     /// <summary>
-    /// Returns a `CompanyContactRole` resource by ID.
+    /// Returns a `CompanyContactRole` resource by ID. Each company has its own set of roles, so the ID for a role such as
+    /// "Ordering only" is different in each company. To get the IDs and names of a company's roles, query the company's
+    /// [`contactRoles`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company#field-Company.fields.contactRoles) field.
     /// </summary>
     [JsonPropertyName("companyContactRole")]
     public CompanyContactRole? CompanyContactRole { get; init; }

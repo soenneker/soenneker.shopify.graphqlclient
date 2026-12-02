@@ -17,6 +17,12 @@ public sealed partial class GiftCardDebitTransaction : GiftCardTransaction, HasM
     public MoneyV2 Amount { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the gift card transaction was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The gift card that the transaction belongs to.
     /// </summary>
     [JsonPropertyName("giftCard")]

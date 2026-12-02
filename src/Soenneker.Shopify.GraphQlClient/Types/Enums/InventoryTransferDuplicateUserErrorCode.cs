@@ -8,14 +8,14 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryTransferDuplicateUserErrorCode
 {
     /// <summary>
-    /// The transfer was not found.
-    /// </summary>
-    TRANSFERNOTFOUND,
-
-    /// <summary>
     /// This request is currently in progress, please try again.
     /// </summary>
     IDEMPOTENCYCONCURRENTREQUEST,
+
+    /// <summary>
+    /// The same idempotency key cannot be used with different operation parameters.
+    /// </summary>
+    IDEMPOTENCYKEYPARAMETERMISMATCH,
 
     /// <summary>
     /// A previous request with this idempotency key failed. Retry with a new idempotency key.
@@ -23,9 +23,9 @@ public enum InventoryTransferDuplicateUserErrorCode
     IDEMPOTENCYPREVIOUSATTEMPTFAILED,
 
     /// <summary>
-    /// The same idempotency key cannot be used with different operation parameters.
+    /// The transfer was not found.
     /// </summary>
-    IDEMPOTENCYKEYPARAMETERMISMATCH,
+    TRANSFERNOTFOUND,
 
     /// <summary>
     /// The quantity is invalid.

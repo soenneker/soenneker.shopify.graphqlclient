@@ -22,7 +22,7 @@ public sealed partial class StoreCreditAccountCreditRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<StoreCreditAccountCreditData>> Execute(StoreCreditAccountCreditVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation StoreCreditAccountCredit($id: ID!, $creditInput: StoreCreditAccountCreditInput!) { storeCreditAccountCredit(id: $id, creditInput: $creditInput) { storeCreditAccountTransaction { account { id } amount { amount currencyCode } balanceAfterTransaction { amount currencyCode } createdAt event expiresAt id remainingAmount { amount currencyCode } } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation StoreCreditAccountCredit($id: ID!, $creditInput: StoreCreditAccountCreditInput!) { storeCreditAccountCredit(id: $id, creditInput: $creditInput) { storeCreditAccountTransaction { account { createdAt id } amount { amount currencyCode } balanceAfterTransaction { amount currencyCode } createdAt event expiresAt id remainingAmount { amount currencyCode } } userErrors { code field message } } }";
         return _graphQlClient.Execute<StoreCreditAccountCreditData>(gqlQuery, request, cancellationToken);
     }
 

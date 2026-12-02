@@ -22,7 +22,7 @@ public sealed partial class ValidationUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ValidationUpdateData>> Execute(ValidationUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ValidationUpdate($validation: ValidationUpdateInput!, $id: ID!) { validationUpdate(validation: $validation, id: $id) { userErrors { code field message } validation { blockOnFailure enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } } }";
+        const string gqlQuery = @"mutation ValidationUpdate($validation: ValidationUpdateInput!, $id: ID!) { validationUpdate(validation: $validation, id: $id) { userErrors { code field message } validation { blockOnFailure createdAt enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } } }";
         return _graphQlClient.Execute<ValidationUpdateData>(gqlQuery, request, cancellationToken);
     }
 

@@ -22,7 +22,7 @@ public sealed partial class ValidationCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ValidationCreateData>> Execute(ValidationCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ValidationCreate($validation: ValidationCreateInput!) { validationCreate(validation: $validation) { userErrors { code field message } validation { blockOnFailure enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } } }";
+        const string gqlQuery = @"mutation ValidationCreate($validation: ValidationCreateInput!) { validationCreate(validation: $validation) { userErrors { code field message } validation { blockOnFailure createdAt enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } } }";
         return _graphQlClient.Execute<ValidationCreateData>(gqlQuery, request, cancellationToken);
     }
 

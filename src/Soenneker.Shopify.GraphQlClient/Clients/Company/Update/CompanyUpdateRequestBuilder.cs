@@ -22,7 +22,7 @@ public sealed partial class CompanyUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CompanyUpdateData>> Execute(CompanyUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CompanyUpdate($companyId: ID!, $input: CompanyInput!) { companyUpdate(companyId: $companyId, input: $input) { company { contactCount contactsCount { count precision } createdAt customerSince defaultCursor defaultRole { id name note } externalId hasTimelineComment id lifetimeDuration locationsCount { count precision } mainContact { createdAt id isMainContact lifetimeDuration locale title updatedAt } name note ordersCount { count precision } totalSpent { amount currencyCode } updatedAt } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CompanyUpdate($companyId: ID!, $input: CompanyInput!) { companyUpdate(companyId: $companyId, input: $input) { company { contactCount contactsCount { count precision } createdAt customerSince defaultCursor defaultRole { createdAt id name note } externalId hasTimelineComment id lifetimeDuration locationsCount { count precision } mainContact { createdAt id isMainContact lifetimeDuration locale title updatedAt } name note ordersCount { count precision } totalSpent { amount currencyCode } updatedAt } userErrors { code field message } } }";
         return _graphQlClient.Execute<CompanyUpdateData>(gqlQuery, request, cancellationToken);
     }
 

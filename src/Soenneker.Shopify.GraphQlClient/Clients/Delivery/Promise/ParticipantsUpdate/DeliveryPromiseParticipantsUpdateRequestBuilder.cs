@@ -22,7 +22,7 @@ public sealed partial class DeliveryPromiseParticipantsUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DeliveryPromiseParticipantsUpdateData>> Execute(DeliveryPromiseParticipantsUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DeliveryPromiseParticipantsUpdate($brandedPromiseHandle: String!, $ownersToAdd: [ID!], $ownersToRemove: [ID!]) { deliveryPromiseParticipantsUpdate(brandedPromiseHandle: $brandedPromiseHandle, ownersToAdd: $ownersToAdd, ownersToRemove: $ownersToRemove) { promiseParticipants { id ownerType } userErrors { field message } } }";
+        const string gqlQuery = @"mutation DeliveryPromiseParticipantsUpdate($brandedPromiseHandle: String!, $ownersToAdd: [ID!], $ownersToRemove: [ID!]) { deliveryPromiseParticipantsUpdate(brandedPromiseHandle: $brandedPromiseHandle, ownersToAdd: $ownersToAdd, ownersToRemove: $ownersToRemove) { promiseParticipants { createdAt id ownerType } userErrors { field message } } }";
         return _graphQlClient.Execute<DeliveryPromiseParticipantsUpdateData>(gqlQuery, request, cancellationToken);
     }
 

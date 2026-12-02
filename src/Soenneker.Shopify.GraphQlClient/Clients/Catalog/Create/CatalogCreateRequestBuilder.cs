@@ -22,7 +22,7 @@ public sealed partial class CatalogCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CatalogCreateData>> Execute(CatalogCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CatalogCreate($input: CatalogCreateInput!) { catalogCreate(input: $input) { catalog { id status title } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CatalogCreate($input: CatalogCreateInput!) { catalogCreate(input: $input) { catalog { createdAt id status title } userErrors { code field message } } }";
         return _graphQlClient.Execute<CatalogCreateData>(gqlQuery, request, cancellationToken);
     }
 

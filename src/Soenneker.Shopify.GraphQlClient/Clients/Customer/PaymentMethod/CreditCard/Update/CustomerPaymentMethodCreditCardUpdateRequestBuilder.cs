@@ -22,7 +22,7 @@ public sealed partial class CustomerPaymentMethodCreditCardUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CustomerPaymentMethodCreditCardUpdateData>> Execute(CustomerPaymentMethodCreditCardUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CustomerPaymentMethodCreditCardUpdate($id: ID!, $billingAddress: MailingAddressInput!, $sessionId: String!) { customerPaymentMethodCreditCardUpdate(id: $id, billingAddress: $billingAddress, sessionId: $sessionId) { customerPaymentMethod { customer { canDelete createdAt dataSaleOptOut displayName email firstName hasTimelineComment id lastName legacyResourceId lifetimeDuration locale multipassIdentifier note numberOfOrders phone productSubscriberStatus state tags taxExempt taxExemptions unsubscribeUrl updatedAt validEmailAddress verifiedEmail } id revokedAt revokedReason } processing userErrors { field message } } }";
+        const string gqlQuery = @"mutation CustomerPaymentMethodCreditCardUpdate($id: ID!, $billingAddress: MailingAddressInput!, $sessionId: String!) { customerPaymentMethodCreditCardUpdate(id: $id, billingAddress: $billingAddress, sessionId: $sessionId) { customerPaymentMethod { createdAt customer { canDelete createdAt dataSaleOptOut displayName email firstName hasTimelineComment id lastName legacyResourceId lifetimeDuration locale multipassIdentifier note numberOfOrders phone productSubscriberStatus state tags taxExempt taxExemptions unsubscribeUrl updatedAt validEmailAddress verifiedEmail } id revokedAt revokedReason } processing userErrors { field message } } }";
         return _graphQlClient.Execute<CustomerPaymentMethodCreditCardUpdateData>(gqlQuery, request, cancellationToken);
     }
 

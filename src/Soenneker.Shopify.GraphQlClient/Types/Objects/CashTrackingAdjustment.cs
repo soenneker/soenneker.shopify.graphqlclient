@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift.
+/// Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
 /// </summary>
 public sealed partial class CashTrackingAdjustment : Node
 {
@@ -15,6 +15,12 @@ public sealed partial class CashTrackingAdjustment : Node
     /// </summary>
     [JsonPropertyName("cash")]
     public MoneyV2 Cash { get; init; } = null!;
+
+    /// <summary>
+    /// The date and time when the cash tracking adjustment was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
     /// A globally-unique ID.

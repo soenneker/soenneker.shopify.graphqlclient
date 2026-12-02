@@ -43,6 +43,12 @@ public sealed partial class ShopifyPaymentsBalanceTransaction : Node
     public ShopifyPaymentsBalanceTransactionAssociatedPayout AssociatedPayout { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the balance transaction was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The fee amount contributing to the balance transaction.
     /// </summary>
     [JsonPropertyName("fee")]

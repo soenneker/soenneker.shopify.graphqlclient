@@ -23,49 +23,24 @@ public enum InventoryShipmentCreateInTransitUserErrorCode
     DUPLICATEITEM,
 
     /// <summary>
-    /// The quantity is invalid.
-    /// </summary>
-    INVALIDQUANTITY,
-
-    /// <summary>
-    /// The item was not found.
-    /// </summary>
-    ITEMNOTFOUND,
-
-    /// <summary>
-    /// Current transfer status does not support this operation.
-    /// </summary>
-    INVALIDTRANSFERSTATUS,
-
-    /// <summary>
-    /// The item does not track inventory.
-    /// </summary>
-    UNTRACKEDITEM,
-
-    /// <summary>
     /// The shipment input cannot be empty.
     /// </summary>
     EMPTYSHIPMENTINPUT,
 
     /// <summary>
-    /// The list of line items is empty.
+    /// This request is currently in progress, please try again.
     /// </summary>
-    ITEMSEMPTY,
+    IDEMPOTENCYCONCURRENTREQUEST,
 
     /// <summary>
-    /// The transfer was not found.
+    /// The same idempotency key cannot be used with different operation parameters.
     /// </summary>
-    TRANSFERNOTFOUND,
+    IDEMPOTENCYKEYPARAMETERMISMATCH,
 
     /// <summary>
-    /// The URL is invalid.
+    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
     /// </summary>
-    INVALIDURL,
-
-    /// <summary>
-    /// The shipment input is invalid.
-    /// </summary>
-    INVALIDSHIPMENTINPUT,
+    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
 
     /// <summary>
     /// One or more items are not valid.
@@ -73,9 +48,34 @@ public enum InventoryShipmentCreateInTransitUserErrorCode
     INVALIDITEM,
 
     /// <summary>
-    /// The item is not stocked at the intended location.
+    /// The quantity is invalid.
     /// </summary>
-    INVENTORYSTATENOTACTIVE,
+    INVALIDQUANTITY,
+
+    /// <summary>
+    /// The shipment input is invalid.
+    /// </summary>
+    INVALIDSHIPMENTINPUT,
+
+    /// <summary>
+    /// Current transfer status does not support this operation.
+    /// </summary>
+    INVALIDTRANSFERSTATUS,
+
+    /// <summary>
+    /// The URL is invalid.
+    /// </summary>
+    INVALIDURL,
+
+    /// <summary>
+    /// The item was not found.
+    /// </summary>
+    ITEMNOTFOUND,
+
+    /// <summary>
+    /// The list of line items is empty.
+    /// </summary>
+    ITEMSEMPTY,
 
     /// <summary>
     /// The location selected is not active.
@@ -88,18 +88,18 @@ public enum InventoryShipmentCreateInTransitUserErrorCode
     SHIPMENTNOTFOUND,
 
     /// <summary>
-    /// This request is currently in progress, please try again.
+    /// The transfer was not found.
     /// </summary>
-    IDEMPOTENCYCONCURRENTREQUEST,
+    TRANSFERNOTFOUND,
 
     /// <summary>
-    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
+    /// The item does not track inventory.
     /// </summary>
-    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
+    UNTRACKEDITEM,
 
     /// <summary>
-    /// The same idempotency key cannot be used with different operation parameters.
+    /// The item is not stocked at the intended location.
     /// </summary>
-    IDEMPOTENCYKEYPARAMETERMISMATCH
+    INVENTORYSTATENOTACTIVE
 
 }

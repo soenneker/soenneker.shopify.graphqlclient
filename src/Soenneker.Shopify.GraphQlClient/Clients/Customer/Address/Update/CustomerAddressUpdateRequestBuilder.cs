@@ -22,7 +22,7 @@ public sealed partial class CustomerAddressUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CustomerAddressUpdateData>> Execute(CustomerAddressUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CustomerAddressUpdate($customerId: ID!, $addressId: ID!, $address: MailingAddressInput!, $setAsDefault: Boolean) { customerAddressUpdate(customerId: $customerId, addressId: $addressId, address: $address, setAsDefault: $setAsDefault) { address { address1 address2 city company coordinatesValidated country countryCode countryCodeV2 firstName formattedArea id lastName latitude longitude name phone province provinceCode timeZone validationResultSummary zip } userErrors { field message } } }";
+        const string gqlQuery = @"mutation CustomerAddressUpdate($customerId: ID!, $addressId: ID!, $address: MailingAddressInput!, $setAsDefault: Boolean) { customerAddressUpdate(customerId: $customerId, addressId: $addressId, address: $address, setAsDefault: $setAsDefault) { address { address1 address2 city company coordinatesValidated country countryCode countryCodeV2 createdAt firstName formattedArea id lastName latitude longitude name phone province provinceCode timeZone validationResultSummary zip } userErrors { field message } } }";
         return _graphQlClient.Execute<CustomerAddressUpdateData>(gqlQuery, request, cancellationToken);
     }
 

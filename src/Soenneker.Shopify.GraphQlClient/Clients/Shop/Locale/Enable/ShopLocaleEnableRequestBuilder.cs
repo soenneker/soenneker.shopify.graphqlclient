@@ -22,7 +22,7 @@ public sealed partial class ShopLocaleEnableRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ShopLocaleEnableData>> Execute(ShopLocaleEnableVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ShopLocaleEnable($locale: String!, $marketWebPresenceIds: [ID!]) { shopLocaleEnable(locale: $locale, marketWebPresenceIds: $marketWebPresenceIds) { shopLocale { locale marketWebPresences { id subfolderSuffix } name primary published } userErrors { field message } } }";
+        const string gqlQuery = @"mutation ShopLocaleEnable($locale: String!, $marketWebPresenceIds: [ID!]) { shopLocaleEnable(locale: $locale, marketWebPresenceIds: $marketWebPresenceIds) { shopLocale { locale marketWebPresences { createdAt id subfolderSuffix } name primary published } userErrors { field message } } }";
         return _graphQlClient.Execute<ShopLocaleEnableData>(gqlQuery, request, cancellationToken);
     }
 

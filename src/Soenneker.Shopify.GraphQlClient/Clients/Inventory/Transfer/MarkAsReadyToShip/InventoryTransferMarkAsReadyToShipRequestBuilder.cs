@@ -22,7 +22,7 @@ public sealed partial class InventoryTransferMarkAsReadyToShipRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventoryTransferMarkAsReadyToShipData>> Execute(InventoryTransferMarkAsReadyToShipVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventoryTransferMarkAsReadyToShip($id: ID!) { inventoryTransferMarkAsReadyToShip(id: $id) { inventoryTransfer { dateCreated destination { name snapshottedAt } hasTimelineComment id name note origin { name snapshottedAt } receivedQuantity referenceName status tags totalQuantity } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventoryTransferMarkAsReadyToShip($id: ID!) { inventoryTransferMarkAsReadyToShip(id: $id) { inventoryTransfer { createdAt dateCreated destination { name snapshottedAt } hasTimelineComment id name note origin { name snapshottedAt } receivedQuantity referenceName status tags totalQuantity } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventoryTransferMarkAsReadyToShipData>(gqlQuery, request, cancellationToken);
     }
 

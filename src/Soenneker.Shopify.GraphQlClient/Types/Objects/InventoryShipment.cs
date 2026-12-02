@@ -11,6 +11,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class InventoryShipment : Node
 {
     /// <summary>
+    /// The date and time when the inventory shipment was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The date the shipment was created in UTC.
     /// </summary>
     [JsonPropertyName("dateCreated")]

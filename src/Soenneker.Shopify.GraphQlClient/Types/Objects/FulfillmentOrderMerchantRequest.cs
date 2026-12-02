@@ -12,6 +12,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class FulfillmentOrderMerchantRequest : Node
 {
     /// <summary>
+    /// The date and time when the merchant request was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The fulfillment order associated with the merchant request.
     /// </summary>
     [JsonPropertyName("fulfillmentOrder")]

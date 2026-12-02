@@ -22,7 +22,7 @@ public sealed partial class CustomerPaymentMethodPaypalBillingAgreementUpdateReq
     /// </summary>
     public ValueTask<GraphQlResponse<CustomerPaymentMethodPaypalBillingAgreementUpdateData>> Execute(CustomerPaymentMethodPaypalBillingAgreementUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CustomerPaymentMethodPaypalBillingAgreementUpdate($id: ID!, $billingAddress: MailingAddressInput!) { customerPaymentMethodPaypalBillingAgreementUpdate(id: $id, billingAddress: $billingAddress) { customerPaymentMethod { customer { canDelete createdAt dataSaleOptOut displayName email firstName hasTimelineComment id lastName legacyResourceId lifetimeDuration locale multipassIdentifier note numberOfOrders phone productSubscriberStatus state tags taxExempt taxExemptions unsubscribeUrl updatedAt validEmailAddress verifiedEmail } id revokedAt revokedReason } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CustomerPaymentMethodPaypalBillingAgreementUpdate($id: ID!, $billingAddress: MailingAddressInput!) { customerPaymentMethodPaypalBillingAgreementUpdate(id: $id, billingAddress: $billingAddress) { customerPaymentMethod { createdAt customer { canDelete createdAt dataSaleOptOut displayName email firstName hasTimelineComment id lastName legacyResourceId lifetimeDuration locale multipassIdentifier note numberOfOrders phone productSubscriberStatus state tags taxExempt taxExemptions unsubscribeUrl updatedAt validEmailAddress verifiedEmail } id revokedAt revokedReason } userErrors { code field message } } }";
         return _graphQlClient.Execute<CustomerPaymentMethodPaypalBillingAgreementUpdateData>(gqlQuery, request, cancellationToken);
     }
 

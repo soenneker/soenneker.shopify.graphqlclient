@@ -8,6 +8,11 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum CombinedListingUpdateUserErrorCode
 {
     /// <summary>
+    /// A bundle product cannot be added as a combined listing child.
+    /// </summary>
+    BUNDLEPRODUCTCANNOTBECHILD,
+
+    /// <summary>
     /// Unable to add duplicated products.
     /// </summary>
     CANNOTHAVEDUPLICATEDPRODUCTS,

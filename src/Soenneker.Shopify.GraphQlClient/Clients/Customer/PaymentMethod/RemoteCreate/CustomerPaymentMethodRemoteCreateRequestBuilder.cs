@@ -22,7 +22,7 @@ public sealed partial class CustomerPaymentMethodRemoteCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CustomerPaymentMethodRemoteCreateData>> Execute(CustomerPaymentMethodRemoteCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CustomerPaymentMethodRemoteCreate($customerId: ID!, $remoteReference: CustomerPaymentMethodRemoteInput!) { customerPaymentMethodRemoteCreate(customerId: $customerId, remoteReference: $remoteReference) { customerPaymentMethod { customer { canDelete createdAt dataSaleOptOut displayName email firstName hasTimelineComment id lastName legacyResourceId lifetimeDuration locale multipassIdentifier note numberOfOrders phone productSubscriberStatus state tags taxExempt taxExemptions unsubscribeUrl updatedAt validEmailAddress verifiedEmail } id revokedAt revokedReason } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CustomerPaymentMethodRemoteCreate($customerId: ID!, $remoteReference: CustomerPaymentMethodRemoteInput!) { customerPaymentMethodRemoteCreate(customerId: $customerId, remoteReference: $remoteReference) { customerPaymentMethod { createdAt customer { canDelete createdAt dataSaleOptOut displayName email firstName hasTimelineComment id lastName legacyResourceId lifetimeDuration locale multipassIdentifier note numberOfOrders phone productSubscriberStatus state tags taxExempt taxExemptions unsubscribeUrl updatedAt validEmailAddress verifiedEmail } id revokedAt revokedReason } userErrors { code field message } } }";
         return _graphQlClient.Execute<CustomerPaymentMethodRemoteCreateData>(gqlQuery, request, cancellationToken);
     }
 

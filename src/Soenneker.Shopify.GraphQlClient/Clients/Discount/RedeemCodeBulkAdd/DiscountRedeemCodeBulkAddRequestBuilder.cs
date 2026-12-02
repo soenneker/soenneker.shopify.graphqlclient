@@ -22,7 +22,7 @@ public sealed partial class DiscountRedeemCodeBulkAddRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DiscountRedeemCodeBulkAddData>> Execute(DiscountRedeemCodeBulkAddVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DiscountRedeemCodeBulkAdd($discountId: ID!, $codes: [DiscountRedeemCodeInput!]!) { discountRedeemCodeBulkAdd(discountId: $discountId, codes: $codes) { bulkCreation { codesCount createdAt discountCode { id } done failedCount id importedCount } userErrors { code extraInfo field message } } }";
+        const string gqlQuery = @"mutation DiscountRedeemCodeBulkAdd($discountId: ID!, $codes: [DiscountRedeemCodeInput!]!) { discountRedeemCodeBulkAdd(discountId: $discountId, codes: $codes) { bulkCreation { codesCount createdAt discountCode { createdAt id } done failedCount id importedCount } userErrors { code extraInfo field message } } }";
         return _graphQlClient.Execute<DiscountRedeemCodeBulkAddData>(gqlQuery, request, cancellationToken);
     }
 

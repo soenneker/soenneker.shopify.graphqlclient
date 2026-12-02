@@ -22,7 +22,7 @@ public sealed partial class GiftCardDebitRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<GiftCardDebitData>> Execute(GiftCardDebitVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation GiftCardDebit($id: ID!, $debitInput: GiftCardDebitInput!) { giftCardDebit(id: $id, debitInput: $debitInput) { giftCardDebitTransaction { amount { amount currencyCode } giftCard { createdAt deactivatedAt enabled expiresOn id lastCharacters maskedCode note templateSuffix updatedAt } id note processedAt } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation GiftCardDebit($id: ID!, $debitInput: GiftCardDebitInput!) { giftCardDebit(id: $id, debitInput: $debitInput) { giftCardDebitTransaction { amount { amount currencyCode } createdAt giftCard { createdAt deactivatedAt enabled expiresOn id lastCharacters maskedCode note templateSuffix updatedAt } id note processedAt } userErrors { code field message } } }";
         return _graphQlClient.Execute<GiftCardDebitData>(gqlQuery, request, cancellationToken);
     }
 

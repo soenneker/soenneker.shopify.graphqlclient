@@ -22,7 +22,7 @@ public sealed partial class PaymentCustomizationCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<PaymentCustomizationCreateData>> Execute(PaymentCustomizationCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation PaymentCustomizationCreate($paymentCustomization: PaymentCustomizationInput!) { paymentCustomizationCreate(paymentCustomization: $paymentCustomization) { paymentCustomization { enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } functionId id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation PaymentCustomizationCreate($paymentCustomization: PaymentCustomizationInput!) { paymentCustomizationCreate(paymentCustomization: $paymentCustomization) { paymentCustomization { createdAt enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } functionId id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } userErrors { code field message } } }";
         return _graphQlClient.Execute<PaymentCustomizationCreateData>(gqlQuery, request, cancellationToken);
     }
 

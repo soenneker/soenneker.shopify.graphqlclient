@@ -14,6 +14,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class InventoryTransfer : CommentEventSubject, HasEvents, HasMetafieldDefinitions, HasMetafields, Node
 {
     /// <summary>
+    /// The date and time when the inventory transfer was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The date and time the inventory transfer was created in UTC format.
     /// </summary>
     [JsonPropertyName("dateCreated")]

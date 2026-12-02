@@ -3143,7 +3143,7 @@ public sealed partial class Mutation
     public OrderEditSetQuantityPayload? OrderEditSetQuantity { get; init; }
 
     /// <summary>
-    /// Updates a manual line level discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+    /// Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
     /// </summary>
     [JsonPropertyName("orderEditUpdateDiscount")]
     public OrderEditUpdateDiscountPayload? OrderEditUpdateDiscount { get; init; }
@@ -3823,12 +3823,10 @@ public sealed partial class Mutation
     public ProductUnpublishPayload? ProductUnpublish { get; init; }
 
     /// <summary>
-    /// Updates a [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
-    /// with attributes such as title, description, vendor, and media.
-    /// 
-    /// The `productUpdate` mutation helps you modify many products at once, avoiding the tedious or time-consuming
-    /// process of updating them one by one in the Shopify admin. Common examples including updating
-    /// product details like status or tags.
+    /// Updates one [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product),
+    /// including attributes such as its title, description, vendor, status, tags, and media. To update many products,
+    /// run `productUpdate` in a
+    /// [bulk mutation operation](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/imports).
     /// 
     /// The `productUpdate` mutation doesn't support updating
     /// [product variants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant).
@@ -3844,7 +3842,7 @@ public sealed partial class Mutation
     /// After updating a product, you can make additional changes using one of the following mutations:
     /// 
     /// - [`productSet`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet):
-    /// Used to perform multiple operations on products, such as creating or modifying product options and variants.
+    /// Creates or updates a product's options, variants, and other data in one call.
     /// - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish):
     /// Used to publish the product and make it available to customers, if the product is currently unpublished.
     /// 

@@ -15,6 +15,11 @@ public interface SalesAgreement
     App? App { get; }
 
     /// <summary>
+    /// The date and time when the sales agreement was created.
+    /// </summary>
+    DateTimeOffset CreatedAt { get; }
+
+    /// <summary>
     /// The date and time at which the agreement occurred.
     /// </summary>
     DateTimeOffset HappenedAt { get; }

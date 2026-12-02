@@ -22,7 +22,7 @@ public sealed partial class DiscountAutomaticFreeShippingUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DiscountAutomaticFreeShippingUpdateData>> Execute(DiscountAutomaticFreeShippingUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DiscountAutomaticFreeShippingUpdate($id: ID!, $freeShippingAutomaticDiscount: DiscountAutomaticFreeShippingInput!) { discountAutomaticFreeShippingUpdate(id: $id, freeShippingAutomaticDiscount: $freeShippingAutomaticDiscount) { automaticDiscountNode { id } userErrors { code extraInfo field message } } }";
+        const string gqlQuery = @"mutation DiscountAutomaticFreeShippingUpdate($id: ID!, $freeShippingAutomaticDiscount: DiscountAutomaticFreeShippingInput!) { discountAutomaticFreeShippingUpdate(id: $id, freeShippingAutomaticDiscount: $freeShippingAutomaticDiscount) { automaticDiscountNode { createdAt id } userErrors { code extraInfo field message } } }";
         return _graphQlClient.Execute<DiscountAutomaticFreeShippingUpdateData>(gqlQuery, request, cancellationToken);
     }
 

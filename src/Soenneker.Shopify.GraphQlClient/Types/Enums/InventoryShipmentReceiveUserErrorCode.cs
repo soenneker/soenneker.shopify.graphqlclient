@@ -8,19 +8,9 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryShipmentReceiveUserErrorCode
 {
     /// <summary>
-    /// The location selected can't be found.
-    /// </summary>
-    LOCATIONNOTFOUND,
-
-    /// <summary>
     /// This request is currently in progress, please try again.
     /// </summary>
     IDEMPOTENCYCONCURRENTREQUEST,
-
-    /// <summary>
-    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
-    /// </summary>
-    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
 
     /// <summary>
     /// The same idempotency key cannot be used with different operation parameters.
@@ -28,29 +18,19 @@ public enum InventoryShipmentReceiveUserErrorCode
     IDEMPOTENCYKEYPARAMETERMISMATCH,
 
     /// <summary>
-    /// Unexpected internal error happened.
+    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
     /// </summary>
-    INTERNALERROR,
-
-    /// <summary>
-    /// Current shipment status does not support this operation.
-    /// </summary>
-    INVALIDSHIPMENTSTATUS,
-
-    /// <summary>
-    /// The item is not stocked at the intended location.
-    /// </summary>
-    INVENTORYSTATENOTACTIVE,
-
-    /// <summary>
-    /// The shipment was not found.
-    /// </summary>
-    SHIPMENTNOTFOUND,
+    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
 
     /// <summary>
     /// The quantity is invalid.
     /// </summary>
     INVALIDQUANTITY,
+
+    /// <summary>
+    /// Current shipment status does not support this operation.
+    /// </summary>
+    INVALIDSHIPMENTSTATUS,
 
     /// <summary>
     /// The item was not found.
@@ -60,6 +40,26 @@ public enum InventoryShipmentReceiveUserErrorCode
     /// <summary>
     /// The location selected is not active.
     /// </summary>
-    LOCATIONNOTACTIVE
+    LOCATIONNOTACTIVE,
+
+    /// <summary>
+    /// The shipment was not found.
+    /// </summary>
+    SHIPMENTNOTFOUND,
+
+    /// <summary>
+    /// The location selected can't be found.
+    /// </summary>
+    LOCATIONNOTFOUND,
+
+    /// <summary>
+    /// Unexpected internal error happened.
+    /// </summary>
+    INTERNALERROR,
+
+    /// <summary>
+    /// The item is not stocked at the intended location.
+    /// </summary>
+    INVENTORYSTATENOTACTIVE
 
 }

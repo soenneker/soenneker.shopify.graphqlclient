@@ -29,6 +29,12 @@ public sealed partial class MarketingEvent : LegacyInteroperability, Node
     public string? ChannelHandle { get; init; }
 
     /// <summary>
+    /// The date and time when the marketing event was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// A human-readable description of the marketing event.
     /// </summary>
     [JsonPropertyName("description")]

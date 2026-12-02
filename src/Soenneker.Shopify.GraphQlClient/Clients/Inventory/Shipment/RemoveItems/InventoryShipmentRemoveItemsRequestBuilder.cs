@@ -22,7 +22,7 @@ public sealed partial class InventoryShipmentRemoveItemsRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventoryShipmentRemoveItemsData>> Execute(InventoryShipmentRemoveItemsVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventoryShipmentRemoveItems($id: ID!, $lineItems: [ID!]!) { inventoryShipmentRemoveItems(id: $id, lineItems: $lineItems) { inventoryShipment { dateCreated dateReceived dateShipped id lineItemTotalQuantity name status totalAcceptedQuantity totalReceivedQuantity totalRejectedQuantity tracking { arrivesAt company trackingNumber trackingUrl } } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventoryShipmentRemoveItems($id: ID!, $lineItems: [ID!]!) { inventoryShipmentRemoveItems(id: $id, lineItems: $lineItems) { inventoryShipment { createdAt dateCreated dateReceived dateShipped id lineItemTotalQuantity name status totalAcceptedQuantity totalReceivedQuantity totalRejectedQuantity tracking { arrivesAt company trackingNumber trackingUrl } } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventoryShipmentRemoveItemsData>(gqlQuery, request, cancellationToken);
     }
 

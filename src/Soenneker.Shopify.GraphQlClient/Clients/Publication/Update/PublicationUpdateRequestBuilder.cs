@@ -22,7 +22,7 @@ public sealed partial class PublicationUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<PublicationUpdateData>> Execute(PublicationUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation PublicationUpdate($id: ID!, $input: PublicationUpdateInput!) { publicationUpdate(id: $id, input: $input) { publication { app { apiKey appStoreAppUrl appStoreDeveloperUrl description developerName developerType developerUrl embedded features handle id installUrl isPostPurchaseAppInUse launchUrl previouslyInstalled pricingDetails pricingDetailsSummary privacyPolicyUrl publicCategory published shopifyDeveloped title uninstallMessage uninstallUrl webhookApiVersion } autoPublish catalog { id status title } id name supportsFuturePublishing } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation PublicationUpdate($id: ID!, $input: PublicationUpdateInput!) { publicationUpdate(id: $id, input: $input) { publication { app { apiKey appStoreAppUrl appStoreDeveloperUrl createdAt description developerName developerType developerUrl embedded features handle id installUrl isPostPurchaseAppInUse launchUrl previouslyInstalled pricingDetails pricingDetailsSummary privacyPolicyUrl publicCategory published shopifyDeveloped title uninstallMessage uninstallUrl webhookApiVersion } autoPublish catalog { createdAt id status title } createdAt id name supportsFuturePublishing } userErrors { code field message } } }";
         return _graphQlClient.Execute<PublicationUpdateData>(gqlQuery, request, cancellationToken);
     }
 

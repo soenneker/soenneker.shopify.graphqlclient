@@ -22,7 +22,7 @@ public sealed partial class DiscountCodeFreeShippingUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DiscountCodeFreeShippingUpdateData>> Execute(DiscountCodeFreeShippingUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DiscountCodeFreeShippingUpdate($id: ID!, $freeShippingCodeDiscount: DiscountCodeFreeShippingInput!) { discountCodeFreeShippingUpdate(id: $id, freeShippingCodeDiscount: $freeShippingCodeDiscount) { codeDiscountNode { id } userErrors { code extraInfo field message } } }";
+        const string gqlQuery = @"mutation DiscountCodeFreeShippingUpdate($id: ID!, $freeShippingCodeDiscount: DiscountCodeFreeShippingInput!) { discountCodeFreeShippingUpdate(id: $id, freeShippingCodeDiscount: $freeShippingCodeDiscount) { codeDiscountNode { createdAt id } userErrors { code extraInfo field message } } }";
         return _graphQlClient.Execute<DiscountCodeFreeShippingUpdateData>(gqlQuery, request, cancellationToken);
     }
 

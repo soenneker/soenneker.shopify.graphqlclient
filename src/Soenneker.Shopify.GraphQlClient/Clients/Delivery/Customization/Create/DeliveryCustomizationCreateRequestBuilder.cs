@@ -22,7 +22,7 @@ public sealed partial class DeliveryCustomizationCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DeliveryCustomizationCreateData>> Execute(DeliveryCustomizationCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DeliveryCustomizationCreate($deliveryCustomization: DeliveryCustomizationInput!) { deliveryCustomizationCreate(deliveryCustomization: $deliveryCustomization) { deliveryCustomization { enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } functionId id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation DeliveryCustomizationCreate($deliveryCustomization: DeliveryCustomizationInput!) { deliveryCustomizationCreate(deliveryCustomization: $deliveryCustomization) { deliveryCustomization { createdAt enabled errorHistory { errorsFirstOccurredAt firstOccurredAt hasBeenSharedSinceLastError hasSharedRecentErrors } functionId id shopifyFunction { apiType apiVersion appKey description handle id inputQuery title useCreationUi } title } userErrors { code field message } } }";
         return _graphQlClient.Execute<DeliveryCustomizationCreateData>(gqlQuery, request, cancellationToken);
     }
 

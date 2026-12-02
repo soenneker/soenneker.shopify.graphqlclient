@@ -22,7 +22,7 @@ public sealed partial class InventoryShipmentReceiveRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventoryShipmentReceiveData>> Execute(InventoryShipmentReceiveVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventoryShipmentReceive($id: ID!, $lineItems: [InventoryShipmentReceiveItemInput!], $dateReceived: DateTime, $bulkReceiveAction: InventoryShipmentReceiveLineItemReason) { inventoryShipmentReceive(id: $id, lineItems: $lineItems, dateReceived: $dateReceived, bulkReceiveAction: $bulkReceiveAction) { inventoryShipment { dateCreated dateReceived dateShipped id lineItemTotalQuantity name status totalAcceptedQuantity totalReceivedQuantity totalRejectedQuantity tracking { arrivesAt company trackingNumber trackingUrl } } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventoryShipmentReceive($id: ID!, $lineItems: [InventoryShipmentReceiveItemInput!], $dateReceived: DateTime, $bulkReceiveAction: InventoryShipmentReceiveLineItemReason) { inventoryShipmentReceive(id: $id, lineItems: $lineItems, dateReceived: $dateReceived, bulkReceiveAction: $bulkReceiveAction) { inventoryShipment { createdAt dateCreated dateReceived dateShipped id lineItemTotalQuantity name status totalAcceptedQuantity totalReceivedQuantity totalRejectedQuantity tracking { arrivesAt company trackingNumber trackingUrl } } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventoryShipmentReceiveData>(gqlQuery, request, cancellationToken);
     }
 

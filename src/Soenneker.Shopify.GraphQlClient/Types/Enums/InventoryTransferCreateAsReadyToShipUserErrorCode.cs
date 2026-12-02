@@ -8,19 +8,54 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryTransferCreateAsReadyToShipUserErrorCode
 {
     /// <summary>
-    /// The transfer was not found.
+    /// Bundled items cannot be used for this operation.
     /// </summary>
-    TRANSFERNOTFOUND,
+    BUNDLEDITEM,
 
     /// <summary>
-    /// The list of line items is empty.
+    /// A single item can't be listed twice.
     /// </summary>
-    ITEMSEMPTY,
+    DUPLICATEITEM,
+
+    /// <summary>
+    /// This request is currently in progress, please try again.
+    /// </summary>
+    IDEMPOTENCYCONCURRENTREQUEST,
+
+    /// <summary>
+    /// The same idempotency key cannot be used with different operation parameters.
+    /// </summary>
+    IDEMPOTENCYKEYPARAMETERMISMATCH,
+
+    /// <summary>
+    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
+    /// </summary>
+    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
+
+    /// <summary>
+    /// The quantity is invalid.
+    /// </summary>
+    INVALIDQUANTITY,
+
+    /// <summary>
+    /// One or more tags are not valid.
+    /// </summary>
+    INVALIDTAG,
 
     /// <summary>
     /// Current transfer status does not support this operation.
     /// </summary>
     INVALIDTRANSFERSTATUS,
+
+    /// <summary>
+    /// The item was not found.
+    /// </summary>
+    ITEMNOTFOUND,
+
+    /// <summary>
+    /// The list of line items is empty.
+    /// </summary>
+    ITEMSEMPTY,
 
     /// <summary>
     /// The location selected is not active.
@@ -33,9 +68,9 @@ public enum InventoryTransferCreateAsReadyToShipUserErrorCode
     LOCATIONNOTFOUND,
 
     /// <summary>
-    /// The origin location cannot be the same as the destination location.
+    /// A location is required for this operation.
     /// </summary>
-    TRANSFERORIGINCANNOTBETHESAMEASDESTINATION,
+    LOCATIONREQUIRED,
 
     /// <summary>
     /// The tag exceeds the maximum length.
@@ -43,54 +78,19 @@ public enum InventoryTransferCreateAsReadyToShipUserErrorCode
     TAGEXCEEDSMAXLENGTH,
 
     /// <summary>
-    /// One or more tags are not valid.
+    /// The transfer was not found.
     /// </summary>
-    INVALIDTAG,
+    TRANSFERNOTFOUND,
 
     /// <summary>
-    /// A location is required for this operation.
+    /// The origin location cannot be the same as the destination location.
     /// </summary>
-    LOCATIONREQUIRED,
-
-    /// <summary>
-    /// This request is currently in progress, please try again.
-    /// </summary>
-    IDEMPOTENCYCONCURRENTREQUEST,
-
-    /// <summary>
-    /// A previous request with this idempotency key failed. Retry with a new idempotency key.
-    /// </summary>
-    IDEMPOTENCYPREVIOUSATTEMPTFAILED,
-
-    /// <summary>
-    /// The same idempotency key cannot be used with different operation parameters.
-    /// </summary>
-    IDEMPOTENCYKEYPARAMETERMISMATCH,
-
-    /// <summary>
-    /// Bundled items cannot be used for this operation.
-    /// </summary>
-    BUNDLEDITEM,
+    TRANSFERORIGINCANNOTBETHESAMEASDESTINATION,
 
     /// <summary>
     /// The item does not track inventory.
     /// </summary>
     UNTRACKEDITEM,
-
-    /// <summary>
-    /// The item was not found.
-    /// </summary>
-    ITEMNOTFOUND,
-
-    /// <summary>
-    /// The quantity is invalid.
-    /// </summary>
-    INVALIDQUANTITY,
-
-    /// <summary>
-    /// A single item can't be listed twice.
-    /// </summary>
-    DUPLICATEITEM,
 
     /// <summary>
     /// The item is not stocked at the intended location.

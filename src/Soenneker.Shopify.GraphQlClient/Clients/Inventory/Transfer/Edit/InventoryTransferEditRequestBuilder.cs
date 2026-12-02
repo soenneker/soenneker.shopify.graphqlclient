@@ -22,7 +22,7 @@ public sealed partial class InventoryTransferEditRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventoryTransferEditData>> Execute(InventoryTransferEditVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventoryTransferEdit($id: ID!, $input: InventoryTransferEditInput!) { inventoryTransferEdit(id: $id, input: $input) { inventoryTransfer { dateCreated destination { name snapshottedAt } hasTimelineComment id name note origin { name snapshottedAt } receivedQuantity referenceName status tags totalQuantity } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventoryTransferEdit($id: ID!, $input: InventoryTransferEditInput!) { inventoryTransferEdit(id: $id, input: $input) { inventoryTransfer { createdAt dateCreated destination { name snapshottedAt } hasTimelineComment id name note origin { name snapshottedAt } receivedQuantity referenceName status tags totalQuantity } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventoryTransferEditData>(gqlQuery, request, cancellationToken);
     }
 

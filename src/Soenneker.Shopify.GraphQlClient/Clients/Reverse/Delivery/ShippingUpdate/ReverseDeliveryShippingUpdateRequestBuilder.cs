@@ -22,7 +22,7 @@ public sealed partial class ReverseDeliveryShippingUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ReverseDeliveryShippingUpdateData>> Execute(ReverseDeliveryShippingUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ReverseDeliveryShippingUpdate($reverseDeliveryId: ID!, $trackingInput: ReverseDeliveryTrackingInput, $labelInput: ReverseDeliveryLabelInput, $notifyCustomer: Boolean) { reverseDeliveryShippingUpdate(reverseDeliveryId: $reverseDeliveryId, trackingInput: $trackingInput, labelInput: $labelInput, notifyCustomer: $notifyCustomer) { reverseDelivery { id reverseFulfillmentOrder { id status } } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation ReverseDeliveryShippingUpdate($reverseDeliveryId: ID!, $trackingInput: ReverseDeliveryTrackingInput, $labelInput: ReverseDeliveryLabelInput, $notifyCustomer: Boolean) { reverseDeliveryShippingUpdate(reverseDeliveryId: $reverseDeliveryId, trackingInput: $trackingInput, labelInput: $labelInput, notifyCustomer: $notifyCustomer) { reverseDelivery { createdAt id reverseFulfillmentOrder { createdAt id status } } userErrors { code field message } } }";
         return _graphQlClient.Execute<ReverseDeliveryShippingUpdateData>(gqlQuery, request, cancellationToken);
     }
 

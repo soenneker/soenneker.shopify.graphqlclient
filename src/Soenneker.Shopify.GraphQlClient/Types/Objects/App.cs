@@ -44,6 +44,12 @@ public sealed partial class App : Node
     public Image Banner { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the app was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// Description of the app.
     /// </summary>
     [JsonPropertyName("description")]

@@ -18,14 +18,9 @@ public enum InventoryShipmentRemoveItemsUserErrorCode
     INTERNALERROR,
 
     /// <summary>
-    /// The shipment was not found.
+    /// The quantity is invalid.
     /// </summary>
-    SHIPMENTNOTFOUND,
-
-    /// <summary>
-    /// The item was not found.
-    /// </summary>
-    ITEMNOTFOUND,
+    INVALIDQUANTITY,
 
     /// <summary>
     /// Current shipment status does not support this operation.
@@ -33,13 +28,18 @@ public enum InventoryShipmentRemoveItemsUserErrorCode
     INVALIDSHIPMENTSTATUS,
 
     /// <summary>
+    /// The item was not found.
+    /// </summary>
+    ITEMNOTFOUND,
+
+    /// <summary>
     /// The location selected is not active.
     /// </summary>
     LOCATIONNOTACTIVE,
 
     /// <summary>
-    /// The quantity is invalid.
+    /// The shipment was not found.
     /// </summary>
-    INVALIDQUANTITY
+    SHIPMENTNOTFOUND
 
 }

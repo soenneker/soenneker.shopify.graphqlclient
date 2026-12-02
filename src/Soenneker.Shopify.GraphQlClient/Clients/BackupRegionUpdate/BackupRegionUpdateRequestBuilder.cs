@@ -22,7 +22,7 @@ public sealed partial class BackupRegionUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<BackupRegionUpdateData>> Execute(BackupRegionUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation BackupRegionUpdate($region: BackupRegionUpdateInput) { backupRegionUpdate(region: $region) { backupRegion { id name } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation BackupRegionUpdate($region: BackupRegionUpdateInput) { backupRegionUpdate(region: $region) { backupRegion { createdAt id name } userErrors { code field message } } }";
         return _graphQlClient.Execute<BackupRegionUpdateData>(gqlQuery, request, cancellationToken);
     }
 

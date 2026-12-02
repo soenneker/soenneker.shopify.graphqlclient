@@ -22,7 +22,7 @@ public sealed partial class InventoryShipmentCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventoryShipmentCreateData>> Execute(InventoryShipmentCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventoryShipmentCreate($input: InventoryShipmentCreateInput!) { inventoryShipmentCreate(input: $input) { inventoryShipment { dateCreated dateReceived dateShipped id lineItemTotalQuantity name status totalAcceptedQuantity totalReceivedQuantity totalRejectedQuantity tracking { arrivesAt company trackingNumber trackingUrl } } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventoryShipmentCreate($input: InventoryShipmentCreateInput!) { inventoryShipmentCreate(input: $input) { inventoryShipment { createdAt dateCreated dateReceived dateShipped id lineItemTotalQuantity name status totalAcceptedQuantity totalReceivedQuantity totalRejectedQuantity tracking { arrivesAt company trackingNumber trackingUrl } } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventoryShipmentCreateData>(gqlQuery, request, cancellationToken);
     }
 

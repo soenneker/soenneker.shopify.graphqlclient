@@ -22,7 +22,7 @@ public sealed partial class SegmentCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<SegmentCreateData>> Execute(SegmentCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation SegmentCreate($name: String!, $query: String!) { segmentCreate(name: $name, query: $query) { segment { creationDate id lastEditDate name query } userErrors { field message } } }";
+        const string gqlQuery = @"mutation SegmentCreate($name: String!, $query: String!) { segmentCreate(name: $name, query: $query) { segment { createdAt creationDate id lastEditDate name query } userErrors { field message } } }";
         return _graphQlClient.Execute<SegmentCreateData>(gqlQuery, request, cancellationToken);
     }
 

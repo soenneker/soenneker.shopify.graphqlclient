@@ -13,6 +13,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class CustomerVisit : CustomerMoment, Node
 {
     /// <summary>
+    /// The date and time when the customer visit was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// A globally-unique ID.
     /// </summary>
     [JsonPropertyName("id")]

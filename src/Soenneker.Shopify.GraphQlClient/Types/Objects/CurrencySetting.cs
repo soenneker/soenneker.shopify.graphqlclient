@@ -11,6 +11,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class CurrencySetting
 {
     /// <summary>
+    /// The date and time when the currency setting was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The currency's ISO code.
     /// </summary>
     [JsonPropertyName("currencyCode")]

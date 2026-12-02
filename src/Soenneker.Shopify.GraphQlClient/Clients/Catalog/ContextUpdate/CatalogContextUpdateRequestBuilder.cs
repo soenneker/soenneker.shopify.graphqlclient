@@ -22,7 +22,7 @@ public sealed partial class CatalogContextUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CatalogContextUpdateData>> Execute(CatalogContextUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CatalogContextUpdate($catalogId: ID!, $contextsToAdd: CatalogContextInput, $contextsToRemove: CatalogContextInput) { catalogContextUpdate(catalogId: $catalogId, contextsToAdd: $contextsToAdd, contextsToRemove: $contextsToRemove) { catalog { id status title } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CatalogContextUpdate($catalogId: ID!, $contextsToAdd: CatalogContextInput, $contextsToRemove: CatalogContextInput) { catalogContextUpdate(catalogId: $catalogId, contextsToAdd: $contextsToAdd, contextsToRemove: $contextsToRemove) { catalog { createdAt id status title } userErrors { code field message } } }";
         return _graphQlClient.Execute<CatalogContextUpdateData>(gqlQuery, request, cancellationToken);
     }
 

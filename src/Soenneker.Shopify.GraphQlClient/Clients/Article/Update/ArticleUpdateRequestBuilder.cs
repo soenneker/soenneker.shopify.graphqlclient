@@ -22,7 +22,7 @@ public sealed partial class ArticleUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ArticleUpdateData>> Execute(ArticleUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ArticleUpdate($id: ID!, $article: ArticleUpdateInput!, $blog: ArticleBlogInput) { articleUpdate(id: $id, article: $article, blog: $blog) { article { author { name } blog { commentPolicy createdAt handle id tags templateSuffix title updatedAt } body createdAt defaultCursor handle id image { altText height id originalSrc src thumbhash width } isPublished publishedAt summary tags templateSuffix title updatedAt } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation ArticleUpdate($id: ID!, $article: ArticleUpdateInput!, $blog: ArticleBlogInput) { articleUpdate(id: $id, article: $article, blog: $blog) { article { author { name } blog { commentPolicy createdAt handle id tags templateSuffix title updatedAt } body createdAt defaultCursor handle id image { altText createdAt height id originalSrc src thumbhash width } isPublished publishedAt summary tags templateSuffix title updatedAt } userErrors { code field message } } }";
         return _graphQlClient.Execute<ArticleUpdateData>(gqlQuery, request, cancellationToken);
     }
 

@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Tracks the balance in a cash drawer for a point of sale device over the course of a shift.
+/// Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
 /// </summary>
 public sealed partial class CashTrackingSession : Node
 {
@@ -51,6 +51,12 @@ public sealed partial class CashTrackingSession : Node
     /// </summary>
     [JsonPropertyName("closingTime")]
     public DateTimeOffset? ClosingTime { get; init; }
+
+    /// <summary>
+    /// The date and time when the cash tracking session was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
     /// The expected balance at the end of the session or the expected current balance for sessions that are still open.

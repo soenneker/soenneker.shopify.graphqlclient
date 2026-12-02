@@ -8,24 +8,9 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryTransferEditUserErrorCode
 {
     /// <summary>
-    /// Unexpected internal error happened.
+    /// One or more tags are not valid.
     /// </summary>
-    INTERNALERROR,
-
-    /// <summary>
-    /// The transfer was not found.
-    /// </summary>
-    TRANSFERNOTFOUND,
-
-    /// <summary>
-    /// The location of a transfer cannot be updated. Only Draft Transfers can mutate their locations.
-    /// </summary>
-    TRANSFERLOCATIONIMMUTABLE,
-
-    /// <summary>
-    /// The origin location cannot be the same as the destination location.
-    /// </summary>
-    TRANSFERORIGINCANNOTBETHESAMEASDESTINATION,
+    INVALIDTAG,
 
     /// <summary>
     /// The location selected is not active.
@@ -38,18 +23,33 @@ public enum InventoryTransferEditUserErrorCode
     LOCATIONNOTFOUND,
 
     /// <summary>
-    /// The item is not stocked at the intended location.
-    /// </summary>
-    INVENTORYSTATENOTACTIVE,
-
-    /// <summary>
     /// The tag exceeds the maximum length.
     /// </summary>
     TAGEXCEEDSMAXLENGTH,
 
     /// <summary>
-    /// One or more tags are not valid.
+    /// The location of a transfer cannot be updated. Only Draft Transfers can mutate their locations.
     /// </summary>
-    INVALIDTAG
+    TRANSFERLOCATIONIMMUTABLE,
+
+    /// <summary>
+    /// The transfer was not found.
+    /// </summary>
+    TRANSFERNOTFOUND,
+
+    /// <summary>
+    /// The origin location cannot be the same as the destination location.
+    /// </summary>
+    TRANSFERORIGINCANNOTBETHESAMEASDESTINATION,
+
+    /// <summary>
+    /// Unexpected internal error happened.
+    /// </summary>
+    INTERNALERROR,
+
+    /// <summary>
+    /// The item is not stocked at the intended location.
+    /// </summary>
+    INVENTORYSTATENOTACTIVE
 
 }

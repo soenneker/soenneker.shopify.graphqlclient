@@ -708,6 +708,10 @@ type AdditionalFeeSale implements Sale {
   """
   additionalFee: SaleAdditionalFee!
   """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
+  """
   The unique ID for the sale.
   """
   id: ID!
@@ -749,6 +753,10 @@ type AdjustmentSale implements Sale {
   The type of order action that the sale represents.
   """
   actionType: SaleActionType!
+  """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
   """
   The unique ID for the sale.
   """
@@ -828,6 +836,10 @@ type AndroidApplication {
   """
   applicationId: String
   """
+  The date and time when the mobile platform application was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -882,6 +894,10 @@ type App implements Node {
   Banner image for the app.
   """
   banner: Image!
+  """
+  The date and time when the app was created.
+  """
+  createdAt: DateTime!
   """
   Description of the app.
   """
@@ -1014,6 +1030,10 @@ type AppCatalog implements Catalog & Node {
   The apps associated with the catalog.
   """
   apps(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): AppConnection!
+  """
+  The date and time when the catalog was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -1311,6 +1331,10 @@ type AppInstallation implements HasMetafields & Node {
   Channel associated with the installed application.
   """
   channel: Channel @deprecated(reason: "Use the root-level \u0060channels\u0060 query instead.")
+  """
+  The date and time when the app installation was created.
+  """
+  createdAt: DateTime!
   """
   Credits that can be used towards future app purchases.
   """
@@ -2474,6 +2498,10 @@ type AppleApplication {
   The iOS App ID.
   """
   appId: String
+  """
+  The date and time when the mobile platform application was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -4691,6 +4719,10 @@ type CalculatedAutomaticDiscountApplication implements CalculatedDiscountApplica
   """
   appliedTo: DiscountApplicationLevel!
   """
+  The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+  """
+  createdAt: DateTime!
+  """
   The description of discount application. Indicates the reason why the discount was applied.
   """
   description: String
@@ -4738,6 +4770,10 @@ interface CalculatedDiscountApplication {
   The level at which the discount was applied.
   """
   appliedTo: DiscountApplicationLevel!
+  """
+  The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+  """
+  createdAt: DateTime!
   """
   The description of discount application. Indicates the reason why the discount was applied.
   """
@@ -4808,6 +4844,10 @@ type CalculatedDiscountCodeApplication implements CalculatedDiscountApplication 
   The string identifying the discount code that was used at the time of application.
   """
   code: String!
+  """
+  The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+  """
+  createdAt: DateTime!
   """
   The description of discount application. Indicates the reason why the discount was applied.
   """
@@ -5182,6 +5222,10 @@ type CalculatedLineItem {
   """
   calculatedDiscountAllocations: [CalculatedDiscountAllocation!]!
   """
+  The date and time when the line item was created. For a line item that the edit adds, the date and time when the edit staged it.
+  """
+  createdAt: DateTime!
+  """
   A list of attributes that represent custom features or special requests.
   """
   customAttributes: [Attribute!]!
@@ -5304,6 +5348,10 @@ type CalculatedManualDiscountApplication implements CalculatedDiscountApplicatio
   The level at which the discount was applied.
   """
   appliedTo: DiscountApplicationLevel!
+  """
+  The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+  """
+  createdAt: DateTime!
   """
   The description of discount application. Indicates the reason why the discount was applied.
   """
@@ -5517,6 +5565,10 @@ type CalculatedScriptDiscountApplication implements CalculatedDiscountApplicatio
   The level at which the discount was applied.
   """
   appliedTo: DiscountApplicationLevel!
+  """
+  The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+  """
+  createdAt: DateTime!
   """
   The description of discount application. Indicates the reason why the discount was applied.
   """
@@ -5797,6 +5849,10 @@ type CartTransform implements HasMetafields & Node {
   """
   blockOnFailure: Boolean!
   """
+  The date and time when the cart transform was created.
+  """
+  createdAt: DateTime!
+  """
   The ID for the Cart Transform function.
   """
   functionId: String!
@@ -6022,13 +6078,17 @@ type CashRoundingAdjustment {
 }
 
 """
-Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift.
+Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
 """
 type CashTrackingAdjustment implements Node {
   """
   The amount of cash being added or removed.
   """
   cash: MoneyV2!
+  """
+  The date and time when the cash tracking adjustment was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -6080,7 +6140,7 @@ type CashTrackingAdjustmentEdge {
 }
 
 """
-Tracks the balance in a cash drawer for a point of sale device over the course of a shift.
+Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
 """
 type CashTrackingSession implements Node {
   """
@@ -6111,6 +6171,10 @@ type CashTrackingSession implements Node {
   When the session was closed.
   """
   closingTime: DateTime
+  """
+  The date and time when the cash tracking session was created.
+  """
+  createdAt: DateTime!
   """
   The expected balance at the end of the session or the expected current balance for sessions that are still open.
   """
@@ -6268,6 +6332,10 @@ A catalog can be associated with a specific context, such as a [`Market`](https:
 Catalogs can optionally include a publication to control product visibility and a price list to customize pricing. When a publication isn't associated with a catalog, product availability is determined by the sales channel.
 """
 interface Catalog implements Node {
+  """
+  The date and time when the catalog was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -6741,6 +6809,10 @@ type Channel implements Node {
   The list of collections published to the channel.
   """
   collections(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): CollectionConnection!
+  """
+  The date and time when the channel was created.
+  """
+  createdAt: DateTime!
   """
   A unique, human-readable identifier for the channel within the shop. Set during [`channelCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/channelCreate) or auto-generated from the specification handle and account ID. Use with [`channelByHandle`](https://shopify.dev/docs/api/admin-graphql/latest/queries/channelByHandle) for lookups.
   """
@@ -10997,6 +11069,10 @@ Possible error codes that can be returned by `CombinedListingUpdateUserError`.
 """
 enum CombinedListingUpdateUserErrorCode {
   """
+  A bundle product cannot be added as a combined listing child.
+  """
+  BUNDLE_PRODUCT_CANNOT_BE_CHILD
+  """
   Unable to add duplicated products.
   """
   CANNOT_HAVE_DUPLICATED_PRODUCTS
@@ -12155,6 +12231,10 @@ The role for a [company contact](https://shopify.dev/api/admin-graphql/latest/ob
 """
 type CompanyContactRole implements Node {
   """
+  The date and time when the company contact role was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -12707,6 +12787,10 @@ type CompanyLocationCatalog implements Catalog & Node {
   """
   companyLocationsCount: Count
   """
+  The date and time when the catalog was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -12973,6 +13057,10 @@ type CompanyLocationStaffMemberAssignment implements Node {
   The company location the staff member is assigned to.
   """
   companyLocation: CompanyLocation!
+  """
+  The date and time when the staff member assignment was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -15264,6 +15352,10 @@ A setting for a presentment currency.
 """
 type CurrencySetting {
   """
+  The date and time when the currency setting was created.
+  """
+  createdAt: DateTime!
+  """
   The currency's ISO code.
   """
   currencyCode: CurrencyCode!
@@ -15398,6 +15490,7 @@ type Customer implements CommentEventSubject & HasEvents & HasMetafieldDefinitio
   """
   The full name of the customer, based on the values for first_name and last_name. If the first_name and
   last_name are not available, then this falls back to the customer's email address, and if that is not available, the customer's phone number.
+  An app that isn't approved to read the customer's email address or phone number gets the customer's ID instead of that fallback.
   """
   displayName: String!
   """
@@ -15571,6 +15664,10 @@ type CustomerAccountAppExtensionPage implements CustomerAccountPage & Navigable 
   """
   appExtensionUuid: String
   """
+  The date and time when the customer account page was created.
+  """
+  createdAt: DateTime!
+  """
   A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID.
   """
   defaultCursor: String!
@@ -15592,6 +15689,10 @@ type CustomerAccountAppExtensionPage implements CustomerAccountPage & Navigable 
 A native page for the customer account navigation menu.
 """
 type CustomerAccountNativePage implements CustomerAccountPage & Navigable & Node {
+  """
+  The date and time when the customer account page was created.
+  """
+  createdAt: DateTime!
   """
   A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID.
   """
@@ -15640,6 +15741,10 @@ enum CustomerAccountNativePagePageType {
 A customer account page.
 """
 interface CustomerAccountPage implements Navigable & Node {
+  """
+  The date and time when the customer account page was created.
+  """
+  createdAt: DateTime!
   """
   A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID.
   """
@@ -16931,6 +17036,10 @@ The payment method supports types included in the [`CustomerPaymentInstrument`](
 """
 type CustomerPaymentMethod implements Node {
   """
+  The date and time when the customer payment method was created.
+  """
+  createdAt: DateTime!
+  """
   The customer to whom the payment method belongs.
   """
   customer: Customer
@@ -17706,6 +17815,10 @@ type CustomerSegmentMember implements HasMetafields {
   """
   amountSpent: MoneyV2
   """
+  The date and time when the member's customer record was created.
+  """
+  createdAt: DateTime!
+  """
   The member's default address.
   """
   defaultAddress: MailingAddress
@@ -17718,7 +17831,7 @@ type CustomerSegmentMember implements HasMetafields {
   """
   defaultPhoneNumber: CustomerPhoneNumber
   """
-  The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used.
+  The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used. An app that isn't approved to read the customer's email address or phone number gets the member's ID instead of that fallback.
   """
   displayName: String!
   """
@@ -18375,6 +18488,10 @@ The visit captures attribution data such as [`UTMParameters`](https://shopify.de
 """
 type CustomerVisit implements CustomerMoment & Node {
   """
+  The date and time when the customer visit was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -18757,6 +18874,10 @@ Once deleted, the deletion event is the only trace of the original's existence,
 as the resource itself has been removed and can no longer be accessed.
 """
 type DeletionEvent {
+  """
+  The date and time when the deletion event was created.
+  """
+  createdAt: DateTime!
   """
   The date and time when the deletion event for the related resource was generated.
   """
@@ -19338,6 +19459,10 @@ A delivery customization.
 """
 type DeliveryCustomization implements HasMetafieldDefinitions & HasMetafields & Node {
   """
+  The date and time when the delivery customization was created.
+  """
+  createdAt: DateTime!
+  """
   The enabled status of the delivery customization.
   """
   enabled: Boolean!
@@ -19658,6 +19783,10 @@ profiles.
 """
 type DeliveryLocationGroup implements Node {
   """
+  The date and time when the location group was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -19869,6 +19998,10 @@ type DeliveryMethodDefinition implements Node {
   """
   active: Boolean!
   """
+  The date and time when the method definition was created.
+  """
+  createdAt: DateTime!
+  """
   The description of the method definition. Only available on shipping rates that are custom.
   """
   description: String
@@ -20035,6 +20168,10 @@ type DeliveryParticipant implements Node {
   The carrier used for this participant.
   """
   carrierService: DeliveryCarrierService!
+  """
+  The date and time when the participant was created.
+  """
+  createdAt: DateTime!
   """
   The merchant-defined fixed fee for this participant.
   """
@@ -20463,6 +20600,10 @@ Returns enabled delivery promise participants.
 """
 type DeliveryPromiseParticipant implements Node {
   """
+  The date and time when the promise participant was created.
+  """
+  createdAt: DateTime!
+  """
   The ID of the promise participant.
   """
   id: ID!
@@ -20667,6 +20808,10 @@ input DeliveryProvinceInput {
 The merchant-defined rate of the [DeliveryMethodDefinition](https://shopify.dev/api/admin-graphql/latest/objects/DeliveryMethodDefinition).
 """
 type DeliveryRateDefinition implements Node {
+  """
+  The date and time when the rate definition was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -22017,6 +22162,10 @@ type DiscountAutomaticNode implements HasEvents & HasMetafieldDefinitions & HasM
   """
   automaticDiscount: DiscountAutomatic!
   """
+  The date and time when the automatic discount was created.
+  """
+  createdAt: DateTime!
+  """
   The paginated list of events associated with the host subject.
   """
   events(first: Int, after: String, last: Int, before: String, reverse: Boolean = false, sortKey: EventSortKeys = ID, query: String): EventConnection!
@@ -22178,7 +22327,7 @@ type DiscountCodeApp {
   """
   appliesOnSubscription: Boolean!
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean!
   """
@@ -22333,7 +22482,7 @@ input DiscountCodeAppInput {
   """
   endsAt: DateTime
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean
   """
@@ -22450,7 +22599,7 @@ without the need for customers to enter a code.
 """
 type DiscountCodeBasic {
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean!
   """
@@ -22615,7 +22764,7 @@ input DiscountCodeBasicInput {
   """
   endsAt: DateTime
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean
   """
@@ -22729,7 +22878,7 @@ without the need for customers to enter a code.
 """
 type DiscountCodeBxgy {
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean!
   """
@@ -22888,7 +23037,7 @@ input DiscountCodeBxgyInput {
   """
   endsAt: DateTime
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean
   """
@@ -23002,7 +23151,7 @@ type DiscountCodeFreeShipping {
   """
   appliesOnSubscription: Boolean!
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean!
   """
@@ -23173,7 +23322,7 @@ input DiscountCodeFreeShippingInput {
   """
   endsAt: DateTime
   """
-  Whether a customer can only use the discount once.
+  Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
   """
   appliesOncePerCustomer: Boolean
   """
@@ -23250,6 +23399,10 @@ type DiscountCodeNode implements HasEvents & HasMetafieldDefinitions & HasMetafi
   The underlying code discount object.
   """
   codeDiscount: DiscountCode!
+  """
+  The date and time when the code discount was created.
+  """
+  createdAt: DateTime!
   """
   The paginated list of events associated with the host subject.
   """
@@ -23981,6 +24134,10 @@ Learn more about working with [Shopify's discount model](https://shopify.dev/doc
 including related mutations, limitations, and considerations.
 """
 type DiscountNode implements HasEvents & HasMetafieldDefinitions & HasMetafields & Node {
+  """
+  The date and time when the discount was created.
+  """
+  createdAt: DateTime!
   """
   A discount that's applied at checkout or on cart.
   
@@ -25527,6 +25684,10 @@ type DraftOrderLineItem implements Node {
   """
   components: [DraftOrderLineItem!]!
   """
+  The date and time when the draft order line item was created.
+  """
+  createdAt: DateTime!
+  """
   Whether the line item is custom (`true`) or contains a product variant (`false`).
   """
   custom: Boolean!
@@ -26008,6 +26169,10 @@ Represents a draft order tag.
 """
 type DraftOrderTag implements Node {
   """
+  The date and time when the draft order tag was created.
+  """
+  createdAt: DateTime!
+  """
   Handle of draft order tag.
   """
   handle: String!
@@ -26087,6 +26252,10 @@ type DutySale implements Sale {
   The type of order action that the sale represents.
   """
   actionType: SaleActionType!
+  """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
   """
   The duty for the associated sale.
   """
@@ -26527,6 +26696,10 @@ enum EventSubjectType {
 An item for exchange.
 """
 type ExchangeLineItem implements Node {
+  """
+  The date and time when the exchange line item was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -26996,6 +27169,10 @@ type FeeSale implements Sale {
   The type of order action that the sale represents.
   """
   actionType: SaleActionType!
+  """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
   """
   The fee associated with the sale. It can be null if the fee was deleted.
   """
@@ -29368,6 +29545,10 @@ The line item provides additional fulfillment data including whether the item re
 """
 type FulfillmentOrderLineItem implements Node {
   """
+  The date and time when the fulfillment order line item was created.
+  """
+  createdAt: DateTime!
+  """
   The financial summary for the Fulfillment Order's Line Items.
   """
   financialSummaries: [FulfillmentOrderLineItemFinancialSummary!]!
@@ -29601,6 +29782,10 @@ type FulfillmentOrderLocationForMove {
   """
   availableLineItemsCount: Count
   """
+  The date and time when the location that the fulfillment order can move to was created.
+  """
+  createdAt: DateTime!
+  """
   The location being considered as the fulfillment order's new assigned location.
   """
   location: Location!
@@ -29661,6 +29846,10 @@ A request made by the merchant or an order management app to a fulfillment servi
 for a fulfillment order.
 """
 type FulfillmentOrderMerchantRequest implements Node {
+  """
+  The date and time when the merchant request was created.
+  """
+  createdAt: DateTime!
   """
   The fulfillment order associated with the merchant request.
   """
@@ -31327,6 +31516,10 @@ type GiftCardCreditTransaction implements GiftCardTransaction & HasMetafields & 
   """
   amount: MoneyV2!
   """
+  The date and time when the gift card transaction was created.
+  """
+  createdAt: DateTime!
+  """
   The gift card that the transaction belongs to.
   """
   giftCard: GiftCard!
@@ -31437,6 +31630,10 @@ type GiftCardDebitTransaction implements GiftCardTransaction & HasMetafields & N
   The amount of the transaction.
   """
   amount: MoneyV2!
+  """
+  The date and time when the gift card transaction was created.
+  """
+  createdAt: DateTime!
   """
   The gift card that the transaction belongs to.
   """
@@ -31582,6 +31779,10 @@ type GiftCardSale implements Sale {
   The type of order action that the sale represents.
   """
   actionType: SaleActionType!
+  """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
   """
   The unique ID for the sale.
   """
@@ -31774,6 +31975,10 @@ interface GiftCardTransaction implements HasMetafields {
   The amount of the transaction.
   """
   amount: MoneyV2!
+  """
+  The date and time when the gift card transaction was created.
+  """
+  createdAt: DateTime!
   """
   The gift card that the transaction belongs to.
   """
@@ -32068,6 +32273,11 @@ type Image implements HasMetafields & HasPublishedTranslations {
   A word or phrase to share the nature or contents of an image.
   """
   altText: String
+  """
+  The date and time when the image was created.
+  Returns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.
+  """
+  createdAt: DateTime
   """
   The original height of the image in pixels. Returns `null` if the image isn't hosted by Shopify.
   """
@@ -33908,6 +34118,10 @@ Represents an inventory shipment.
 """
 type InventoryShipment implements Node {
   """
+  The date and time when the inventory shipment was created.
+  """
+  createdAt: DateTime!
+  """
   The date the shipment was created in UTC.
   """
   dateCreated: DateTime
@@ -34126,49 +34340,49 @@ enum InventoryShipmentCreateInTransitUserErrorCode {
   """
   DUPLICATE_ITEM
   """
-  The quantity is invalid.
-  """
-  INVALID_QUANTITY
-  """
-  The item was not found.
-  """
-  ITEM_NOT_FOUND
-  """
-  Current transfer status does not support this operation.
-  """
-  INVALID_TRANSFER_STATUS
-  """
-  The item does not track inventory.
-  """
-  UNTRACKED_ITEM
-  """
   The shipment input cannot be empty.
   """
   EMPTY_SHIPMENT_INPUT
   """
-  The list of line items is empty.
+  This request is currently in progress, please try again.
   """
-  ITEMS_EMPTY
+  IDEMPOTENCY_CONCURRENT_REQUEST
   """
-  The transfer was not found.
+  The same idempotency key cannot be used with different operation parameters.
   """
-  TRANSFER_NOT_FOUND
+  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
   """
-  The URL is invalid.
+  A previous request with this idempotency key failed. Retry with a new idempotency key.
   """
-  INVALID_URL
-  """
-  The shipment input is invalid.
-  """
-  INVALID_SHIPMENT_INPUT
+  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
   """
   One or more items are not valid.
   """
   INVALID_ITEM
   """
-  The item is not stocked at the intended location.
+  The quantity is invalid.
   """
-  INVENTORY_STATE_NOT_ACTIVE
+  INVALID_QUANTITY
+  """
+  The shipment input is invalid.
+  """
+  INVALID_SHIPMENT_INPUT
+  """
+  Current transfer status does not support this operation.
+  """
+  INVALID_TRANSFER_STATUS
+  """
+  The URL is invalid.
+  """
+  INVALID_URL
+  """
+  The item was not found.
+  """
+  ITEM_NOT_FOUND
+  """
+  The list of line items is empty.
+  """
+  ITEMS_EMPTY
   """
   The location selected is not active.
   """
@@ -34178,17 +34392,17 @@ enum InventoryShipmentCreateInTransitUserErrorCode {
   """
   SHIPMENT_NOT_FOUND
   """
-  This request is currently in progress, please try again.
+  The transfer was not found.
   """
-  IDEMPOTENCY_CONCURRENT_REQUEST
+  TRANSFER_NOT_FOUND
   """
-  A previous request with this idempotency key failed. Retry with a new idempotency key.
+  The item does not track inventory.
   """
-  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
+  UNTRACKED_ITEM
   """
-  The same idempotency key cannot be used with different operation parameters.
+  The item is not stocked at the intended location.
   """
-  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
+  INVENTORY_STATE_NOT_ACTIVE
 }
 
 """
@@ -34258,65 +34472,69 @@ enum InventoryShipmentCreateUserErrorCode {
   """
   BARCODE_TOO_LONG
   """
-  The shipment input cannot be empty.
-  """
-  EMPTY_SHIPMENT_INPUT
-  """
-  The item was not found.
-  """
-  ITEM_NOT_FOUND
-  """
-  The transfer was not found.
-  """
-  TRANSFER_NOT_FOUND
-  """
-  Current transfer status does not support this operation.
-  """
-  INVALID_TRANSFER_STATUS
-  """
   Bundled items cannot be used for this operation.
   """
   BUNDLED_ITEM
-  """
-  The quantity is invalid.
-  """
-  INVALID_QUANTITY
-  """
-  The item does not track inventory.
-  """
-  UNTRACKED_ITEM
   """
   A single item can't be listed twice.
   """
   DUPLICATE_ITEM
   """
-  The shipment input is invalid.
+  The shipment input cannot be empty.
   """
-  INVALID_SHIPMENT_INPUT
-  """
-  One or more items are not valid.
-  """
-  INVALID_ITEM
-  """
-  The URL is invalid.
-  """
-  INVALID_URL
-  """
-  The location selected is not active.
-  """
-  LOCATION_NOT_ACTIVE
+  EMPTY_SHIPMENT_INPUT
   """
   This request is currently in progress, please try again.
   """
   IDEMPOTENCY_CONCURRENT_REQUEST
   """
+  The same idempotency key cannot be used with different operation parameters.
+  """
+  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
+  """
   A previous request with this idempotency key failed. Retry with a new idempotency key.
   """
   IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
   """
-  The same idempotency key cannot be used with different operation parameters.
+  One or more items are not valid.
   """
-  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
+  INVALID_ITEM
+  """
+  The quantity is invalid.
+  """
+  INVALID_QUANTITY
+  """
+  The shipment input is invalid.
+  """
+  INVALID_SHIPMENT_INPUT
+  """
+  Current transfer status does not support this operation.
+  """
+  INVALID_TRANSFER_STATUS
+  """
+  The URL is invalid.
+  """
+  INVALID_URL
+  """
+  The item was not found.
+  """
+  ITEM_NOT_FOUND
+  """
+  The location selected is not active.
+  """
+  LOCATION_NOT_ACTIVE
+  """
+  The shipment was not found.
+  """
+  SHIPMENT_NOT_FOUND
+  """
+  The transfer was not found.
+  """
+  TRANSFER_NOT_FOUND
+  """
+  The item does not track inventory.
+  """
+  UNTRACKED_ITEM
   """
   The idempotency record was found but the associated scheduled changes no longer exist.
   """
@@ -34606,41 +34824,25 @@ Possible error codes that can be returned by `InventoryShipmentReceiveUserError`
 """
 enum InventoryShipmentReceiveUserErrorCode {
   """
-  The location selected can't be found.
-  """
-  LOCATION_NOT_FOUND
-  """
   This request is currently in progress, please try again.
   """
   IDEMPOTENCY_CONCURRENT_REQUEST
-  """
-  A previous request with this idempotency key failed. Retry with a new idempotency key.
-  """
-  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
   """
   The same idempotency key cannot be used with different operation parameters.
   """
   IDEMPOTENCY_KEY_PARAMETER_MISMATCH
   """
-  Unexpected internal error happened.
+  A previous request with this idempotency key failed. Retry with a new idempotency key.
   """
-  INTERNAL_ERROR
-  """
-  Current shipment status does not support this operation.
-  """
-  INVALID_SHIPMENT_STATUS
-  """
-  The item is not stocked at the intended location.
-  """
-  INVENTORY_STATE_NOT_ACTIVE
-  """
-  The shipment was not found.
-  """
-  SHIPMENT_NOT_FOUND
+  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
   """
   The quantity is invalid.
   """
   INVALID_QUANTITY
+  """
+  Current shipment status does not support this operation.
+  """
+  INVALID_SHIPMENT_STATUS
   """
   The item was not found.
   """
@@ -34649,6 +34851,22 @@ enum InventoryShipmentReceiveUserErrorCode {
   The location selected is not active.
   """
   LOCATION_NOT_ACTIVE
+  """
+  The shipment was not found.
+  """
+  SHIPMENT_NOT_FOUND
+  """
+  The location selected can't be found.
+  """
+  LOCATION_NOT_FOUND
+  """
+  Unexpected internal error happened.
+  """
+  INTERNAL_ERROR
+  """
+  The item is not stocked at the intended location.
+  """
+  INVENTORY_STATE_NOT_ACTIVE
 }
 
 """
@@ -34696,25 +34914,25 @@ enum InventoryShipmentRemoveItemsUserErrorCode {
   """
   INTERNAL_ERROR
   """
-  The shipment was not found.
+  The quantity is invalid.
   """
-  SHIPMENT_NOT_FOUND
-  """
-  The item was not found.
-  """
-  ITEM_NOT_FOUND
+  INVALID_QUANTITY
   """
   Current shipment status does not support this operation.
   """
   INVALID_SHIPMENT_STATUS
   """
+  The item was not found.
+  """
+  ITEM_NOT_FOUND
+  """
   The location selected is not active.
   """
   LOCATION_NOT_ACTIVE
   """
-  The quantity is invalid.
+  The shipment was not found.
   """
-  INVALID_QUANTITY
+  SHIPMENT_NOT_FOUND
 }
 
 """
@@ -34904,14 +35122,6 @@ enum InventoryShipmentUpdateItemQuantitiesUserErrorCode {
   """
   LOCATION_NOT_FOUND
   """
-  The shipment was not found.
-  """
-  SHIPMENT_NOT_FOUND
-  """
-  The item was not found.
-  """
-  ITEM_NOT_FOUND
-  """
   The quantity is invalid.
   """
   INVALID_QUANTITY
@@ -34920,9 +35130,17 @@ enum InventoryShipmentUpdateItemQuantitiesUserErrorCode {
   """
   INVALID_SHIPMENT_STATUS
   """
+  The item was not found.
+  """
+  ITEM_NOT_FOUND
+  """
   The location selected is not active.
   """
   LOCATION_NOT_ACTIVE
+  """
+  The shipment was not found.
+  """
+  SHIPMENT_NOT_FOUND
 }
 
 """
@@ -34931,6 +35149,10 @@ Tracks the movement of [`InventoryItem`](https://shopify.dev/docs/api/admin-grap
 Transfers progress through multiple [`statuses`](https://shopify.dev/docs/api/admin-graphql/latest/enums/InventoryTransferStatus). The transfer maintains [`LocationSnapshot`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LocationSnapshot) objects of location details to preserve historical data even if locations change or are deleted later.
 """
 type InventoryTransfer implements CommentEventSubject & HasEvents & HasMetafieldDefinitions & HasMetafields & Node {
+  """
+  The date and time when the inventory transfer was created.
+  """
+  createdAt: DateTime!
   """
   The date and time the inventory transfer was created in UTC format.
   """
@@ -35151,17 +35373,45 @@ Possible error codes that can be returned by `InventoryTransferCreateAsReadyToSh
 """
 enum InventoryTransferCreateAsReadyToShipUserErrorCode {
   """
-  The transfer was not found.
+  Bundled items cannot be used for this operation.
   """
-  TRANSFER_NOT_FOUND
+  BUNDLED_ITEM
   """
-  The list of line items is empty.
+  A single item can't be listed twice.
   """
-  ITEMS_EMPTY
+  DUPLICATE_ITEM
+  """
+  This request is currently in progress, please try again.
+  """
+  IDEMPOTENCY_CONCURRENT_REQUEST
+  """
+  The same idempotency key cannot be used with different operation parameters.
+  """
+  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
+  """
+  A previous request with this idempotency key failed. Retry with a new idempotency key.
+  """
+  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
+  """
+  The quantity is invalid.
+  """
+  INVALID_QUANTITY
+  """
+  One or more tags are not valid.
+  """
+  INVALID_TAG
   """
   Current transfer status does not support this operation.
   """
   INVALID_TRANSFER_STATUS
+  """
+  The item was not found.
+  """
+  ITEM_NOT_FOUND
+  """
+  The list of line items is empty.
+  """
+  ITEMS_EMPTY
   """
   The location selected is not active.
   """
@@ -35171,53 +35421,25 @@ enum InventoryTransferCreateAsReadyToShipUserErrorCode {
   """
   LOCATION_NOT_FOUND
   """
-  The origin location cannot be the same as the destination location.
+  A location is required for this operation.
   """
-  TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION
+  LOCATION_REQUIRED
   """
   The tag exceeds the maximum length.
   """
   TAG_EXCEEDS_MAX_LENGTH
   """
-  One or more tags are not valid.
+  The transfer was not found.
   """
-  INVALID_TAG
+  TRANSFER_NOT_FOUND
   """
-  A location is required for this operation.
+  The origin location cannot be the same as the destination location.
   """
-  LOCATION_REQUIRED
-  """
-  This request is currently in progress, please try again.
-  """
-  IDEMPOTENCY_CONCURRENT_REQUEST
-  """
-  A previous request with this idempotency key failed. Retry with a new idempotency key.
-  """
-  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
-  """
-  The same idempotency key cannot be used with different operation parameters.
-  """
-  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
-  """
-  Bundled items cannot be used for this operation.
-  """
-  BUNDLED_ITEM
+  TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION
   """
   The item does not track inventory.
   """
   UNTRACKED_ITEM
-  """
-  The item was not found.
-  """
-  ITEM_NOT_FOUND
-  """
-  The quantity is invalid.
-  """
-  INVALID_QUANTITY
-  """
-  A single item can't be listed twice.
-  """
-  DUPLICATE_ITEM
   """
   The item is not stocked at the intended location.
   """
@@ -35295,61 +35517,61 @@ Possible error codes that can be returned by `InventoryTransferCreateUserError`.
 """
 enum InventoryTransferCreateUserErrorCode {
   """
-  The transfer was not found.
+  Bundled items cannot be used for this operation.
   """
-  TRANSFER_NOT_FOUND
+  BUNDLED_ITEM
   """
-  The location selected can't be found.
+  A single item can't be listed twice.
   """
-  LOCATION_NOT_FOUND
-  """
-  The location selected is not active.
-  """
-  LOCATION_NOT_ACTIVE
-  """
-  The origin location cannot be the same as the destination location.
-  """
-  TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION
-  """
-  The tag exceeds the maximum length.
-  """
-  TAG_EXCEEDS_MAX_LENGTH
-  """
-  One or more tags are not valid.
-  """
-  INVALID_TAG
+  DUPLICATE_ITEM
   """
   This request is currently in progress, please try again.
   """
   IDEMPOTENCY_CONCURRENT_REQUEST
   """
-  A previous request with this idempotency key failed. Retry with a new idempotency key.
-  """
-  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
-  """
   The same idempotency key cannot be used with different operation parameters.
   """
   IDEMPOTENCY_KEY_PARAMETER_MISMATCH
   """
-  Bundled items cannot be used for this operation.
+  A previous request with this idempotency key failed. Retry with a new idempotency key.
   """
-  BUNDLED_ITEM
-  """
-  The item does not track inventory.
-  """
-  UNTRACKED_ITEM
-  """
-  The item was not found.
-  """
-  ITEM_NOT_FOUND
+  IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
   """
   The quantity is invalid.
   """
   INVALID_QUANTITY
   """
-  A single item can't be listed twice.
+  One or more tags are not valid.
   """
-  DUPLICATE_ITEM
+  INVALID_TAG
+  """
+  The item was not found.
+  """
+  ITEM_NOT_FOUND
+  """
+  The location selected is not active.
+  """
+  LOCATION_NOT_ACTIVE
+  """
+  The location selected can't be found.
+  """
+  LOCATION_NOT_FOUND
+  """
+  The tag exceeds the maximum length.
+  """
+  TAG_EXCEEDS_MAX_LENGTH
+  """
+  The transfer was not found.
+  """
+  TRANSFER_NOT_FOUND
+  """
+  The origin location cannot be the same as the destination location.
+  """
+  TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION
+  """
+  The item does not track inventory.
+  """
+  UNTRACKED_ITEM
   """
   The item is not stocked at the intended location.
   """
@@ -35439,21 +35661,21 @@ Possible error codes that can be returned by `InventoryTransferDuplicateUserErro
 """
 enum InventoryTransferDuplicateUserErrorCode {
   """
-  The transfer was not found.
-  """
-  TRANSFER_NOT_FOUND
-  """
   This request is currently in progress, please try again.
   """
   IDEMPOTENCY_CONCURRENT_REQUEST
+  """
+  The same idempotency key cannot be used with different operation parameters.
+  """
+  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
   """
   A previous request with this idempotency key failed. Retry with a new idempotency key.
   """
   IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED
   """
-  The same idempotency key cannot be used with different operation parameters.
+  The transfer was not found.
   """
-  IDEMPOTENCY_KEY_PARAMETER_MISMATCH
+  TRANSFER_NOT_FOUND
   """
   The quantity is invalid.
   """
@@ -35543,21 +35765,9 @@ Possible error codes that can be returned by `InventoryTransferEditUserError`.
 """
 enum InventoryTransferEditUserErrorCode {
   """
-  Unexpected internal error happened.
+  One or more tags are not valid.
   """
-  INTERNAL_ERROR
-  """
-  The transfer was not found.
-  """
-  TRANSFER_NOT_FOUND
-  """
-  The location of a transfer cannot be updated. Only Draft Transfers can mutate their locations.
-  """
-  TRANSFER_LOCATION_IMMUTABLE
-  """
-  The origin location cannot be the same as the destination location.
-  """
-  TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION
+  INVALID_TAG
   """
   The location selected is not active.
   """
@@ -35567,23 +35777,39 @@ enum InventoryTransferEditUserErrorCode {
   """
   LOCATION_NOT_FOUND
   """
-  The item is not stocked at the intended location.
-  """
-  INVENTORY_STATE_NOT_ACTIVE
-  """
   The tag exceeds the maximum length.
   """
   TAG_EXCEEDS_MAX_LENGTH
   """
-  One or more tags are not valid.
+  The location of a transfer cannot be updated. Only Draft Transfers can mutate their locations.
   """
-  INVALID_TAG
+  TRANSFER_LOCATION_IMMUTABLE
+  """
+  The transfer was not found.
+  """
+  TRANSFER_NOT_FOUND
+  """
+  The origin location cannot be the same as the destination location.
+  """
+  TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION
+  """
+  Unexpected internal error happened.
+  """
+  INTERNAL_ERROR
+  """
+  The item is not stocked at the intended location.
+  """
+  INVENTORY_STATE_NOT_ACTIVE
 }
 
 """
 Represents a line item belonging to an inventory transfer.
 """
 type InventoryTransferLineItem implements Node {
+  """
+  The date and time when the inventory transfer line item was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -38616,6 +38842,10 @@ type MailingAddress implements Node {
   """
   countryCodeV2: CountryCode
   """
+  The date and time when the customer address was created. Null for an address that isn't a saved customer address, such as an order's or a shipping label's address, and for a customer address with no recorded creation time.
+  """
+  createdAt: DateTime
+  """
   The first name of the customer.
   """
   firstName: String
@@ -38969,6 +39199,10 @@ Use catalogs to create distinct shopping experiences for different geographic re
 Learn more about [building a catalog](https://shopify.dev/docs/apps/build/markets/build-catalog) and [managing markets](https://shopify.dev/docs/apps/build/markets).
 """
 type MarketCatalog implements Catalog & Node {
+  """
+  The date and time when the catalog was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -39602,6 +39836,10 @@ A geographic region which comprises a market.
 """
 interface MarketRegion {
   """
+  The date and time when the region was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -39637,6 +39875,10 @@ type MarketRegionCountry implements MarketRegion & Node {
   The ISO code identifying the country.
   """
   code: CountryCode!
+  """
+  The date and time when the region was created.
+  """
+  createdAt: DateTime!
   """
   The currency which this country uses given its market settings.
   """
@@ -40220,6 +40462,10 @@ type MarketWebPresence implements Node {
   `example.ca/en` will load in English.
   """
   alternateLocales: [ShopLocale!]!
+  """
+  The date and time when the web presence was created.
+  """
+  createdAt: DateTime!
   """
   The ShopLocale object for the default locale. When a domain is used, this is the locale that will
   be used when the domain root is accessed. For example, if French is the default locale,
@@ -41636,6 +41882,10 @@ type MarketingEvent implements LegacyInteroperability & Node {
   """
   channelHandle: String
   """
+  The date and time when the marketing event was created.
+  """
+  createdAt: DateTime!
+  """
   A human-readable description of the marketing event.
   """
   description: String
@@ -41961,6 +42211,10 @@ interface Media {
   A word or phrase to share the nature or contents of a media.
   """
   alt: String
+  """
+  The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) when the file was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -49209,7 +49463,7 @@ type Mutation {
   """
   orderEditSetQuantity(id: ID!, lineItemId: ID!, quantity: Int!, restock: Boolean, locationId: ID @deprecated(reason: "No longer supported.")): OrderEditSetQuantityPayload
   """
-  Updates a manual line level discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+  Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
   """
   orderEditUpdateDiscount(id: ID!, discount: OrderEditAppliedDiscountInput!, discountApplicationId: ID!): OrderEditUpdateDiscountPayload
   """
@@ -49795,12 +50049,10 @@ type Mutation {
   """
   productUnpublish(input: ProductUnpublishInput!): ProductUnpublishPayload @deprecated(reason: "Use \u0060publishableUnpublish\u0060 instead.")
   """
-  Updates a [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
-  with attributes such as title, description, vendor, and media.
-  
-  The `productUpdate` mutation helps you modify many products at once, avoiding the tedious or time-consuming
-  process of updating them one by one in the Shopify admin. Common examples including updating
-  product details like status or tags.
+  Updates one [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product),
+  including attributes such as its title, description, vendor, status, tags, and media. To update many products,
+  run `productUpdate` in a
+  [bulk mutation operation](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/imports).
   
   The `productUpdate` mutation doesn't support updating
   [product variants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant).
@@ -49816,7 +50068,7 @@ type Mutation {
   After updating a product, you can make additional changes using one of the following mutations:
   
   - [`productSet`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet):
-  Used to perform multiple operations on products, such as creating or modifying product options and variants.
+  Creates or updates a product's options, variants, and other data in one call.
   - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish):
   Used to publish the product and make it available to customers, if the product is currently unpublished.
   
@@ -52259,6 +52511,10 @@ type OrderAdjustment implements Node {
   """
   amountSet: MoneyBag!
   """
+  The date and time when the order adjustment was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -52364,6 +52620,10 @@ type OrderAgreement implements SalesAgreement {
   The application that created the agreement.
   """
   app: App
+  """
+  The date and time when the sales agreement was created.
+  """
+  createdAt: DateTime!
   """
   The date and time at which the agreement occurred.
   """
@@ -53933,6 +54193,10 @@ type OrderEditAgreement implements SalesAgreement {
   """
   app: App
   """
+  The date and time when the sales agreement was created.
+  """
+  createdAt: DateTime!
+  """
   The date and time at which the agreement occurred.
   """
   happenedAt: DateTime!
@@ -54821,6 +55085,10 @@ type OrderStagedChangeAddCustomItem {
 The discount applied to an item that was added during the current order edit.
 """
 type OrderStagedChangeAddLineItemDiscount {
+  """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
   """
   The description of the discount.
   """
@@ -55840,6 +56108,10 @@ A payment customization.
 """
 type PaymentCustomization implements HasMetafieldDefinitions & HasMetafields & Node {
   """
+  The date and time when the payment customization was created.
+  """
+  createdAt: DateTime!
+  """
   The enabled status of the payment customization.
   """
   enabled: Boolean!
@@ -56106,6 +56378,10 @@ for specific resources (e.g., Order, Subscriptions).
 """
 type PaymentMandateResource {
   """
+  The date and time when the payment mandate was created.
+  """
+  createdAt: DateTime!
+  """
   The ID of the resource that this payment method was created for.
   """
   resourceId: ID
@@ -56249,6 +56525,10 @@ type PaymentSchedule implements Node {
   Date and time when the payment schedule is paid or fulfilled.
   """
   completedAt: DateTime
+  """
+  The date and time when the payment schedule was created.
+  """
+  createdAt: DateTime!
   """
   Whether the payment schedule is due.
   """
@@ -56735,6 +57015,10 @@ type PickupInStoreLocation {
 Represents a mobile device that Shopify Point of Sale has been installed on.
 """
 type PointOfSaleDevice implements Node {
+  """
+  The date and time when the point of sale device was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -57701,6 +57985,10 @@ type PriceRuleDiscountCode implements Node {
   The code to apply the discount.
   """
   code: String!
+  """
+  The date and time when the discount code was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -60564,6 +60852,10 @@ type ProductFeed implements Node {
   """
   country: CountryCode
   """
+  The date and time when the product feed was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -61860,6 +62152,10 @@ type ProductSale implements Sale {
   """
   actionType: SaleActionType!
   """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
+  """
   The unique ID for the sale.
   """
   id: ID!
@@ -62784,6 +63080,10 @@ These are the individual product variants that make up a bundle product,
 where each component has a specific required quantity.
 """
 type ProductVariantComponent implements Node {
+  """
+  The date and time when the product variant component was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -64049,6 +64349,10 @@ type Publication implements Node {
   """
   collections(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): CollectionConnection!
   """
+  The date and time when the publication was created.
+  """
+  createdAt: DateTime!
+  """
   Whether the collection is available to the publication.
   """
   hasCollection(id: ID!): Boolean!
@@ -64557,6 +64861,10 @@ Quantity price breaks lets you offer different rates that are based on the
 amount of a specific variant being ordered.
 """
 type QuantityPriceBreak implements Node {
+  """
+  The date and time when the quantity price break was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -65218,7 +65526,9 @@ type QueryRoot {
   """
   availableBackupRegions: [MarketRegion!]!
   """
-  Returns a list of activated carrier services and associated shop locations that support them.
+  Returns the carrier services that are active at checkout, with the shop locations that support each one. The list includes carriers that Shopify provides, carrier accounts that the merchant connected, and carrier services that apps registered.
+  
+  To list app carrier services, including inactive ones, use the [`carrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/carrierServices) query.
   """
   availableCarrierServices: [DeliveryCarrierServiceAndLocations!]!
   """
@@ -65268,7 +65578,9 @@ type QueryRoot {
   """
   carrierService(id: ID!): DeliveryCarrierService
   """
-  A paginated list of carrier services configured for the shop. Carrier services provide real-time shipping rates from external providers like FedEx, UPS, or custom shipping solutions. Use the `query` parameter to filter results by attributes such as active status.
+  A paginated list of the carrier services that apps registered on the shop with the [`carrierServiceCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/carrierServiceCreate) mutation, whether they're active or not. Use the `query` argument to filter results by attributes such as active status.
+  
+  To get the carrier services that are active at checkout and the locations that support each one, use the [`availableCarrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/availableCarrierServices) query. That query also includes carriers that Shopify provides and carrier accounts that the merchant connected.
   """
   carrierServices(first: Int, after: String, last: Int, before: String, reverse: Boolean = false, sortKey: CarrierServiceSortKeys = ID, query: String): DeliveryCarrierServiceConnection!
   """
@@ -65282,7 +65594,7 @@ type QueryRoot {
   """
   cartTransforms(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): CartTransformConnection!
   """
-  Returns a `CashTrackingSession` resource by ID.
+  Returns a `CashTrackingSession` resource by ID. Returns `null` if the session's location doesn't have a POS Pro subscription.
   """
   cashTrackingSession(id: ID!): CashTrackingSession
   """
@@ -65334,7 +65646,7 @@ type QueryRoot {
   """
   channel(id: ID!): Channel
   """
-  The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system.
+  The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned, unless the application has the `read_all_channels` access scope. With that scope, channels that other applications established are returned too. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system.
   """
   channels(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): ChannelConnection!
   """
@@ -65476,7 +65788,9 @@ type QueryRoot {
   """
   companyContact(id: ID!): CompanyContact
   """
-  Returns a `CompanyContactRole` resource by ID.
+  Returns a `CompanyContactRole` resource by ID. Each company has its own set of roles, so the ID for a role such as
+  "Ordering only" is different in each company. To get the IDs and names of a company's roles, query the company's
+  [`contactRoles`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company#field-Company.fields.contactRoles) field.
   """
   companyContactRole(id: ID!): CompanyContactRole
   """
@@ -66805,6 +67119,10 @@ type RefundAgreement implements SalesAgreement {
   """
   app: App
   """
+  The date and time when the sales agreement was created.
+  """
+  createdAt: DateTime!
+  """
   The date and time at which the agreement occurred.
   """
   happenedAt: DateTime!
@@ -66982,6 +67300,10 @@ A [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
 The refund line item links to the original [`LineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem) from the [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) and includes financial information such as the refunded price, subtotal, and taxes in both shop and presentment currencies. The [`restockType`](https://shopify.dev/docs/api/admin-graphql/latest/objects/RefundLineItem#field-RefundLineItem.fields.restockType) field indicates whether and how the merchant restocks the returned items to inventory, while the [`location`](https://shopify.dev/docs/api/admin-graphql/latest/objects/RefundLineItem#field-RefundLineItem.fields.location) field specifies where restocking occurs.
 """
 type RefundLineItem {
+  """
+  The date and time when the refund line item was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -67170,6 +67492,10 @@ input RefundShippingInput {
 A shipping line item that's included in a refund.
 """
 type RefundShippingLine implements Node {
+  """
+  The date and time when the refund shipping line was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -67768,6 +68094,10 @@ type ReturnAgreement implements SalesAgreement {
   """
   app: App
   """
+  The date and time when the sales agreement was created.
+  """
+  createdAt: DateTime!
+  """
   The date and time at which the agreement occurred.
   """
   happenedAt: DateTime!
@@ -68124,6 +68454,10 @@ Learn more about [creating a return](https://shopify.dev/docs/api/admin-graphql/
 """
 type ReturnLineItem implements Node & ReturnLineItemType {
   """
+  The date and time when the return line item was created.
+  """
+  createdAt: DateTime!
+  """
   A note from the customer that describes the item to be returned. Maximum length: 300 characters.
   """
   customerNote: String
@@ -68249,6 +68583,10 @@ type ReturnLineItemRemoveFromReturnPayload {
 A return line item of any type.
 """
 interface ReturnLineItemType implements Node {
+  """
+  The date and time when the return line item was created.
+  """
+  createdAt: DateTime!
   """
   A note from the customer that describes the item to be returned. Maximum length: 300 characters.
   """
@@ -68823,6 +69161,10 @@ Learn more about [building return management workflows](https://shopify.dev/docs
 """
 type ReturnableFulfillment implements Node {
   """
+  The date and time when the fulfillment that the returnable fulfillment refers to was created.
+  """
+  createdAt: DateTime!
+  """
   The fulfillment that the returnable fulfillment refers to.
   """
   fulfillment: Fulfillment!
@@ -68921,6 +69263,10 @@ The reverse delivery contains the context of the items sent back, how they're be
 (for example, a shipping label), and the current state of the delivery (tracking information).
 """
 type ReverseDelivery implements Node {
+  """
+  The date and time when the reverse delivery was created.
+  """
+  createdAt: DateTime!
   """
   The deliverable associated with the reverse delivery.
   """
@@ -69022,6 +69368,10 @@ type ReverseDeliveryLabelV2 {
 The details about a reverse delivery line item.
 """
 type ReverseDeliveryLineItem implements Node {
+  """
+  The date and time when the reverse delivery line item was created.
+  """
+  createdAt: DateTime!
   """
   The dispositions of the item.
   """
@@ -69151,6 +69501,10 @@ A group of one or more items in a return that will be processed at a fulfillment
 There can be more than one reverse fulfillment order for a return at a given location.
 """
 type ReverseFulfillmentOrder implements Node {
+  """
+  The date and time when the reverse fulfillment order was created.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -69299,6 +69653,10 @@ type ReverseFulfillmentOrderEdge {
 The details about a reverse fulfillment order line item.
 """
 type ReverseFulfillmentOrderLineItem implements Node {
+  """
+  The date and time when the reverse fulfillment order line item was created.
+  """
+  createdAt: DateTime!
   """
   The dispositions of the item.
   """
@@ -69516,6 +69874,10 @@ interface Sale {
   """
   actionType: SaleActionType!
   """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
+  """
   The unique ID for the sale.
   """
   id: ID!
@@ -69694,6 +70056,10 @@ interface SalesAgreement {
   """
   app: App
   """
+  The date and time when the sales agreement was created.
+  """
+  createdAt: DateTime!
+  """
   The date and time at which the agreement occurred.
   """
   happenedAt: DateTime!
@@ -69753,6 +70119,10 @@ A representation of a search query in the Shopify admin used on resource index v
 The search applies to a specific resource type such as [`Customer`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer), [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order), or [`Collection`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection) objects.
 """
 type SavedSearch implements LegacyInteroperability & Node {
+  """
+  The date and time when the saved search was created.
+  """
+  createdAt: DateTime!
   """
   The filters of a saved search.
   """
@@ -70248,6 +70618,10 @@ The segment's [`query`](https://shopify.dev/docs/api/admin-graphql/latest/object
 """
 type Segment implements Node {
   """
+  The date and time when the segment was created.
+  """
+  createdAt: DateTime!
+  """
   The date and time when the segment was added to the store.
   """
   creationDate: DateTime!
@@ -70619,6 +70993,10 @@ A segment and its corresponding saved search.
 For example, you can use `SegmentMigration` to retrieve the segment ID that corresponds to a saved search ID.
 """
 type SegmentMigration {
+  """
+  The date and time when the segment migration was created. This isn't the creation time of the segment or the saved search.
+  """
+  createdAt: DateTime!
   """
   A globally-unique ID.
   """
@@ -72590,6 +72968,10 @@ type ShippingLineSale implements Sale {
   """
   actionType: SaleActionType!
   """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
+  """
   The unique ID for the sale.
   """
   id: ID!
@@ -74427,6 +74809,10 @@ type ShopifyPaymentsBalanceTransaction implements Node {
   """
   associatedPayout: ShopifyPaymentsBalanceTransactionAssociatedPayout!
   """
+  The date and time when the balance transaction was created.
+  """
+  createdAt: DateTime!
+  """
   The fee amount contributing to the balance transaction.
   """
   fee: MoneyV2!
@@ -74782,6 +75168,10 @@ type ShopifyPaymentsDispute implements LegacyInteroperability & Node {
   The total amount disputed by the cardholder.
   """
   amount: MoneyV2!
+  """
+  The date and time when the dispute was created.
+  """
+  createdAt: DateTime!
   """
   The evidence associated with the dispute.
   """
@@ -75283,11 +75673,15 @@ type ShopifyPaymentsPayout implements LegacyInteroperability & Node {
   """
   The bank account for the payout.
   """
-  bankAccount: ShopifyPaymentsBankAccount @deprecated(reason: "Use \u0060destinationAccount\u0060 instead.")
+  bankAccount: ShopifyPaymentsBankAccount
   """
   The business entity associated with the payout.
   """
   businessEntity: BusinessEntity!
+  """
+  The date and time when the payout was created.
+  """
+  createdAt: DateTime!
   """
   A unique trace ID from the financial institution. Use this reference number to track the payout with your provider.
   """
@@ -77159,6 +77553,10 @@ type StoreCreditAccount implements Node {
   """
   balance: MoneyV2!
   """
+  The date and time when the store credit account was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -77792,6 +78190,10 @@ type StringEdge {
 Represents an applied code discount.
 """
 type SubscriptionAppliedCodeDiscount {
+  """
+  The date and time when the code discount was applied to the subscription.
+  """
+  createdAt: DateTime!
   """
   The unique ID.
   """
@@ -80566,6 +80968,10 @@ type SubscriptionLine {
   """
   concatenatedOriginContract: SubscriptionContract
   """
+  The date and time when the subscription line was created.
+  """
+  createdAt: DateTime!
+  """
   The price per unit for the subscription line in the contract's currency.
   """
   currentPrice: MoneyV2!
@@ -80785,6 +81191,10 @@ type SubscriptionLocalDeliveryOption {
 Custom subscription discount.
 """
 type SubscriptionManualDiscount {
+  """
+  The date and time when the subscription discount was created.
+  """
+  createdAt: DateTime!
   """
   Entitled line items used to apply the subscription discount on.
   """
@@ -82091,6 +82501,10 @@ type TenderTransaction implements Node {
   """
   amount: MoneyV2!
   """
+  The date and time when the tender transaction was created.
+  """
+  createdAt: DateTime!
+  """
   A globally-unique ID.
   """
   id: ID!
@@ -82520,6 +82934,10 @@ type TipSale implements Sale {
   The type of order action that the sale represents.
   """
   actionType: SaleActionType!
+  """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
   """
   The unique ID for the sale.
   """
@@ -83390,6 +83808,10 @@ type UnknownSale implements Sale {
   """
   actionType: SaleActionType!
   """
+  The date and time when the sale was created.
+  """
+  createdAt: DateTime!
+  """
   The unique ID for the sale.
   """
   id: ID!
@@ -83435,6 +83857,10 @@ scalar UnsignedInt64
 An unverified return line item.
 """
 type UnverifiedReturnLineItem implements Node & ReturnLineItemType {
+  """
+  The date and time when the return line item was created.
+  """
+  createdAt: DateTime!
   """
   A note from the customer that describes the item to be returned. Maximum length: 300 characters.
   """
@@ -83977,6 +84403,10 @@ type Validation implements HasMetafieldDefinitions & HasMetafields & Node {
   Whether the validation should block on failures other than expected violations.
   """
   blockOnFailure: Boolean!
+  """
+  The date and time when the validation was created.
+  """
+  createdAt: DateTime!
   """
   Whether the validation is enabled on the merchant checkout.
   """

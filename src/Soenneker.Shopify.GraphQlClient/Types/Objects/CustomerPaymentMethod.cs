@@ -13,6 +13,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class CustomerPaymentMethod : Node
 {
     /// <summary>
+    /// The date and time when the customer payment method was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The customer to whom the payment method belongs.
     /// </summary>
     [JsonPropertyName("customer")]

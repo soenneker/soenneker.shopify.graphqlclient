@@ -22,7 +22,7 @@ public sealed partial class DiscountCodeDeactivateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DiscountCodeDeactivateData>> Execute(DiscountCodeDeactivateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DiscountCodeDeactivate($id: ID!) { discountCodeDeactivate(id: $id) { codeDiscountNode { id } userErrors { code extraInfo field message } } }";
+        const string gqlQuery = @"mutation DiscountCodeDeactivate($id: ID!) { discountCodeDeactivate(id: $id) { codeDiscountNode { createdAt id } userErrors { code extraInfo field message } } }";
         return _graphQlClient.Execute<DiscountCodeDeactivateData>(gqlQuery, request, cancellationToken);
     }
 

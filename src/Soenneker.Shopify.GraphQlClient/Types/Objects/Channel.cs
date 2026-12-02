@@ -34,6 +34,12 @@ public sealed partial class Channel : Node
     public CollectionConnection Collections { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the channel was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// A unique, human-readable identifier for the channel within the shop. Set during [`channelCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/channelCreate) or auto-generated from the specification handle and account ID. Use with [`channelByHandle`](https://shopify.dev/docs/api/admin-graphql/latest/queries/channelByHandle) for lookups.
     /// </summary>
     [JsonPropertyName("handle")]

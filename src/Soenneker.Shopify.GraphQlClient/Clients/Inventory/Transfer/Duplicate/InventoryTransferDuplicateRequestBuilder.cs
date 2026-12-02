@@ -22,7 +22,7 @@ public sealed partial class InventoryTransferDuplicateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventoryTransferDuplicateData>> Execute(InventoryTransferDuplicateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventoryTransferDuplicate($id: ID!) { inventoryTransferDuplicate(id: $id) { inventoryTransfer { dateCreated destination { name snapshottedAt } hasTimelineComment id name note origin { name snapshottedAt } receivedQuantity referenceName status tags totalQuantity } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventoryTransferDuplicate($id: ID!) { inventoryTransferDuplicate(id: $id) { inventoryTransfer { createdAt dateCreated destination { name snapshottedAt } hasTimelineComment id name note origin { name snapshottedAt } receivedQuantity referenceName status tags totalQuantity } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventoryTransferDuplicateData>(gqlQuery, request, cancellationToken);
     }
 

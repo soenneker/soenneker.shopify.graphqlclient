@@ -22,7 +22,7 @@ public sealed partial class SavedSearchUpdateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<SavedSearchUpdateData>> Execute(SavedSearchUpdateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation SavedSearchUpdate($input: SavedSearchUpdateInput!) { savedSearchUpdate(input: $input) { savedSearch { filters { key value } id legacyResourceId name query resourceType searchTerms } userErrors { field message } } }";
+        const string gqlQuery = @"mutation SavedSearchUpdate($input: SavedSearchUpdateInput!) { savedSearchUpdate(input: $input) { savedSearch { createdAt filters { key value } id legacyResourceId name query resourceType searchTerms } userErrors { field message } } }";
         return _graphQlClient.Execute<SavedSearchUpdateData>(gqlQuery, request, cancellationToken);
     }
 

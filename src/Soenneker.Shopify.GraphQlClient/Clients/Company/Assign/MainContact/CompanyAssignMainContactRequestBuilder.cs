@@ -22,7 +22,7 @@ public sealed partial class CompanyAssignMainContactRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CompanyAssignMainContactData>> Execute(CompanyAssignMainContactVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CompanyAssignMainContact($companyId: ID!, $companyContactId: ID!) { companyAssignMainContact(companyId: $companyId, companyContactId: $companyContactId) { company { contactCount contactsCount { count precision } createdAt customerSince defaultCursor defaultRole { id name note } externalId hasTimelineComment id lifetimeDuration locationsCount { count precision } mainContact { createdAt id isMainContact lifetimeDuration locale title updatedAt } name note ordersCount { count precision } totalSpent { amount currencyCode } updatedAt } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CompanyAssignMainContact($companyId: ID!, $companyContactId: ID!) { companyAssignMainContact(companyId: $companyId, companyContactId: $companyContactId) { company { contactCount contactsCount { count precision } createdAt customerSince defaultCursor defaultRole { createdAt id name note } externalId hasTimelineComment id lifetimeDuration locationsCount { count precision } mainContact { createdAt id isMainContact lifetimeDuration locale title updatedAt } name note ordersCount { count precision } totalSpent { amount currencyCode } updatedAt } userErrors { code field message } } }";
         return _graphQlClient.Execute<CompanyAssignMainContactData>(gqlQuery, request, cancellationToken);
     }
 

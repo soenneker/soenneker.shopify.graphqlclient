@@ -17,6 +17,12 @@ public sealed partial class ReturnAgreement : SalesAgreement
     public App? App { get; init; }
 
     /// <summary>
+    /// The date and time when the sales agreement was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The date and time at which the agreement occurred.
     /// </summary>
     [JsonPropertyName("happenedAt")]

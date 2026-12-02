@@ -13,6 +13,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class DeletionEvent
 {
     /// <summary>
+    /// The date and time when the deletion event was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The date and time when the deletion event for the related resource was generated.
     /// </summary>
     [JsonPropertyName("occurredAt")]

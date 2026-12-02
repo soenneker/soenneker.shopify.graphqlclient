@@ -44,6 +44,12 @@ public sealed partial class AppInstallation : HasMetafields, Node
     public Channel? Channel { get; init; }
 
     /// <summary>
+    /// The date and time when the app installation was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// Credits that can be used towards future app purchases.
     /// </summary>
     [JsonPropertyName("credits")]

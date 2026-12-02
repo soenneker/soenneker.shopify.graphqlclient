@@ -22,7 +22,7 @@ public sealed partial class DiscountCodeBxgyCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<DiscountCodeBxgyCreateData>> Execute(DiscountCodeBxgyCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation DiscountCodeBxgyCreate($bxgyCodeDiscount: DiscountCodeBxgyInput!) { discountCodeBxgyCreate(bxgyCodeDiscount: $bxgyCodeDiscount) { codeDiscountNode { id } userErrors { code extraInfo field message } } }";
+        const string gqlQuery = @"mutation DiscountCodeBxgyCreate($bxgyCodeDiscount: DiscountCodeBxgyInput!) { discountCodeBxgyCreate(bxgyCodeDiscount: $bxgyCodeDiscount) { codeDiscountNode { createdAt id } userErrors { code extraInfo field message } } }";
         return _graphQlClient.Execute<DiscountCodeBxgyCreateData>(gqlQuery, request, cancellationToken);
     }
 

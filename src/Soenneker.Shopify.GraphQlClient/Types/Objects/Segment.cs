@@ -13,6 +13,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class Segment : Node
 {
     /// <summary>
+    /// The date and time when the segment was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The date and time when the segment was added to the store.
     /// </summary>
     [JsonPropertyName("creationDate")]

@@ -22,7 +22,7 @@ public sealed partial class CompanyLocationAssignStaffMembersRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CompanyLocationAssignStaffMembersData>> Execute(CompanyLocationAssignStaffMembersVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CompanyLocationAssignStaffMembers($companyLocationId: ID!, $staffMemberIds: [ID!]!) { companyLocationAssignStaffMembers(companyLocationId: $companyLocationId, staffMemberIds: $staffMemberIds) { companyLocationStaffMemberAssignments { companyLocation { createdAt currency defaultCursor externalId hasTimelineComment id locale name note orderCount phone taxExemptions taxRegistrationId updatedAt } id staffMember { accountType active email exists firstName id initials isShopOwner lastName locale name phone } } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CompanyLocationAssignStaffMembers($companyLocationId: ID!, $staffMemberIds: [ID!]!) { companyLocationAssignStaffMembers(companyLocationId: $companyLocationId, staffMemberIds: $staffMemberIds) { companyLocationStaffMemberAssignments { companyLocation { createdAt currency defaultCursor externalId hasTimelineComment id locale name note orderCount phone taxExemptions taxRegistrationId updatedAt } createdAt id staffMember { accountType active email exists firstName id initials isShopOwner lastName locale name phone } } userErrors { code field message } } }";
         return _graphQlClient.Execute<CompanyLocationAssignStaffMembersData>(gqlQuery, request, cancellationToken);
     }
 

@@ -18,39 +18,9 @@ public enum InventoryShipmentCreateUserErrorCode
     BARCODETOOLONG,
 
     /// <summary>
-    /// The shipment input cannot be empty.
-    /// </summary>
-    EMPTYSHIPMENTINPUT,
-
-    /// <summary>
-    /// The item was not found.
-    /// </summary>
-    ITEMNOTFOUND,
-
-    /// <summary>
-    /// The transfer was not found.
-    /// </summary>
-    TRANSFERNOTFOUND,
-
-    /// <summary>
-    /// Current transfer status does not support this operation.
-    /// </summary>
-    INVALIDTRANSFERSTATUS,
-
-    /// <summary>
     /// Bundled items cannot be used for this operation.
     /// </summary>
     BUNDLEDITEM,
-
-    /// <summary>
-    /// The quantity is invalid.
-    /// </summary>
-    INVALIDQUANTITY,
-
-    /// <summary>
-    /// The item does not track inventory.
-    /// </summary>
-    UNTRACKEDITEM,
 
     /// <summary>
     /// A single item can't be listed twice.
@@ -58,24 +28,9 @@ public enum InventoryShipmentCreateUserErrorCode
     DUPLICATEITEM,
 
     /// <summary>
-    /// The shipment input is invalid.
+    /// The shipment input cannot be empty.
     /// </summary>
-    INVALIDSHIPMENTINPUT,
-
-    /// <summary>
-    /// One or more items are not valid.
-    /// </summary>
-    INVALIDITEM,
-
-    /// <summary>
-    /// The URL is invalid.
-    /// </summary>
-    INVALIDURL,
-
-    /// <summary>
-    /// The location selected is not active.
-    /// </summary>
-    LOCATIONNOTACTIVE,
+    EMPTYSHIPMENTINPUT,
 
     /// <summary>
     /// This request is currently in progress, please try again.
@@ -83,14 +38,64 @@ public enum InventoryShipmentCreateUserErrorCode
     IDEMPOTENCYCONCURRENTREQUEST,
 
     /// <summary>
+    /// The same idempotency key cannot be used with different operation parameters.
+    /// </summary>
+    IDEMPOTENCYKEYPARAMETERMISMATCH,
+
+    /// <summary>
     /// A previous request with this idempotency key failed. Retry with a new idempotency key.
     /// </summary>
     IDEMPOTENCYPREVIOUSATTEMPTFAILED,
 
     /// <summary>
-    /// The same idempotency key cannot be used with different operation parameters.
+    /// One or more items are not valid.
     /// </summary>
-    IDEMPOTENCYKEYPARAMETERMISMATCH,
+    INVALIDITEM,
+
+    /// <summary>
+    /// The quantity is invalid.
+    /// </summary>
+    INVALIDQUANTITY,
+
+    /// <summary>
+    /// The shipment input is invalid.
+    /// </summary>
+    INVALIDSHIPMENTINPUT,
+
+    /// <summary>
+    /// Current transfer status does not support this operation.
+    /// </summary>
+    INVALIDTRANSFERSTATUS,
+
+    /// <summary>
+    /// The URL is invalid.
+    /// </summary>
+    INVALIDURL,
+
+    /// <summary>
+    /// The item was not found.
+    /// </summary>
+    ITEMNOTFOUND,
+
+    /// <summary>
+    /// The location selected is not active.
+    /// </summary>
+    LOCATIONNOTACTIVE,
+
+    /// <summary>
+    /// The shipment was not found.
+    /// </summary>
+    SHIPMENTNOTFOUND,
+
+    /// <summary>
+    /// The transfer was not found.
+    /// </summary>
+    TRANSFERNOTFOUND,
+
+    /// <summary>
+    /// The item does not track inventory.
+    /// </summary>
+    UNTRACKEDITEM,
 
     /// <summary>
     /// The idempotency record was found but the associated scheduled changes no longer exist.

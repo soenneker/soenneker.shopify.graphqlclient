@@ -22,7 +22,7 @@ public sealed partial class SavedSearchCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<SavedSearchCreateData>> Execute(SavedSearchCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation SavedSearchCreate($input: SavedSearchCreateInput!) { savedSearchCreate(input: $input) { savedSearch { filters { key value } id legacyResourceId name query resourceType searchTerms } userErrors { field message } } }";
+        const string gqlQuery = @"mutation SavedSearchCreate($input: SavedSearchCreateInput!) { savedSearchCreate(input: $input) { savedSearch { createdAt filters { key value } id legacyResourceId name query resourceType searchTerms } userErrors { field message } } }";
         return _graphQlClient.Execute<SavedSearchCreateData>(gqlQuery, request, cancellationToken);
     }
 

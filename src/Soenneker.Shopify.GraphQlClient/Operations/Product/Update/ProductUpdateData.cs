@@ -10,12 +10,10 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class ProductUpdateData
 {
     /// <summary>
-    /// Updates a [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
-    /// with attributes such as title, description, vendor, and media.
-    /// 
-    /// The `productUpdate` mutation helps you modify many products at once, avoiding the tedious or time-consuming
-    /// process of updating them one by one in the Shopify admin. Common examples including updating
-    /// product details like status or tags.
+    /// Updates one [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product),
+    /// including attributes such as its title, description, vendor, status, tags, and media. To update many products,
+    /// run `productUpdate` in a
+    /// [bulk mutation operation](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/imports).
     /// 
     /// The `productUpdate` mutation doesn't support updating
     /// [product variants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant).
@@ -31,7 +29,7 @@ public sealed partial class ProductUpdateData
     /// After updating a product, you can make additional changes using one of the following mutations:
     /// 
     /// - [`productSet`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet):
-    /// Used to perform multiple operations on products, such as creating or modifying product options and variants.
+    /// Creates or updates a product's options, variants, and other data in one call.
     /// - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish):
     /// Used to publish the product and make it available to customers, if the product is currently unpublished.
     /// 

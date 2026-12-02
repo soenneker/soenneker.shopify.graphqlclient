@@ -13,16 +13,6 @@ public enum InventoryShipmentUpdateItemQuantitiesUserErrorCode
     LOCATIONNOTFOUND,
 
     /// <summary>
-    /// The shipment was not found.
-    /// </summary>
-    SHIPMENTNOTFOUND,
-
-    /// <summary>
-    /// The item was not found.
-    /// </summary>
-    ITEMNOTFOUND,
-
-    /// <summary>
     /// The quantity is invalid.
     /// </summary>
     INVALIDQUANTITY,
@@ -33,8 +23,18 @@ public enum InventoryShipmentUpdateItemQuantitiesUserErrorCode
     INVALIDSHIPMENTSTATUS,
 
     /// <summary>
+    /// The item was not found.
+    /// </summary>
+    ITEMNOTFOUND,
+
+    /// <summary>
     /// The location selected is not active.
     /// </summary>
-    LOCATIONNOTACTIVE
+    LOCATIONNOTACTIVE,
+
+    /// <summary>
+    /// The shipment was not found.
+    /// </summary>
+    SHIPMENTNOTFOUND
 
 }

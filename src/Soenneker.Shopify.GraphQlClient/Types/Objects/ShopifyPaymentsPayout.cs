@@ -25,6 +25,12 @@ public sealed partial class ShopifyPaymentsPayout : LegacyInteroperability, Node
     public BusinessEntity BusinessEntity { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the payout was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// A unique trace ID from the financial institution. Use this reference number to track the payout with your provider.
     /// </summary>
     [JsonPropertyName("externalTraceId")]

@@ -22,7 +22,7 @@ public sealed partial class ShopResourceFeedbackCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ShopResourceFeedbackCreateData>> Execute(ShopResourceFeedbackCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ShopResourceFeedbackCreate($input: ResourceFeedbackCreateInput!) { shopResourceFeedbackCreate(input: $input) { feedback { app { apiKey appStoreAppUrl appStoreDeveloperUrl description developerName developerType developerUrl embedded features handle id installUrl isPostPurchaseAppInUse launchUrl previouslyInstalled pricingDetails pricingDetailsSummary privacyPolicyUrl publicCategory published shopifyDeveloped title uninstallMessage uninstallUrl webhookApiVersion } feedbackGeneratedAt link { label url } messages { field message } state } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation ShopResourceFeedbackCreate($input: ResourceFeedbackCreateInput!) { shopResourceFeedbackCreate(input: $input) { feedback { app { apiKey appStoreAppUrl appStoreDeveloperUrl createdAt description developerName developerType developerUrl embedded features handle id installUrl isPostPurchaseAppInUse launchUrl previouslyInstalled pricingDetails pricingDetailsSummary privacyPolicyUrl publicCategory published shopifyDeveloped title uninstallMessage uninstallUrl webhookApiVersion } feedbackGeneratedAt link { label url } messages { field message } state } userErrors { code field message } } }";
         return _graphQlClient.Execute<ShopResourceFeedbackCreateData>(gqlQuery, request, cancellationToken);
     }
 

@@ -22,7 +22,7 @@ public sealed partial class CartTransformCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<CartTransformCreateData>> Execute(CartTransformCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation CartTransformCreate($functionId: String, $functionHandle: String, $blockOnFailure: Boolean, $metafields: [MetafieldInput!]) { cartTransformCreate(functionId: $functionId, functionHandle: $functionHandle, blockOnFailure: $blockOnFailure, metafields: $metafields) { cartTransform { blockOnFailure functionId id } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation CartTransformCreate($functionId: String, $functionHandle: String, $blockOnFailure: Boolean, $metafields: [MetafieldInput!]) { cartTransformCreate(functionId: $functionId, functionHandle: $functionHandle, blockOnFailure: $blockOnFailure, metafields: $metafields) { cartTransform { blockOnFailure createdAt functionId id } userErrors { code field message } } }";
         return _graphQlClient.Execute<CartTransformCreateData>(gqlQuery, request, cancellationToken);
     }
 

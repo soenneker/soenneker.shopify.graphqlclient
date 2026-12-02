@@ -22,7 +22,7 @@ public sealed partial class ArticleCreateRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<ArticleCreateData>> Execute(ArticleCreateVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation ArticleCreate($article: ArticleCreateInput!, $blog: ArticleBlogInput) { articleCreate(article: $article, blog: $blog) { article { author { name } blog { commentPolicy createdAt handle id tags templateSuffix title updatedAt } body createdAt defaultCursor handle id image { altText height id originalSrc src thumbhash width } isPublished publishedAt summary tags templateSuffix title updatedAt } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation ArticleCreate($article: ArticleCreateInput!, $blog: ArticleBlogInput) { articleCreate(article: $article, blog: $blog) { article { author { name } blog { commentPolicy createdAt handle id tags templateSuffix title updatedAt } body createdAt defaultCursor handle id image { altText createdAt height id originalSrc src thumbhash width } isPublished publishedAt summary tags templateSuffix title updatedAt } userErrors { code field message } } }";
         return _graphQlClient.Execute<ArticleCreateData>(gqlQuery, request, cancellationToken);
     }
 

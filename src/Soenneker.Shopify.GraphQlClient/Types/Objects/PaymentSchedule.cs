@@ -29,6 +29,12 @@ public sealed partial class PaymentSchedule : Node
     public DateTimeOffset? CompletedAt { get; init; }
 
     /// <summary>
+    /// The date and time when the payment schedule was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// Whether the payment schedule is due.
     /// </summary>
     [JsonPropertyName("due")]

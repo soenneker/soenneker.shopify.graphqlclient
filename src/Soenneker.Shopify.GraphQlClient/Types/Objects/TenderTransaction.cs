@@ -19,6 +19,12 @@ public sealed partial class TenderTransaction : Node
     public MoneyV2 Amount { get; init; } = null!;
 
     /// <summary>
+    /// The date and time when the tender transaction was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// A globally-unique ID.
     /// </summary>
     [JsonPropertyName("id")]

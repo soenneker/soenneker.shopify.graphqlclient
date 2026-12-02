@@ -15,6 +15,11 @@ public interface GiftCardTransaction
     MoneyV2 Amount { get; }
 
     /// <summary>
+    /// The date and time when the gift card transaction was created.
+    /// </summary>
+    DateTimeOffset CreatedAt { get; }
+
+    /// <summary>
     /// The gift card that the transaction belongs to.
     /// </summary>
     GiftCard GiftCard { get; }
