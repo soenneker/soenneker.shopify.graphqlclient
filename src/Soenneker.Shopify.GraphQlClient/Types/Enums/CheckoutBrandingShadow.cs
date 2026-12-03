@@ -8,6 +8,11 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum CheckoutBrandingShadow
 {
     /// <summary>
+    /// The None shadow.
+    /// </summary>
+    NONE,
+
+    /// <summary>
     /// The Small 200 shadow.
     /// </summary>
     SMALL200,

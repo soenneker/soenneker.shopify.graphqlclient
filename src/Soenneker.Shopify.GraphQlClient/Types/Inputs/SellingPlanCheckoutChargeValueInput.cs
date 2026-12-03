@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields required to create or update an checkout charge value.
+/// The input fields required to create or update a checkout charge value.
 /// </summary>
 public sealed partial class SellingPlanCheckoutChargeValueInput
 {
@@ -16,7 +16,7 @@ public sealed partial class SellingPlanCheckoutChargeValueInput
     public double? Percentage { get; init; }
 
     /// <summary>
-    /// The fixed value for an checkout charge.
+    /// The fixed value for a checkout charge.
     /// </summary>
     [JsonPropertyName("fixedValue")]
     public decimal? FixedValue { get; init; }

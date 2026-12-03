@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for identifying a order.
+/// The input fields for identifying an order.
 /// </summary>
 public sealed partial class OrderIdentifierInput
 {

@@ -11,7 +11,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class FulfillmentOrderLineItemFinancialSummary
 {
     /// <summary>
-    /// The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order.For the full picture of applied discounts, see discountAllocations.
+    /// The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order. For the full picture of applied discounts, see discountAllocations.
     /// </summary>
     [JsonPropertyName("approximateDiscountedUnitPriceSet")]
     public MoneyBag ApproximateDiscountedUnitPriceSet { get; init; } = null!;

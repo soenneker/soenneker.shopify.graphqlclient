@@ -22,13 +22,13 @@ public sealed partial class CustomerPaypalBillingAgreement
     public bool Inactive { get; init; }
 
     /// <summary>
-    /// Whether the payment method can be revoked.The payment method can be revoked if there are no active subscription contracts.
+    /// Whether the payment method can be revoked. The payment method can be revoked if there are no active subscription contracts.
     /// </summary>
     [JsonPropertyName("isRevocable")]
     public bool IsRevocable { get; init; }
 
     /// <summary>
-    /// The customers's PayPal account email address.
+    /// The customer's PayPal account email address.
     /// </summary>
     [JsonPropertyName("paypalAccountEmail")]
     public string? PaypalAccountEmail { get; init; }

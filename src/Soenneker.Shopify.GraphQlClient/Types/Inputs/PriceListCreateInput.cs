@@ -28,7 +28,7 @@ public sealed partial class PriceListCreateInput
     public PriceListParentCreateInput Parent { get; init; } = null!;
 
     /// <summary>
-    /// The ID of the catalog to associate with this price list.If the catalog was already associated with another price list then it will be unlinked.
+    /// The ID of the catalog to associate with this price list. If the catalog was already associated with another price list then it will be unlinked.
     /// </summary>
     [JsonPropertyName("catalogId")]
     public string? CatalogId { get; init; }

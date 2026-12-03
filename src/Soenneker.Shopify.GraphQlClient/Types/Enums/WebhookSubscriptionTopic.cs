@@ -231,7 +231,7 @@ public enum WebhookSubscriptionTopic
     FULFILLMENTSUPDATE,
 
     /// <summary>
-    /// The webhook topic for `order_transactions/create` events. Occurs when a order transaction is created or when it's status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders.
+    /// The webhook topic for `order_transactions/create` events. Occurs when an order transaction is created or when its status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders.
     /// </summary>
     ORDERTRANSACTIONSCREATE,
 
@@ -312,7 +312,7 @@ public enum WebhookSubscriptionTopic
 
     /// <summary>
     /// The webhook topic for `fulfillment_holds/released` events. Occurs each time that a hold is released from a fulfillment order.
-    /// For cases where multiple holds are released from a fulfillment order a the same time, this webhook will trigger for each released hold.
+    /// For cases where multiple holds are released from a fulfillment order at the same time, this webhook will trigger for each released hold.
     ///  Requires at least one of the following scopes: read_merchant_managed_fulfillment_orders, read_assigned_fulfillment_orders, read_third_party_fulfillment_orders, read_marketplace_fulfillment_orders.
     /// </summary>
     FULFILLMENTHOLDSRELEASED,

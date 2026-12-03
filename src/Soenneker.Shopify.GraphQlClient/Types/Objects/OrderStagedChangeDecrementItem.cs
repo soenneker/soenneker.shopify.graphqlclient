@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// An removal of items from an existing line item on the order.
+/// A removal of items from an existing line item on the order.
 /// </summary>
 public sealed partial class OrderStagedChangeDecrementItem
 {

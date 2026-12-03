@@ -59,7 +59,10 @@ public sealed partial class OrderCreateLineItemInput
     public int Quantity { get; init; }
 
     /// <summary>
-    /// Whether the item requires shipping.
+    /// Whether the item requires physical delivery or pickup. Set to `true` for physical items, including items
+    /// collected at a pickup location, and `false` for non-physical items such as digital products or services.
+    /// 
+    /// If omitted, defaults to `false`. The value isn't inherited from the product variant.
     /// </summary>
     [JsonPropertyName("requiresShipping")]
     public bool? RequiresShipping { get; init; }

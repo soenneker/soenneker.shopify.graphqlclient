@@ -8,9 +8,9 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryShipmentMarkInTransitUserErrorCode
 {
     /// <summary>
-    /// The shipment was not found.
+    /// The quantity is invalid.
     /// </summary>
-    SHIPMENTNOTFOUND,
+    INVALIDQUANTITY,
 
     /// <summary>
     /// Current shipment status does not support this operation.
@@ -23,21 +23,6 @@ public enum InventoryShipmentMarkInTransitUserErrorCode
     ITEMNOTFOUND,
 
     /// <summary>
-    /// The item is not stocked at the intended location.
-    /// </summary>
-    INVENTORYSTATENOTACTIVE,
-
-    /// <summary>
-    /// The item does not track inventory.
-    /// </summary>
-    UNTRACKEDITEM,
-
-    /// <summary>
-    /// The quantity is invalid.
-    /// </summary>
-    INVALIDQUANTITY,
-
-    /// <summary>
     /// The list of line items is empty.
     /// </summary>
     ITEMSEMPTY,
@@ -48,8 +33,23 @@ public enum InventoryShipmentMarkInTransitUserErrorCode
     LOCATIONNOTACTIVE,
 
     /// <summary>
+    /// The shipment was not found.
+    /// </summary>
+    SHIPMENTNOTFOUND,
+
+    /// <summary>
+    /// The item does not track inventory.
+    /// </summary>
+    UNTRACKEDITEM,
+
+    /// <summary>
     /// Failed to activate inventory at location.
     /// </summary>
-    ACTIVATIONFAILED
+    ACTIVATIONFAILED,
+
+    /// <summary>
+    /// The item is not stocked at the intended location.
+    /// </summary>
+    INVENTORYSTATENOTACTIVE
 
 }

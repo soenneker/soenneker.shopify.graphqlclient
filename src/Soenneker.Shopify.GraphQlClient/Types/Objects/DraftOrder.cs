@@ -70,7 +70,7 @@ public sealed partial class DraftOrder : CommentEventSubject, HasEvents, HasLoca
 
     /// <summary>
     /// The date and time when the draft order was converted to a new order,
-    /// and had it's status changed to **Completed**.
+    /// and had its status changed to **Completed**.
     /// </summary>
     [JsonPropertyName("completedAt")]
     public DateTimeOffset? CompletedAt { get; init; }

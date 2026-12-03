@@ -16,7 +16,7 @@ public sealed partial class SellingPlanPricingPolicyValueInput
     public double? Percentage { get; init; }
 
     /// <summary>
-    /// The fixed value for an fixed amount off or a new policy price.
+    /// The fixed value for a fixed amount off or a new policy price.
     /// </summary>
     [JsonPropertyName("fixedValue")]
     public decimal? FixedValue { get; init; }

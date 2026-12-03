@@ -18,7 +18,7 @@ public enum MediaWarningCode
     MODELLARGEPHYSICALSIZE,
 
     /// <summary>
-    /// The thumbnail failed to regenerate.Try applying the changes again to regenerate the thumbnail.
+    /// The thumbnail failed to regenerate. Try applying the changes again to regenerate the thumbnail.
     /// </summary>
     MODELPREVIEWIMAGEFAIL
 

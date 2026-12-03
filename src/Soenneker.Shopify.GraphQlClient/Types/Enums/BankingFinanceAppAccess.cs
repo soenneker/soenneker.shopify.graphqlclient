@@ -3,7 +3,7 @@
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The valid types of actions a user should be able to perform in an financial app.
+/// The valid types of actions a user should be able to perform in a financial app.
 /// </summary>
 public enum BankingFinanceAppAccess
 {

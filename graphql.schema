@@ -3394,7 +3394,7 @@ enum BankAccountType {
 }
 
 """
-The valid types of actions a user should be able to perform in an financial app.
+The valid types of actions a user should be able to perform in a financial app.
 """
 enum BankingFinanceAppAccess {
   """
@@ -9093,6 +9093,10 @@ The container shadow.
 """
 enum CheckoutBrandingShadow {
   """
+  The None shadow.
+  """
+  NONE
+  """
   The Small 200 shadow.
   """
   SMALL_200
@@ -9362,7 +9366,7 @@ Possible values for the typography letter case.
 """
 enum CheckoutBrandingTypographyLetterCase {
   """
-  All letters are is lower case.
+  All letters are lower case.
   """
   LOWER
   """
@@ -16556,7 +16560,7 @@ enum CustomerMarketingOptInLevel {
   SINGLE_OPT_IN
   """
   After providing their information, the customer receives a confirmation and is required to
-  perform a intermediate step before receiving marketing information.
+  perform an intermediate step before receiving marketing information.
   """
   CONFIRMED_OPT_IN
   """
@@ -17574,11 +17578,11 @@ type CustomerPaypalBillingAgreement {
   """
   inactive: Boolean!
   """
-  Whether the payment method can be revoked.The payment method can be revoked if there are no active subscription contracts.
+  Whether the payment method can be revoked. The payment method can be revoked if there are no active subscription contracts.
   """
   isRevocable: Boolean!
   """
-  The customers's PayPal account email address.
+  The customer's PayPal account email address.
   """
   paypalAccountEmail: String
 }
@@ -24895,7 +24899,7 @@ type DraftOrder implements CommentEventSubject & HasEvents & HasLocalizationExte
   billingAddressMatchesShippingAddress: Boolean!
   """
   The date and time when the draft order was converted to a new order,
-  and had it's status changed to **Completed**.
+  and had its status changed to **Completed**.
   """
   completedAt: DateTime
   """
@@ -26379,7 +26383,7 @@ enum ErrorsServerPixelUserErrorCode {
   """
   ALREADY_EXISTS
   """
-  PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format.Address format should be pubsub://project:topic.
+  PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format. Address format should be pubsub://project:topic.
   """
   PUB_SUB_ERROR
   """
@@ -27152,7 +27156,7 @@ type FailedRequirement {
 }
 
 """
-A additional cost, charged by the merchant, on an order. Examples include return shipping fees and restocking fees.
+An additional cost, charged by the merchant, on an order. Examples include return shipping fees and restocking fees.
 """
 interface Fee {
   """
@@ -29651,7 +29655,7 @@ The financial details of a fulfillment order line item.
 """
 type FulfillmentOrderLineItemFinancialSummary {
   """
-  The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order.For the full picture of applied discounts, see discountAllocations.
+  The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order. For the full picture of applied discounts, see discountAllocations.
   """
   approximateDiscountedUnitPriceSet: MoneyBag!
   """
@@ -34718,9 +34722,9 @@ Possible error codes that can be returned by `InventoryShipmentMarkInTransitUser
 """
 enum InventoryShipmentMarkInTransitUserErrorCode {
   """
-  The shipment was not found.
+  The quantity is invalid.
   """
-  SHIPMENT_NOT_FOUND
+  INVALID_QUANTITY
   """
   Current shipment status does not support this operation.
   """
@@ -34730,18 +34734,6 @@ enum InventoryShipmentMarkInTransitUserErrorCode {
   """
   ITEM_NOT_FOUND
   """
-  The item is not stocked at the intended location.
-  """
-  INVENTORY_STATE_NOT_ACTIVE
-  """
-  The item does not track inventory.
-  """
-  UNTRACKED_ITEM
-  """
-  The quantity is invalid.
-  """
-  INVALID_QUANTITY
-  """
   The list of line items is empty.
   """
   ITEMS_EMPTY
@@ -34750,9 +34742,21 @@ enum InventoryShipmentMarkInTransitUserErrorCode {
   """
   LOCATION_NOT_ACTIVE
   """
+  The shipment was not found.
+  """
+  SHIPMENT_NOT_FOUND
+  """
+  The item does not track inventory.
+  """
+  UNTRACKED_ITEM
+  """
   Failed to activate inventory at location.
   """
   ACTIVATION_FAILED
+  """
+  The item is not stocked at the intended location.
+  """
+  INVENTORY_STATE_NOT_ACTIVE
 }
 
 """
@@ -36870,7 +36874,7 @@ enum LengthUnit {
 }
 
 """
-The total number of pending orders on a shop if less then a maximum, or that maximum.
+The total number of pending orders on a shop if less than a maximum, or that maximum.
 The atMax field indicates when this maximum has been reached.
 """
 type LimitedPendingOrderCount {
@@ -42778,7 +42782,7 @@ enum MediaWarningCode {
   """
   MODEL_LARGE_PHYSICAL_SIZE
   """
-  The thumbnail failed to regenerate.Try applying the changes again to regenerate the thumbnail.
+  The thumbnail failed to regenerate. Try applying the changes again to regenerate the thumbnail.
   """
   MODEL_PREVIEW_IMAGE_FAIL
 }
@@ -46904,7 +46908,7 @@ type MoneyV2 {
   amount: Decimal!
   """
   The three-letter currency code that represents a world currency used in a store. Currency codes
-  include standard [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
+  include [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
   and non-standard codes. For example, USD.
   """
   currencyCode: CurrencyCode!
@@ -48760,7 +48764,7 @@ type Mutation {
   > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
-  inventorySetOnHandQuantities(input: InventorySetOnHandQuantitiesInput!): InventorySetOnHandQuantitiesPayload @deprecated(reason: "Use \u0060inventorySetQuantities\u0060 to set on_hand or available quantites instead.")
+  inventorySetOnHandQuantities(input: InventorySetOnHandQuantitiesInput!): InventorySetOnHandQuantitiesPayload @deprecated(reason: "Use \u0060inventorySetQuantities\u0060 to set on_hand or available quantities instead.")
   """
   Set quantities of specified name using absolute values. This mutation supports compare-and-swap (CAS) functionality to handle
   concurrent requests properly.
@@ -52233,7 +52237,7 @@ type Order implements CommentEventSubject & HasEvents & HasLocalizationExtension
   """
   refunds(first: Int): [Refund!]!
   """
-  The URL of the source that the order originated from, if found in the domain registry. Returns `null` if the source URL isn't in the domain registry.
+  The URL of the source that the order originated from, as set by the app that created the order. The URL isn't always secure: it can use `http`, and Shopify doesn't verify that the app owns the URL's domain. Check that the URL uses `https` before you link to it. A URL without a scheme is returned with `https`. Returns `null` if the order was created more than 30 days ago, if the URL isn't a valid `http` or `https` URL, or if the app that created the order isn't a sales channel.
   """
   registeredSourceUrl: URL
   """
@@ -53204,7 +53208,10 @@ input OrderCreateLineItemInput {
   """
   quantity: Int!
   """
-  Whether the item requires shipping.
+  Whether the item requires physical delivery or pickup. Set to `true` for physical items, including items
+  collected at a pickup location, and `false` for non-physical items such as digital products or services.
+  
+  If omitted, defaults to `false`. The value isn't inherited from the product variant.
   """
   requiresShipping: Boolean = false
   """
@@ -53302,7 +53309,7 @@ enum OrderCreateMandatePaymentUserErrorCode {
 }
 
 """
-An error that occurs during the execution of a order create manual payment mutation.
+An error that occurs during the execution of an order create manual payment mutation.
 """
 type OrderCreateManualPaymentOrderCreateManualPaymentError implements DisplayableError {
   """
@@ -54526,7 +54533,7 @@ enum OrderEditUpdateShippingLineUserErrorCode {
 }
 
 """
-The input fields for identifying a order.
+The input fields for identifying an order.
 """
 input OrderIdentifierInput @oneOf {
   """
@@ -55159,7 +55166,7 @@ type OrderStagedChangeConnection {
 }
 
 """
-An removal of items from an existing line item on the order.
+A removal of items from an existing line item on the order.
 """
 type OrderStagedChangeDecrementItem {
   """
@@ -57229,7 +57236,7 @@ input PriceListCreateInput {
   """
   parent: PriceListParentCreateInput!
   """
-  The ID of the catalog to associate with this price list.If the catalog was already associated with another price list then it will be unlinked.
+  The ID of the catalog to associate with this price list. If the catalog was already associated with another price list then it will be unlinked.
   """
   catalogId: ID
 }
@@ -62636,7 +62643,7 @@ enum ProductStatus {
   """
   DRAFT
   """
-  The product is active but you need a direct link to view it. The product doesn't show up in search, collections, or product recommendations. It will be returned in Storefront API and Liquid only when referenced individually by handle, id, or metafield reference.This status is only visible from 2025-10 and up, is translated to active in older versions and can't be changed from unlisted in older versions.
+  The product is active but you need a direct link to view it. The product doesn't show up in search, collections, or product recommendations. It will be returned in Storefront API and Liquid only when referenced individually by handle, id, or metafield reference. This status is only visible from 2025-10 and up, is translated to active in older versions and can't be changed from unlisted in older versions.
   """
   UNLISTED
 }
@@ -71475,7 +71482,7 @@ The portion of the price to be charged at checkout.
 union SellingPlanCheckoutChargeValue = MoneyV2 | SellingPlanCheckoutChargePercentageValue
 
 """
-The input fields required to create or update an checkout charge value.
+The input fields required to create or update a checkout charge value.
 """
 input SellingPlanCheckoutChargeValueInput {
   """
@@ -71483,7 +71490,7 @@ input SellingPlanCheckoutChargeValueInput {
   """
   percentage: Float
   """
-  The fixed value for an checkout charge.
+  The fixed value for a checkout charge.
   """
   fixedValue: Decimal
 }
@@ -72489,7 +72496,7 @@ input SellingPlanPricingPolicyValueInput {
   """
   percentage: Float
   """
-  The fixed value for an fixed amount off or a new policy price.
+  The fixed value for a fixed amount off or a new policy price.
   """
   fixedValue: Decimal
 }
@@ -77001,7 +77008,7 @@ type StagedMediaUploadTarget {
   """
   resourceUrl: URL
   """
-  The URL to use when sending an request to upload the file. Should be used in conjunction with
+  The URL to use when sending a request to upload the file. Should be used in conjunction with
   the parameters field.
   """
   url: URL
@@ -79431,7 +79438,7 @@ input SubscriptionContractAtomicCreateInput {
   """
   customerId: ID!
   """
-  The next billing date for the subscription contract.This field is independent of billing cycles.It stores metadata set by the apps, and thus not managed by Shopify.It can be queried from subscriptionContract.nextBillingDate.
+  The next billing date for the subscription contract. This field is independent of billing cycles. It stores metadata set by the apps, and thus not managed by Shopify. It can be queried from subscriptionContract.nextBillingDate.
   """
   nextBillingDate: DateTime!
   """
@@ -85526,7 +85533,7 @@ enum WebhookSubscriptionTopic {
   """
   FULFILLMENTS_UPDATE
   """
-  The webhook topic for `order_transactions/create` events. Occurs when a order transaction is created or when it's status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders.
+  The webhook topic for `order_transactions/create` events. Occurs when an order transaction is created or when its status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders.
   """
   ORDER_TRANSACTIONS_CREATE
   """
@@ -85594,7 +85601,7 @@ enum WebhookSubscriptionTopic {
   FULFILLMENT_ORDERS_SCHEDULED_FULFILLMENT_ORDER_READY
   """
   The webhook topic for `fulfillment_holds/released` events. Occurs each time that a hold is released from a fulfillment order.
-  For cases where multiple holds are released from a fulfillment order a the same time, this webhook will trigger for each released hold.
+  For cases where multiple holds are released from a fulfillment order at the same time, this webhook will trigger for each released hold.
    Requires at least one of the following scopes: read_merchant_managed_fulfillment_orders, read_assigned_fulfillment_orders, read_third_party_fulfillment_orders, read_marketplace_fulfillment_orders.
   """
   FULFILLMENT_HOLDS_RELEASED

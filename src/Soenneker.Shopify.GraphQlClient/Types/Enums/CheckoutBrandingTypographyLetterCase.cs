@@ -8,7 +8,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum CheckoutBrandingTypographyLetterCase
 {
     /// <summary>
-    /// All letters are is lower case.
+    /// All letters are lower case.
     /// </summary>
     LOWER,
 

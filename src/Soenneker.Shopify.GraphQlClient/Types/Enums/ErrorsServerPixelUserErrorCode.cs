@@ -18,7 +18,7 @@ public enum ErrorsServerPixelUserErrorCode
     ALREADYEXISTS,
 
     /// <summary>
-    /// PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format.Address format should be pubsub://project:topic.
+    /// PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format. Address format should be pubsub://project:topic.
     /// </summary>
     PUBSUBERROR,
 

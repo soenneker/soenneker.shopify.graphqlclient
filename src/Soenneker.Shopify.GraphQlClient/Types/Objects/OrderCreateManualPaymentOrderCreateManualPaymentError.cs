@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// An error that occurs during the execution of a order create manual payment mutation.
+/// An error that occurs during the execution of an order create manual payment mutation.
 /// </summary>
 public sealed partial class OrderCreateManualPaymentOrderCreateManualPaymentError : DisplayableError
 {

@@ -18,7 +18,7 @@ public sealed partial class SubscriptionContractAtomicCreateInput
     public string CustomerId { get; init; } = null!;
 
     /// <summary>
-    /// The next billing date for the subscription contract.This field is independent of billing cycles.It stores metadata set by the apps, and thus not managed by Shopify.It can be queried from subscriptionContract.nextBillingDate.
+    /// The next billing date for the subscription contract. This field is independent of billing cycles. It stores metadata set by the apps, and thus not managed by Shopify. It can be queried from subscriptionContract.nextBillingDate.
     /// </summary>
     [JsonPropertyName("nextBillingDate")]
     public DateTimeOffset NextBillingDate { get; init; }

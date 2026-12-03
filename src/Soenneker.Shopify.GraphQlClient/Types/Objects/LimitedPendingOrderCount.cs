@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The total number of pending orders on a shop if less then a maximum, or that maximum.
+/// The total number of pending orders on a shop if less than a maximum, or that maximum.
 /// The atMax field indicates when this maximum has been reached.
 /// </summary>
 public sealed partial class LimitedPendingOrderCount
