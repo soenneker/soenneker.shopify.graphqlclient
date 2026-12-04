@@ -22,7 +22,7 @@ public sealed partial class InventorySetScheduledChangesRequestBuilder
     /// </summary>
     public ValueTask<GraphQlResponse<InventorySetScheduledChangesData>> Execute(InventorySetScheduledChangesVariables request, CancellationToken cancellationToken = default)
     {
-        const string gqlQuery = @"mutation InventorySetScheduledChanges($input: InventorySetScheduledChangesInput!) { inventorySetScheduledChanges(input: $input) { scheduledChanges { expectedAt fromName inventoryLevel { canDeactivate createdAt deactivationAlert id updatedAt } ledgerDocumentUri quantity toName } userErrors { code field message } } }";
+        const string gqlQuery = @"mutation InventorySetScheduledChanges($input: InventorySetScheduledChangesInput!) { inventorySetScheduledChanges(input: $input) { scheduledChanges { createdAt expectedAt fromName inventoryLevel { canDeactivate createdAt deactivationAlert id updatedAt } ledgerDocumentUri quantity toName } userErrors { code field message } } }";
         return _graphQlClient.Execute<InventorySetScheduledChangesData>(gqlQuery, request, cancellationToken);
     }
 

@@ -10995,6 +10995,10 @@ A child of a combined listing.
 """
 type CombinedListingChild {
   """
+  The date and time when the product was added to the combined listing.
+  """
+  createdAt: DateTime!
+  """
   The parent variant.
   """
   parentVariant: ProductVariant!
@@ -33565,6 +33569,10 @@ Returns the scheduled changes to inventory states related to the ledger document
 """
 type InventoryScheduledChange {
   """
+  The date and time when the scheduled change was created.
+  """
+  createdAt: DateTime!
+  """
   The date and time that the scheduled change is expected to happen.
   """
   expectedAt: DateTime!
@@ -34332,7 +34340,7 @@ Possible error codes that can be returned by `InventoryShipmentCreateInTransitUs
 """
 enum InventoryShipmentCreateInTransitUserErrorCode {
   """
-  This barcode is already assigned to another shipment.
+  This barcode isn't unique.
   """
   BARCODE_DUPLICATE
   """
@@ -34468,7 +34476,7 @@ Possible error codes that can be returned by `InventoryShipmentCreateUserError`.
 """
 enum InventoryShipmentCreateUserErrorCode {
   """
-  This barcode is already assigned to another shipment.
+  This barcode isn't unique.
   """
   BARCODE_DUPLICATE
   """
@@ -55075,6 +55083,10 @@ as a custom line item.
 """
 type OrderStagedChangeAddCustomItem {
   """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
+  """
   The price of an individual item without any discounts applied. This value can't be negative.
   """
   originalUnitPrice: MoneyV2!
@@ -55116,6 +55128,10 @@ added as part of an order edit.
 """
 type OrderStagedChangeAddShippingLine {
   """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
+  """
   The phone number at the shipping address.
   """
   phone: String
@@ -55137,6 +55153,10 @@ type OrderStagedChangeAddShippingLine {
 A change to the order representing the addition of an existing product variant.
 """
 type OrderStagedChangeAddVariant {
+  """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
   """
   The quantity of the product variant that was added.
   """
@@ -55170,6 +55190,10 @@ A removal of items from an existing line item on the order.
 """
 type OrderStagedChangeDecrementItem {
   """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
+  """
   The number of items removed.
   """
   delta: Int!
@@ -55202,6 +55226,10 @@ An addition of items to an existing line item on the order.
 """
 type OrderStagedChangeIncrementItem {
   """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
+  """
   The number of items added.
   """
   delta: Int!
@@ -55216,6 +55244,10 @@ A discount application removed during an order edit.
 """
 type OrderStagedChangeRemoveDiscount {
   """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
+  """
   The removed discount application.
   """
   discountApplication: DiscountApplication!
@@ -55225,6 +55257,10 @@ type OrderStagedChangeRemoveDiscount {
 A shipping line removed during an order edit.
 """
 type OrderStagedChangeRemoveShippingLine {
+  """
+  The date and time when the staged change was created.
+  """
+  createdAt: DateTime!
   """
   The removed shipping line.
   """

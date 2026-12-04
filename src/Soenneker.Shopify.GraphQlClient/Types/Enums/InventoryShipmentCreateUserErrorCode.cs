@@ -8,7 +8,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum InventoryShipmentCreateUserErrorCode
 {
     /// <summary>
-    /// This barcode is already assigned to another shipment.
+    /// This barcode isn't unique.
     /// </summary>
     BARCODEDUPLICATE,
 

@@ -11,6 +11,12 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class InventoryScheduledChange
 {
     /// <summary>
+    /// The date and time when the scheduled change was created.
+    /// </summary>
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
     /// The date and time that the scheduled change is expected to happen.
     /// </summary>
     [JsonPropertyName("expectedAt")]
