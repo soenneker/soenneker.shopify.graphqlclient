@@ -38,7 +38,7 @@ public sealed partial class Shop : HasMetafieldDefinitions, HasMetafields, HasPu
     public List<TaxonomyCategory> AllProductCategoriesList { get; init; } = [];
 
     /// <summary>
-    /// The token required to query the shop's reports or dashboards.
+    /// The legacy Reportify access token. This field always returns an empty string.
     /// </summary>
     [JsonPropertyName("analyticsToken")]
     public string AnalyticsToken { get; init; } = null!;

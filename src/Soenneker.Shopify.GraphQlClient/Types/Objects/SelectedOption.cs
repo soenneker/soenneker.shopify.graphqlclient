@@ -23,7 +23,7 @@ public sealed partial class SelectedOption
     public ProductOptionValue OptionValue { get; init; } = null!;
 
     /// <summary>
-    /// The product option’s value.
+    /// The product option’s value. Case-sensitive.
     /// </summary>
     [JsonPropertyName("value")]
     public string Value { get; init; } = null!;

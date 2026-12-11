@@ -16,7 +16,7 @@ public sealed partial class VariantOptionValueInput
     public string? Id { get; init; }
 
     /// <summary>
-    /// Specifies the product option value by name.
+    /// Specifies the product option value by name. Case-sensitive.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }

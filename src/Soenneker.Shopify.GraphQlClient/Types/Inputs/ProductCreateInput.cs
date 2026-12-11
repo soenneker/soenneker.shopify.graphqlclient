@@ -111,7 +111,9 @@ public sealed partial class ProductCreateInput
     public List<MetafieldInput>? Metafields { get; init; }
 
     /// <summary>
-    /// A list of product options and option values. Maximum product options: three. There's no limit on the number of option values.
+    /// A list of product options and option values. The limit on the number of options is defined by the
+    /// [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+    /// There's no limit on the number of option values.
     /// </summary>
     [JsonPropertyName("productOptions")]
     public List<OptionCreateInput>? ProductOptions { get; init; }

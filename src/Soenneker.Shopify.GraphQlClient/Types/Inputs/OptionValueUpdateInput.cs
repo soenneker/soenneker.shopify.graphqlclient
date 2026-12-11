@@ -16,7 +16,7 @@ public sealed partial class OptionValueUpdateInput
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// Value associated with an option.
+    /// Value associated with an option. Case-sensitive.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }

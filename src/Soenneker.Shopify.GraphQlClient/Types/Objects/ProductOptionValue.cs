@@ -31,7 +31,7 @@ public sealed partial class ProductOptionValue : HasPublishedTranslations, Node
     public string? LinkedMetafieldValue { get; init; }
 
     /// <summary>
-    /// The name of the product option value.
+    /// The name of the product option value. Case-sensitive.
     /// </summary>
     [JsonPropertyName("name")]
     public string Name { get; init; } = null!;

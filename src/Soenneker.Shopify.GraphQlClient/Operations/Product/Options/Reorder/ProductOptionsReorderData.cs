@@ -18,7 +18,7 @@ public sealed partial class ProductOptionsReorderData
     /// 
     /// The `productOptionsReorder` mutation accepts a list of product options, each identified by `id` or `name`, and an
     /// optional list of values (also by `id` or `name`) specifying the new order. The order of options in the
-    /// mutation's input determines their new positions (for example, the first option becomes `option1`).
+    /// mutation's input determines their new positions.
     /// The order of values within each option determines their new positions. The mutation recalculates the order of
     /// variants based on the new option and value order.
     /// 

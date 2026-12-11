@@ -16,7 +16,7 @@ public sealed partial class OptionValueSetInput
     public string? Id { get; init; }
 
     /// <summary>
-    /// Value associated with an option.
+    /// Value associated with an option. Case-sensitive.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }

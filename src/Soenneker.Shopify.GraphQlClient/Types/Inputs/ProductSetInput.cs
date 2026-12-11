@@ -127,7 +127,8 @@ public sealed partial class ProductSetInput
     public List<FileSetInput>? Files { get; init; }
 
     /// <summary>
-    /// List of custom product options and option values (maximum of 3 per product).
+    /// List of custom product options and option values. The limit on the number of options is defined by the
+    /// [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
     /// </summary>
     [JsonPropertyName("productOptions")]
     public List<OptionSetInput>? ProductOptions { get; init; }

@@ -49944,7 +49944,7 @@ type Mutation {
   
   The `productOptionsReorder` mutation accepts a list of product options, each identified by `id` or `name`, and an
   optional list of values (also by `id` or `name`) specifying the new order. The order of options in the
-  mutation's input determines their new positions (for example, the first option becomes `option1`).
+  mutation's input determines their new positions.
   The order of values within each option determines their new positions. The mutation recalculates the order of
   variants based on the new option and value order.
   
@@ -51709,7 +51709,7 @@ The input fields required to create a product option value.
 """
 input OptionValueCreateInput {
   """
-  Value associated with an option.
+  Value associated with an option. Case-sensitive.
   """
   name: String
   """
@@ -51741,7 +51741,7 @@ input OptionValueSetInput {
   """
   id: ID
   """
-  Value associated with an option.
+  Value associated with an option. Case-sensitive.
   """
   name: String
 }
@@ -51755,7 +51755,7 @@ input OptionValueUpdateInput {
   """
   id: ID!
   """
-  Value associated with an option.
+  Value associated with an option. Case-sensitive.
   """
   name: String
   """
@@ -60631,7 +60631,9 @@ input ProductCreateInput {
   """
   metafields: [MetafieldInput!]
   """
-  A list of product options and option values. Maximum product options: three. There's no limit on the number of option values.
+  A list of product options and option values. The limit on the number of options is defined by the
+  [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+  There's no limit on the number of option values.
   """
   productOptions: [OptionCreateInput!]
   """
@@ -61235,7 +61237,9 @@ input ProductInput {
   """
   metafields: [MetafieldInput!]
   """
-  A list of product options and option values. Maximum product options: three. There's no limit on the number of option values.
+  A list of product options and option values. The limit on the number of options is defined by the
+  [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
+  There's no limit on the number of option values.
   This input is supported only with the [`productCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productCreate)
   mutation.
   """
@@ -61637,7 +61641,7 @@ type ProductOptionValue implements HasPublishedTranslations & Node {
   """
   linkedMetafieldValue: String
   """
-  The name of the product option value.
+  The name of the product option value. Case-sensitive.
   """
   name: String!
   """
@@ -62343,7 +62347,8 @@ input ProductSetInput {
   """
   files: [FileSetInput!]
   """
-  List of custom product options and option values (maximum of 3 per product).
+  List of custom product options and option values. The limit on the number of options is defined by the
+  [shop's resource limits for product options](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-resourcelimits) (`Shop.resourceLimits.maxProductOptions`).
   """
   productOptions: [OptionSetInput!]
   """
@@ -71213,7 +71218,7 @@ type SelectedOption {
   """
   optionValue: ProductOptionValue!
   """
-  The product option’s value.
+  The product option’s value. Case-sensitive.
   """
   value: String!
 }
@@ -73193,9 +73198,9 @@ type Shop implements HasMetafieldDefinitions & HasMetafields & HasPublishedTrans
   """
   allProductCategoriesList: [TaxonomyCategory!]!
   """
-  The token required to query the shop's reports or dashboards.
+  The legacy Reportify access token. This field always returns an empty string.
   """
-  analyticsToken: String! @deprecated(reason: "Not supported anymore.")
+  analyticsToken: String! @deprecated(reason: "Legacy Reportify is retired. This field always returns an empty string.")
   """
   The paginated list of fulfillment orders assigned to the shop locations owned by the app.
   
@@ -84752,7 +84757,7 @@ input VariantOptionValueInput {
   """
   id: ID
   """
-  Specifies the product option value by name.
+  Specifies the product option value by name. Case-sensitive.
   """
   name: String
   """

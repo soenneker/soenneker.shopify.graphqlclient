@@ -10,7 +10,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class OptionValueCreateInput
 {
     /// <summary>
-    /// Value associated with an option.
+    /// Value associated with an option. Case-sensitive.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
