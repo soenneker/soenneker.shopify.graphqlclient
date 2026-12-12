@@ -5192,7 +5192,7 @@ type CalculatedExchangeLineItem {
   """
   id: ID
   """
-  The original unit price of the exchange line item before discounts.
+  The original unit price of the exchange line item before any price override or discount. If the price is overridden, then the order line item that's created when the exchange is processed has the overridden price as its `originalUnitPriceSet`.
   """
   originalUnitPriceSet: MoneyBag!
   """
@@ -76695,7 +76695,7 @@ type ShopifyqlTableDataColumn {
   """
   name: String!
   """
-  The element type of an array column or DAY_DURATION for a range column.
+  The element type of an array column, or the endpoint type of a range column.
   """
   subType: ColumnDataType
 }

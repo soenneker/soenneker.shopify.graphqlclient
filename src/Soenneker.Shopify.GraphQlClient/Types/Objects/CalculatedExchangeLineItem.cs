@@ -29,7 +29,7 @@ public sealed partial class CalculatedExchangeLineItem
     public string? Id { get; init; }
 
     /// <summary>
-    /// The original unit price of the exchange line item before discounts.
+    /// The original unit price of the exchange line item before any price override or discount. If the price is overridden, then the order line item that's created when the exchange is processed has the overridden price as its `originalUnitPriceSet`.
     /// </summary>
     [JsonPropertyName("originalUnitPriceSet")]
     public MoneyBag OriginalUnitPriceSet { get; init; } = null!;
