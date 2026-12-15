@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for tracking information about a return delivery.
+/// The input fields for tracking information about a reverse delivery.
 /// </summary>
 public sealed partial class ReverseDeliveryTrackingInput
 {

@@ -48,7 +48,7 @@ public sealed partial class ReturnInput
     public bool? NotifyCustomer { get; init; }
 
     /// <summary>
-    /// When `true` the return will be created in an unprocessed state; returns must subsequently be processed via Return Processing APIs in order to take further action on them. Creating returns in an unprocessed state will soon be the default behavior. After July 1st, 2025, this field is only available to merchants who have created exchanges or returns with fees using API up that date. It will be ignored otherwise.
+    /// When `true`, the return is created in an unprocessed state, and you must process it with the return processing APIs before you can take other actions on it. After July 1, 2025, this field is available only to merchants who created exchanges or returns with fees through the API before that date. For these merchants, when this field is `false` or not set, the return's sales and exchange changes apply to the order when the return is created, but you must still process the returned items with the return processing APIs. For all other merchants, every new return is unprocessed, and this field is ignored.
     /// </summary>
     [JsonPropertyName("unprocessed")]
     public bool? Unprocessed { get; init; }

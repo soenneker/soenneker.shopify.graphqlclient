@@ -14,11 +14,10 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class ReturnReasonDefinition : Node
 {
     /// <summary>
-    /// Whether the return reason has been removed from taxonomy.
+    /// Whether the return reason was removed from the library of return reasons.
     /// 
-    /// Deleted reasons should not be presented to customers when creating new returns, but may still
-    /// appear on existing returns that were created before the reason was deleted. This field enables
-    /// graceful deprecation of return reasons without breaking historical data.
+    /// Don't show a deleted reason to customers when they create a return. A deleted reason can still
+    /// appear on a return that was created before the reason was deleted.
     /// </summary>
     [JsonPropertyName("deleted")]
     public bool Deleted { get; init; }

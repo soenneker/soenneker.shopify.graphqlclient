@@ -22,8 +22,7 @@ public sealed partial class ReverseFulfillmentOrderDisposeInput
     public int Quantity { get; init; }
 
     /// <summary>
-    /// The ID of the location where the reverse fulfillment order line item is to be disposed.
-    ///         This is required when the disposition type is RESTOCKED.
+    /// The ID of the location where the reverse fulfillment order line item is disposed. Required when the disposition type is `RESTOCKED`.
     /// </summary>
     [JsonPropertyName("locationId")]
     public string? LocationId { get; init; }

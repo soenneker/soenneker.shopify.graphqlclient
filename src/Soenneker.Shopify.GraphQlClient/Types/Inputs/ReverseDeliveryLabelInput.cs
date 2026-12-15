@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for a reverse label.
+/// The input fields for the return label file of a reverse delivery.
 /// </summary>
 public sealed partial class ReverseDeliveryLabelInput
 {

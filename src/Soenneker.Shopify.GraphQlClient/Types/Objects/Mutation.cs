@@ -4242,8 +4242,10 @@ public sealed partial class Mutation
 
     /// <summary>
     /// Declines a return on an order.
-    /// When a return is declined, each `ReturnLineItem.fulfillmentLineItem` can be associated to a new return.
-    /// Use the `ReturnCreate` or `ReturnRequest` mutation to initiate a new return.
+    /// When a return is declined, you can add each `ReturnLineItem.fulfillmentLineItem` to a new return.
+    /// Use the [`returnCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnCreate)
+    /// or [`returnRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnRequest)
+    /// mutation to start a new return.
     /// </summary>
     [JsonPropertyName("returnDeclineRequest")]
     public ReturnDeclineRequestPayload? ReturnDeclineRequest { get; init; }

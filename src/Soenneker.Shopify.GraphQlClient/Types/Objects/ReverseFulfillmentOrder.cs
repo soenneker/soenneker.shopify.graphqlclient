@@ -48,8 +48,8 @@ public sealed partial class ReverseFulfillmentOrder : Node
     public ReverseFulfillmentOrderStatus Status { get; init; }
 
     /// <summary>
-    /// The current confirmation for the reverse fulfillment order from a third-party logistics service. 
-    /// If no third-party service is involved, then this value is `nil`.
+    /// The current confirmation for the reverse fulfillment order from a third-party logistics service.
+    /// If no third-party service is involved, then this value is `null`.
     /// </summary>
     [JsonPropertyName("thirdPartyConfirmation")]
     public ReverseFulfillmentOrderThirdPartyConfirmation? ThirdPartyConfirmation { get; init; }

@@ -672,7 +672,7 @@ type AddAllProductsOperation implements Node & ResourceOperation {
 }
 
 """
-Additional fees applied to an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) beyond the standard product and shipping costs. Additional fees typically include duties, import fees, or other special handling charges that need separate tracking from regular [`LineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem) objects.
+Additional fees applied to an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) beyond the standard product and shipping costs. Additional fees typically include import fees or other special handling charges that need separate tracking from regular [`LineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem) objects. Duties aren't additional fees.
 
 Each fee includes its name, price in both shop and presentment currencies, and any applicable taxes broken down by [`TaxLine`](https://shopify.dev/docs/api/admin-graphql/latest/objects/TaxLine).
 """
@@ -48761,7 +48761,7 @@ type Mutation {
   > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
-  inventoryMoveQuantities(input: InventoryMoveQuantitiesInput!): InventoryMoveQuantitiesPayload
+  inventoryMoveQuantities(input: InventoryMoveQuantitiesInput!): InventoryMoveQuantitiesPayload @deprecated(reason: "Use \u0060inventoryBinMoveCreate\u0060 instead.")
   """
   Sets an inventory item's on-hand quantities to specific absolute values at designated locations. The mutation takes a reason for tracking purposes and a reference document URI for audit trails.
   
@@ -48772,7 +48772,7 @@ type Mutation {
   > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
-  inventorySetOnHandQuantities(input: InventorySetOnHandQuantitiesInput!): InventorySetOnHandQuantitiesPayload @deprecated(reason: "Use \u0060inventorySetQuantities\u0060 to set on_hand or available quantities instead.")
+  inventorySetOnHandQuantities(input: InventorySetOnHandQuantitiesInput!): InventorySetOnHandQuantitiesPayload @deprecated(reason: "Use inventory counts (\u0060inventoryCountCreate\u0060) to set on-hand quantities, and \u0060inventorySetQuantities\u0060 to set available quantities.")
   """
   Set quantities of specified name using absolute values. This mutation supports compare-and-swap (CAS) functionality to handle
   concurrent requests properly.
@@ -50420,8 +50420,10 @@ type Mutation {
   returnCreate(returnInput: ReturnInput!): ReturnCreatePayload
   """
   Declines a return on an order.
-  When a return is declined, each `ReturnLineItem.fulfillmentLineItem` can be associated to a new return.
-  Use the `ReturnCreate` or `ReturnRequest` mutation to initiate a new return.
+  When a return is declined, you can add each `ReturnLineItem.fulfillmentLineItem` to a new return.
+  Use the [`returnCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnCreate)
+  or [`returnRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnRequest)
+  mutation to start a new return.
   """
   returnDeclineRequest(input: ReturnDeclineRequestInput!): ReturnDeclineRequestPayload
   """
@@ -51789,7 +51791,7 @@ Learn more about [building apps for orders and fulfillment](https://shopify.dev/
 """
 type Order implements CommentEventSubject & HasEvents & HasLocalizationExtensions & HasLocalizedFields & HasMetafieldDefinitions & HasMetafields & LegacyInteroperability & Node {
   """
-  A list of additional fees applied to an order, such as duties, import fees, or [tax lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/order#field-Order.fields.additionalFees.taxLines).
+  A list of additional fees applied to an order, such as import fees. Each fee has its own [tax lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/AdditionalFee#field-AdditionalFee.fields.taxLines). Duties aren't additional fees. Use [`LineItem.duties`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem#field-LineItem.fields.duties) to get duties.
   """
   additionalFees: [AdditionalFee!]!
   """
@@ -51913,7 +51915,7 @@ type Order implements CommentEventSubject & HasEvents & HasLocalizationExtension
   """
   currentTaxLines: [TaxLine!]!
   """
-  The current total of all additional fees for an order, after any returns or modifications. Modifications include returns, refunds, order edits, and cancellations. Additional fees can include charges such as duties, import fees, and special handling.
+  The current total of all additional fees for an order, after any returns or modifications. Modifications include returns, refunds, order edits, and cancellations. Additional fees can include charges such as import fees and special handling. This total doesn't include duties.
   """
   currentTotalAdditionalFeesSet: MoneyBag
   """
@@ -66729,7 +66731,7 @@ type QueryRoot {
   
   A return is associated with an
   [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
-  and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+  and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
   Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
   which indicates the state of the return.
   """
@@ -66762,11 +66764,11 @@ type QueryRoot {
   """
   returnableFulfillments(orderId: ID!, first: Int, after: String, last: Int, before: String, reverse: Boolean = false): ReturnableFulfillmentConnection!
   """
-  Lookup a reverse delivery by ID.
+  Returns a `ReverseDelivery` resource by ID.
   """
   reverseDelivery(id: ID!): ReverseDelivery
   """
-  Lookup a reverse fulfillment order by ID.
+  Returns a `ReverseFulfillmentOrder` resource by ID.
   """
   reverseFulfillmentOrder(id: ID!): ReverseFulfillmentOrder
   """
@@ -68043,7 +68045,7 @@ type RestrictedForResource {
 """
 The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
 or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
-and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
 Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
 which indicates the state of the return.
 
@@ -68185,7 +68187,7 @@ input ReturnApproveRequestInput {
   """
   notifyCustomer: Boolean = false
   """
-  When `true` the return will be created in an unprocessed state; returns must subsequently be processed via Return Processing APIs in order to take further action on them. Creating returns in an unprocessed state will soon be the default behavior. After July 1st, 2025, this field is only available to merchants who have created exchanges or returns with fees using API up that date. It will be ignored otherwise.
+  When `true`, the return is created in an unprocessed state, and you must process it with the return processing APIs before you can take other actions on it. After July 1, 2025, this field is available only to merchants who created exchanges or returns with fees through the API before that date. For these merchants, when this field is `false` or not set, the return's sales and exchange changes apply to the order when the return is approved, but you must still process the returned items with the return processing APIs. For all other merchants, every new return is unprocessed, and this field is ignored.
   """
   unprocessed: Boolean = false @deprecated(reason: "This field is temporary to support the transition to Returns Processing APIs.")
 }
@@ -68488,7 +68490,7 @@ input ReturnInput {
   """
   notifyCustomer: Boolean = false @deprecated(reason: "This field is no longer supported and any value provided to it is currently ignored.")
   """
-  When `true` the return will be created in an unprocessed state; returns must subsequently be processed via Return Processing APIs in order to take further action on them. Creating returns in an unprocessed state will soon be the default behavior. After July 1st, 2025, this field is only available to merchants who have created exchanges or returns with fees using API up that date. It will be ignored otherwise.
+  When `true`, the return is created in an unprocessed state, and you must process it with the return processing APIs before you can take other actions on it. After July 1, 2025, this field is available only to merchants who created exchanges or returns with fees through the API before that date. For these merchants, when this field is `false` or not set, the return's sales and exchange changes apply to the order when the return is created, but you must still process the returned items with the return processing APIs. For all other merchants, every new return is unprocessed, and this field is ignored.
   """
   unprocessed: Boolean = false @deprecated(reason: "This field is temporary to support the transition to Returns Processing APIs.")
 }
@@ -68600,7 +68602,7 @@ input ReturnLineItemInput {
 }
 
 """
-The input fields for a removing a return line item from a return.
+The input fields for removing a return line item from a return.
 """
 input ReturnLineItemRemoveFromReturnInput {
   """
@@ -68903,11 +68905,10 @@ A standardized reason for returning an item.
 """
 type ReturnReasonDefinition implements Node {
   """
-  Whether the return reason has been removed from taxonomy.
+  Whether the return reason was removed from the library of return reasons.
   
-  Deleted reasons should not be presented to customers when creating new returns, but may still
-  appear on existing returns that were created before the reason was deleted. This field enables
-  graceful deprecation of return reasons without breaking historical data.
+  Don't show a deleted reason to customers when they create a return. A deleted reason can still
+  appear on a return that was created before the reason was deleted.
   """
   deleted: Boolean!
   """
@@ -69385,7 +69386,7 @@ type ReverseDeliveryEdge {
 }
 
 """
-The input fields for a reverse label.
+The input fields for the return label file of a reverse delivery.
 """
 input ReverseDeliveryLabelInput {
   """
@@ -69513,7 +69514,7 @@ type ReverseDeliveryShippingUpdatePayload {
 }
 
 """
-The input fields for tracking information about a return delivery.
+The input fields for tracking information about a reverse delivery.
 """
 input ReverseDeliveryTrackingInput {
   """
@@ -69574,8 +69575,8 @@ type ReverseFulfillmentOrder implements Node {
   """
   status: ReverseFulfillmentOrderStatus!
   """
-  The current confirmation for the reverse fulfillment order from a third-party logistics service. 
-  If no third-party service is involved, then this value is `nil`.
+  The current confirmation for the reverse fulfillment order from a third-party logistics service.
+  If no third-party service is involved, then this value is `null`.
   """
   thirdPartyConfirmation: ReverseFulfillmentOrderThirdPartyConfirmation
 }
@@ -69611,8 +69612,7 @@ input ReverseFulfillmentOrderDisposeInput {
   """
   quantity: Int!
   """
-  The ID of the location where the reverse fulfillment order line item is to be disposed.
-          This is required when the disposition type is RESTOCKED.
+  The ID of the location where the reverse fulfillment order line item is disposed. Required when the disposition type is `RESTOCKED`.
   """
   locationId: ID
   """
@@ -69960,7 +69960,7 @@ interface Sale {
 }
 
 """
-The action taken on a sale record. The action type describes the business action, not its accounting treatment. Use the sale's line type and details to determine how to account for the entry. For write-offs, the `WRITE_OFF` line type identifies the entry as a write-off, and its classification, such as `WAIVED`, describes the type of write-off.
+The action taken on a sale record. The action type describes the business action, not its accounting treatment. Use the sale's line type and details to determine how to account for the entry. For write-offs, the `WRITE_OFF` line type identifies the entry as a write-off, and its classification, such as `WAIVED`, describes the type of write-off. In API versions that don't have the `WRITE_OFF` line type, a write-off is returned as an `UnknownSale`.
 """
 enum SaleActionType {
   """
@@ -80358,7 +80358,7 @@ The percentage value of the discount.
 """
 type SubscriptionDiscountPercentageValue {
   """
-  The percentage value of the discount.
+  The percentage value of the discount, as a whole number. The decimals are cut off, not rounded: a 12.5% discount returns 12.
   """
   percentage: Int!
 }

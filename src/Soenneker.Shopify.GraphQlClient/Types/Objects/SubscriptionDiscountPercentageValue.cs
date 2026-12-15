@@ -10,7 +10,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class SubscriptionDiscountPercentageValue
 {
     /// <summary>
-    /// The percentage value of the discount.
+    /// The percentage value of the discount, as a whole number. The decimals are cut off, not rounded: a 12.5% discount returns 12.
     /// </summary>
     [JsonPropertyName("percentage")]
     public int Percentage { get; init; }

@@ -1715,7 +1715,7 @@ public sealed partial class QueryRoot
     /// 
     /// A return is associated with an
     /// [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
-    /// and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+    /// and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
     /// Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
     /// which indicates the state of the return.
     /// </summary>
@@ -1758,13 +1758,13 @@ public sealed partial class QueryRoot
     public ReturnableFulfillmentConnection ReturnableFulfillments { get; init; } = null!;
 
     /// <summary>
-    /// Lookup a reverse delivery by ID.
+    /// Returns a `ReverseDelivery` resource by ID.
     /// </summary>
     [JsonPropertyName("reverseDelivery")]
     public ReverseDelivery? ReverseDelivery { get; init; }
 
     /// <summary>
-    /// Lookup a reverse fulfillment order by ID.
+    /// Returns a `ReverseFulfillmentOrder` resource by ID.
     /// </summary>
     [JsonPropertyName("reverseFulfillmentOrder")]
     public ReverseFulfillmentOrder? ReverseFulfillmentOrder { get; init; }

@@ -9,7 +9,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 /// <summary>
 /// The `Return` object represents the intent of a buyer to ship one or more items from an order back to a merchant
 /// or a third-party fulfillment location. A return is associated with an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
-/// and can include multiple return [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem).
+/// and can include multiple [return line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem).
 /// Each return has a [status](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps#return-statuses),
 /// which indicates the state of the return.
 /// 

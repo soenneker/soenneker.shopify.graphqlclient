@@ -32,7 +32,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class Order : CommentEventSubject, HasEvents, HasLocalizationExtensions, HasLocalizedFields, HasMetafieldDefinitions, HasMetafields, LegacyInteroperability, Node
 {
     /// <summary>
-    /// A list of additional fees applied to an order, such as duties, import fees, or [tax lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/order#field-Order.fields.additionalFees.taxLines).
+    /// A list of additional fees applied to an order, such as import fees. Each fee has its own [tax lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/AdditionalFee#field-AdditionalFee.fields.taxLines). Duties aren't additional fees. Use [`LineItem.duties`](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem#field-LineItem.fields.duties) to get duties.
     /// </summary>
     [JsonPropertyName("additionalFees")]
     public List<AdditionalFee> AdditionalFees { get; init; } = [];
@@ -212,7 +212,7 @@ public sealed partial class Order : CommentEventSubject, HasEvents, HasLocalizat
     public List<TaxLine> CurrentTaxLines { get; init; } = [];
 
     /// <summary>
-    /// The current total of all additional fees for an order, after any returns or modifications. Modifications include returns, refunds, order edits, and cancellations. Additional fees can include charges such as duties, import fees, and special handling.
+    /// The current total of all additional fees for an order, after any returns or modifications. Modifications include returns, refunds, order edits, and cancellations. Additional fees can include charges such as import fees and special handling. This total doesn't include duties.
     /// </summary>
     [JsonPropertyName("currentTotalAdditionalFeesSet")]
     public MoneyBag? CurrentTotalAdditionalFeesSet { get; init; }

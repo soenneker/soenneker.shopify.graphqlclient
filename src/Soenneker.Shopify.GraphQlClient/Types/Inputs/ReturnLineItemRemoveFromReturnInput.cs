@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for a removing a return line item from a return.
+/// The input fields for removing a return line item from a return.
 /// </summary>
 public sealed partial class ReturnLineItemRemoveFromReturnInput
 {
