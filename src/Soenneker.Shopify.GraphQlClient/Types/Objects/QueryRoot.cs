@@ -2057,8 +2057,6 @@ public sealed partial class QueryRoot
     /// Returns a paginated list of [`TranslatableResource`](https://shopify.dev/docs/api/admin-graphql/latest/objects/TranslatableResource) objects for a specific resource type. Each resource provides translatable content and digest values needed for the [`translationsRegister`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/translationsRegister) mutation.
     /// 
     /// Learn more about [managing translated content](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
-    /// 
-    ///         Learn more about [managing translated content](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
     /// </summary>
     [JsonPropertyName("translatableResources")]
     public TranslatableResourceConnection TranslatableResources { get; init; } = null!;

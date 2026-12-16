@@ -53,7 +53,7 @@ public enum TranslationErrorCode
     INVALIDMARKETLOCALIZABLECONTENT,
 
     /// <summary>
-    /// Locale is invalid for the shop.
+    /// Locale is invalid for the shop. This error also occurs when you use the shop's primary locale without `marketId`.
     /// </summary>
     INVALIDLOCALEFORSHOP,
 
@@ -68,7 +68,7 @@ public enum TranslationErrorCode
     INVALIDFORMAT,
 
     /// <summary>
-    /// The shop isn't allowed to operate on market custom content.
+    /// The app can't change this market's content in the shop's primary language. For example, the app doesn't have access to the source content of a nested resource, such as a checkout and accounts custom field.
     /// </summary>
     MARKETCUSTOMCONTENTNOTALLOWED,
 

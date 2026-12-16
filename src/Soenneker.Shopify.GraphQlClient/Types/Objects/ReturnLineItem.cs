@@ -93,7 +93,7 @@ public sealed partial class ReturnLineItem : Node, ReturnLineItemType
     public string ReturnReasonNote { get; init; } = null!;
 
     /// <summary>
-    /// The total weight of the item.
+    /// The total weight of the returned quantity of the item.
     /// </summary>
     [JsonPropertyName("totalWeight")]
     public Weight? TotalWeight { get; init; }

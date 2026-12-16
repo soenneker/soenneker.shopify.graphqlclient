@@ -10,7 +10,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class TranslationInput
 {
     /// <summary>
-    /// ISO code of the locale being translated into. Only locales returned in `shopLocales` are valid.
+    /// ISO code of the locale for this content. Only locales returned in `shopLocales` are valid. If you use the shop's primary locale, then you must also specify `marketId`: this adapts the original content for that market.
     /// </summary>
     [JsonPropertyName("locale")]
     public string Locale { get; init; } = null!;
@@ -34,7 +34,7 @@ public sealed partial class TranslationInput
     public string TranslatableContentDigest { get; init; } = null!;
 
     /// <summary>
-    /// The ID of the market that the translation is specific to. Not specifying this field means that the translation will be available in all markets.
+    /// The ID of the market that this content is specific to. Content for a market is an adaptation: buyers in the market get it instead of the translation or the original content in this locale. To give one market its own content in the shop's primary language (for example, a different English description for Canada), use the primary locale with this field. If the app can't change that market's content in the primary locale, then the mutation returns `MARKET_CUSTOM_CONTENT_NOT_ALLOWED`. If you don't specify a market, then the translation applies to all markets.
     /// </summary>
     [JsonPropertyName("marketId")]
     public string? MarketId { get; init; }

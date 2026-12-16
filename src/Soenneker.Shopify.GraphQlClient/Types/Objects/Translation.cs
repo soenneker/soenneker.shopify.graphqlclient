@@ -27,7 +27,7 @@ public sealed partial class Translation
     public string Locale { get; init; } = null!;
 
     /// <summary>
-    /// The market that the translation is specific to. Null value means the translation is available in all markets.
+    /// The market that the translation is specific to. A market-specific translation in the shop's primary locale is an adaptation of the original content. Null value means the translation is available in all markets.
     /// </summary>
     [JsonPropertyName("market")]
     public Market? Market { get; init; }

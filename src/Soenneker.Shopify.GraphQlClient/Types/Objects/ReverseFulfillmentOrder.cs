@@ -6,8 +6,8 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// A group of one or more items in a return that will be processed at a fulfillment service.
-/// There can be more than one reverse fulfillment order for a return at a given location.
+/// A group of one or more items in a return that a merchant or a fulfillment service processes.
+/// A return can have more than one reverse fulfillment order at the same location.
 /// </summary>
 public sealed partial class ReverseFulfillmentOrder : Node
 {

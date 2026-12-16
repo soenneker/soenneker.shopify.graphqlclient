@@ -14,6 +14,8 @@ public sealed partial class TranslationsRegisterData
     /// 
     /// Each translation requires a digest value from the resource's translatable content. Use the [`translatableResource`](https://shopify.dev/docs/api/admin-graphql/latest/queries/translatableResource) query to get a resource's translatable content and digest values before creating translations. You can optionally scope translations to specific markets using the `marketId` field in each translation input.
     /// 
+    /// To adapt content for a single market, include `marketId` in the translation input. An adaptation can use any enabled locale. With the shop's primary locale, it changes the original content for that market only. For each field, buyers get the adaptation of the highest-priority market that they match, then the translation, then the original content. A primary-locale adaptation can also reach buyers in that market who use another language: when the field has no translation in their language, the fallback uses the adaptation before the original content. Some fields, such as handles, can't be adapted for a market and return `RESOURCE_NOT_MARKET_CUSTOMIZABLE`. Image alt text can be adapted only when localized media is on for the shop. Primary-locale market adaptations of theme templates, section groups, and theme settings are saved on any shop, but buyers see them only on plans that include market-specific theme customization.
+    /// 
     /// Learn more about [managing translations](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
     /// </summary>
     [JsonPropertyName("translationsRegister")]

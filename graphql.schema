@@ -50946,6 +50946,8 @@ type Mutation {
   
   Each translation requires a digest value from the resource's translatable content. Use the [`translatableResource`](https://shopify.dev/docs/api/admin-graphql/latest/queries/translatableResource) query to get a resource's translatable content and digest values before creating translations. You can optionally scope translations to specific markets using the `marketId` field in each translation input.
   
+  To adapt content for a single market, include `marketId` in the translation input. An adaptation can use any enabled locale. With the shop's primary locale, it changes the original content for that market only. For each field, buyers get the adaptation of the highest-priority market that they match, then the translation, then the original content. A primary-locale adaptation can also reach buyers in that market who use another language: when the field has no translation in their language, the fallback uses the adaptation before the original content. Some fields, such as handles, can't be adapted for a market and return `RESOURCE_NOT_MARKET_CUSTOMIZABLE`. Image alt text can be adapted only when localized media is on for the shop. Primary-locale market adaptations of theme templates, section groups, and theme settings are saved on any shop, but buyers see them only on plans that include market-specific theme customization.
+  
   Learn more about [managing translations](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
   """
   translationsRegister(resourceId: ID!, translations: [TranslationInput!]!): TranslationsRegisterPayload
@@ -66983,8 +66985,6 @@ type QueryRoot {
   Returns a paginated list of [`TranslatableResource`](https://shopify.dev/docs/api/admin-graphql/latest/objects/TranslatableResource) objects for a specific resource type. Each resource provides translatable content and digest values needed for the [`translationsRegister`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/translationsRegister) mutation.
   
   Learn more about [managing translated content](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
-  
-          Learn more about [managing translated content](https://shopify.dev/docs/apps/build/markets/manage-translated-content).
   """
   translatableResources(resourceType: TranslatableResourceType!, first: Int, after: String, last: Int, before: String, reverse: Boolean = false): TranslatableResourceConnection!
   """
@@ -68556,7 +68556,7 @@ type ReturnLineItem implements Node & ReturnLineItemType {
   """
   returnReasonNote: String!
   """
-  The total weight of the item.
+  The total weight of the returned quantity of the item.
   """
   totalWeight: Weight
   """
@@ -69546,8 +69546,8 @@ type ReverseDeliveryTrackingV2 {
 }
 
 """
-A group of one or more items in a return that will be processed at a fulfillment service.
-There can be more than one reverse fulfillment order for a return at a given location.
+A group of one or more items in a return that a merchant or a fulfillment service processes.
+A return can have more than one reverse fulfillment order at the same location.
 """
 type ReverseFulfillmentOrder implements Node {
   """
@@ -83402,7 +83402,7 @@ type Translation {
   """
   locale: String!
   """
-  The market that the translation is specific to. Null value means the translation is available in all markets.
+  The market that the translation is specific to. A market-specific translation in the shop's primary locale is an adaptation of the original content. Null value means the translation is available in all markets.
   """
   market: Market
   """
@@ -83460,7 +83460,7 @@ enum TranslationErrorCode {
   """
   INVALID_MARKET_LOCALIZABLE_CONTENT
   """
-  Locale is invalid for the shop.
+  Locale is invalid for the shop. This error also occurs when you use the shop's primary locale without `marketId`.
   """
   INVALID_LOCALE_FOR_SHOP
   """
@@ -83472,7 +83472,7 @@ enum TranslationErrorCode {
   """
   INVALID_FORMAT
   """
-  The shop isn't allowed to operate on market custom content.
+  The app can't change this market's content in the shop's primary language. For example, the app doesn't have access to the source content of a nested resource, such as a checkout and accounts custom field.
   """
   MARKET_CUSTOM_CONTENT_NOT_ALLOWED
   """
@@ -83502,7 +83502,7 @@ The input fields and values for creating or updating a translation.
 """
 input TranslationInput {
   """
-  ISO code of the locale being translated into. Only locales returned in `shopLocales` are valid.
+  ISO code of the locale for this content. Only locales returned in `shopLocales` are valid. If you use the shop's primary locale, then you must also specify `marketId`: this adapts the original content for that market.
   """
   locale: String!
   """
@@ -83518,7 +83518,7 @@ input TranslationInput {
   """
   translatableContentDigest: String!
   """
-  The ID of the market that the translation is specific to. Not specifying this field means that the translation will be available in all markets.
+  The ID of the market that this content is specific to. Content for a market is an adaptation: buyers in the market get it instead of the translation or the original content in this locale. To give one market its own content in the shop's primary language (for example, a different English description for Canada), use the primary locale with this field. If the app can't change that market's content in the primary locale, then the mutation returns `MARKET_CUSTOM_CONTENT_NOT_ALLOWED`. If you don't specify a market, then the translation applies to all markets.
   """
   marketId: ID
 }
