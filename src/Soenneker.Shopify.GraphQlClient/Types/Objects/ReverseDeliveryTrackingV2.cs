@@ -17,7 +17,7 @@ public sealed partial class ReverseDeliveryTrackingV2
     public string? CarrierName { get; init; }
 
     /// <summary>
-    /// The identifier used by the courier to identify the shipment.
+    /// The tracking number that the carrier uses to identify the shipment.
     /// </summary>
     [JsonPropertyName("number")]
     public string? Number { get; init; }

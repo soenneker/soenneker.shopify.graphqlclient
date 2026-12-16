@@ -69404,7 +69404,7 @@ type ReverseDeliveryLabelV2 {
   """
   createdAt: DateTime!
   """
-  A public link that can be used to download the label image.
+  A public link to download the label file.
   """
   publicFileUrl: URL
   """
@@ -69536,7 +69536,7 @@ type ReverseDeliveryTrackingV2 {
   """
   carrierName: String
   """
-  The identifier used by the courier to identify the shipment.
+  The tracking number that the carrier uses to identify the shipment.
   """
   number: String
   """
@@ -73228,7 +73228,7 @@ type Shop implements HasMetafieldDefinitions & HasMetafields & HasPublishedTrans
   """
   availableChannelApps(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): AppConnection!
   """
-  The shop's billing address information.
+  The shop's store address. This field returns the same address as `shopAddress`. It doesn't return the billing address on the merchant's Shopify bills, and changes to that billing address don't update it. For the address of a business entity, use `BusinessEntity.address`.
   """
   billingAddress: ShopAddress! @deprecated(reason: "Use \u0060shopAddress\u0060 instead.")
   """
@@ -73462,7 +73462,7 @@ type Shop implements HasMetafieldDefinitions & HasMetafields & HasPublishedTrans
   """
   shipsToCountries: [CountryCode!]!
   """
-  The shop's address information as it will appear to buyers.
+  The shop's store address, as it will appear to buyers. It isn't the billing address on the merchant's Shopify bills. For the address of a business entity, use `BusinessEntity.address`.
   """
   shopAddress: ShopAddress!
   """

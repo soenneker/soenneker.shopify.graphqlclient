@@ -74,7 +74,7 @@ public sealed partial class Shop : HasMetafieldDefinitions, HasMetafields, HasPu
     public AppConnection AvailableChannelApps { get; init; } = null!;
 
     /// <summary>
-    /// The shop's billing address information.
+    /// The shop's store address. This field returns the same address as `shopAddress`. It doesn't return the billing address on the merchant's Shopify bills, and changes to that billing address don't update it. For the address of a business entity, use `BusinessEntity.address`.
     /// </summary>
     [JsonPropertyName("billingAddress")]
     public ShopAddress BillingAddress { get; init; } = null!;
@@ -422,7 +422,7 @@ public sealed partial class Shop : HasMetafieldDefinitions, HasMetafields, HasPu
     public List<CountryCode> ShipsToCountries { get; init; } = [];
 
     /// <summary>
-    /// The shop's address information as it will appear to buyers.
+    /// The shop's store address, as it will appear to buyers. It isn't the billing address on the merchant's Shopify bills. For the address of a business entity, use `BusinessEntity.address`.
     /// </summary>
     [JsonPropertyName("shopAddress")]
     public ShopAddress ShopAddress { get; init; } = null!;

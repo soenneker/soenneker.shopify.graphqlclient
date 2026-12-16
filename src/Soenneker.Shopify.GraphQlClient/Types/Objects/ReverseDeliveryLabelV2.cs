@@ -17,7 +17,7 @@ public sealed partial class ReverseDeliveryLabelV2
     public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// A public link that can be used to download the label image.
+    /// A public link to download the label file.
     /// </summary>
     [JsonPropertyName("publicFileUrl")]
     public Uri? PublicFileUrl { get; init; }
