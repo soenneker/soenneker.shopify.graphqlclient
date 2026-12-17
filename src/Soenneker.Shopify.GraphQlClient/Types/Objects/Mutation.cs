@@ -4201,8 +4201,8 @@ public sealed partial class Mutation
     public ReturnCancelPayload? ReturnCancel { get; init; }
 
     /// <summary>
-    /// Indicates a return is complete, either when a refund has been made and items restocked,
-    /// or simply when it has been marked as returned in the system.
+    /// Closes a return and sets its `status` to `CLOSED`.
+    /// Close a return when its work is complete, for example after you refund and restock its items.
     /// </summary>
     [JsonPropertyName("returnClose")]
     public ReturnClosePayload? ReturnClose { get; init; }
@@ -4212,6 +4212,10 @@ public sealed partial class Mutation
     /// [line item](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem)
     /// that hasn't yet been refunded. If you create a return on an archived order, then the order is automatically
     /// unarchived.
+    /// 
+    /// &gt; Caution:
+    /// &gt; As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+    /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// 
     /// Use the `returnCreate` mutation when your workflow involves
     /// [approving](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) or
@@ -4264,6 +4268,10 @@ public sealed partial class Mutation
 
     /// <summary>
     /// Processes a return by confirming which items customers return and exchange, handling their disposition, and optionally issuing refunds. This mutation confirms the quantities for [`ReturnLineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem) and [`ExchangeLineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ExchangeLineItem) objects previously created on the [`Return`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Return).
+    /// 
+    /// &gt; Caution:
+    /// &gt; As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+    /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// 
     /// For returned items, you specify how to handle them through dispositions such as restocking or disposal. The mutation creates [`FulfillmentOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder) objects for exchange items and records all transactions in the merchant's financial reports. You can optionally issue refunds through financial transfers, apply refund duties, and refund shipping costs.
     /// 

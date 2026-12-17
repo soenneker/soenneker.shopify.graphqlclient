@@ -16,7 +16,7 @@ public sealed partial class ReturnRefundOrderTransactionInput
     public MoneyInput TransactionAmount { get; init; } = null!;
 
     /// <summary>
-    /// The ID of the parent order transaction. The transaction must be of kind `CAPTURE` or a `SALE`.
+    /// The ID of the parent order transaction. The transaction must be of kind `CAPTURE` or `SALE`.
     /// </summary>
     [JsonPropertyName("parentId")]
     public string ParentId { get; init; } = null!;

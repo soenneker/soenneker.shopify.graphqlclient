@@ -15,6 +15,10 @@ public sealed partial class ReturnCreateData
     /// that hasn't yet been refunded. If you create a return on an archived order, then the order is automatically
     /// unarchived.
     /// 
+    /// &gt; Caution:
+    /// &gt; As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+    /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
+    /// 
     /// Use the `returnCreate` mutation when your workflow involves
     /// [approving](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) or
     /// [declining](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnDeclineRequest) requested returns

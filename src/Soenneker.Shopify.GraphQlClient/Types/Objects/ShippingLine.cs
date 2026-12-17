@@ -55,7 +55,7 @@ public sealed partial class ShippingLine
     public List<DiscountAllocation> DiscountAllocations { get; init; } = [];
 
     /// <summary>
-    /// The pre-tax shipping price with discounts applied.
+    /// The shipping price after discounts, in shop currency. If the parent `order.taxesIncluded` field is true, then this price includes taxes. Otherwise, this field is the pre-tax price.
     /// As of API version 2024-07, this will be calculated including cart level discounts, such as the free shipping discount.
     /// </summary>
     [JsonPropertyName("discountedPrice")]

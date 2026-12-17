@@ -26713,7 +26713,7 @@ type ExchangeLineItem implements Node {
   """
   id: ID!
   """
-  The order line item for the exchange. If the exchange line has been processed multiple times, this will be the first associated line item and won't reflect all processed values.
+  The order line item for the exchange. If the exchange line item was processed more than one time, then this is the first order line item and doesn't show all processed values.
   """
   lineItem: LineItem @deprecated(reason: "Use \u0060lineItems\u0060 instead.")
   """
@@ -26725,7 +26725,7 @@ type ExchangeLineItem implements Node {
   """
   processableQuantity: Int!
   """
-  The quantity of the exchange item that have been processed.
+  The quantity of the exchange line item that has been processed.
   """
   processedQuantity: Int!
   """
@@ -26733,7 +26733,7 @@ type ExchangeLineItem implements Node {
   """
   quantity: Int!
   """
-  The quantity of the exchange item that haven't been processed.
+  The quantity of the exchange line item that hasn't been processed.
   """
   unprocessedQuantity: Int!
   """
@@ -36988,8 +36988,10 @@ type LineItem implements Node {
   """
   fulfillmentService: FulfillmentService @deprecated(reason: "\nThe [relationship between a product variant and a fulfillment service was changed](/changelog/fulfillment-service-sku-sharing). A [ProductVariant](/api/admin-graphql/latest/objects/ProductVariant) can be stocked by multiple fulfillment services. As a result, we recommend that you use the [inventoryItem field](/api/admin-graphql/latest/objects/ProductVariant#field-productvariant-inventoryitem) if you need to determine where a product variant is stocked.\n\nIf you need to determine whether a product is a gift card, then you should continue to use this field until an alternative is available.\n\nAltering the locations which stock a product variant won\u0027t change the value of this field for existing orders.\n\nLearn about [managing inventory quantities and states](/apps/fulfillment/inventory-management-apps/quantities-states).\n")
   """
-  The line item's fulfillment status. Returns 'fulfilled' if fulfillableQuantity >= quantity,
-  'partial' if  fulfillableQuantity > 0, and 'unfulfilled' otherwise.
+  The fulfillment status of the line item. Returns `not_eligible` when the line item isn't
+  eligible for fulfillment, such as a tip. For eligible line items, returns `fulfilled` when
+  all non-removed units are fulfilled (with at least one unit fulfilled, or when `quantity`
+  is `0`), `partial` when some units are fulfilled, and `unfulfilled` otherwise.
   """
   fulfillmentStatus: String! @deprecated(reason: "Use [FulfillmentOrderLineItem#remainingQuantity](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrderLineItem#field-fulfillmentorderlineitem-remainingquantity) instead")
   """
@@ -37017,7 +37019,7 @@ type LineItem implements Node {
   """
   name: String!
   """
-  The total number of units that can't be fulfilled. For example, if items have been refunded, or the item is not something that can be fulfilled, like a tip. Please see the [FulfillmentOrder](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrder) object for more fulfillment details.
+  The total number of units that can't be fulfilled, such as refunded units or a tip. For more fulfillment details, refer to the [FulfillmentOrder](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrder) object.
   """
   nonFulfillableQuantity: Int!
   """
@@ -50383,8 +50385,8 @@ type Mutation {
   """
   returnCancel(id: ID!, notifyCustomer: Boolean = false @deprecated(reason: "Not supported. This argument will be removed in a future version.")): ReturnCancelPayload
   """
-  Indicates a return is complete, either when a refund has been made and items restocked,
-  or simply when it has been marked as returned in the system.
+  Closes a return and sets its `status` to `CLOSED`.
+  Close a return when its work is complete, for example after you refund and restock its items.
   """
   returnClose(id: ID!): ReturnClosePayload
   """
@@ -50392,6 +50394,10 @@ type Mutation {
   [line item](https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem)
   that hasn't yet been refunded. If you create a return on an archived order, then the order is automatically
   unarchived.
+  
+  > Caution:
+  > As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+  > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   
   Use the `returnCreate` mutation when your workflow involves
   [approving](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) or
@@ -50438,6 +50444,10 @@ type Mutation {
   returnLineItemRemoveFromReturn(returnId: ID!, returnLineItems: [ReturnLineItemRemoveFromReturnInput!]!): ReturnLineItemRemoveFromReturnPayload @deprecated(reason: "Use \u0060removeFromReturn\u0060 instead.")
   """
   Processes a return by confirming which items customers return and exchange, handling their disposition, and optionally issuing refunds. This mutation confirms the quantities for [`ReturnLineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ReturnLineItem) and [`ExchangeLineItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ExchangeLineItem) objects previously created on the [`Return`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Return).
+  
+  > Caution:
+  > As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+  > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   
   For returned items, you specify how to handle them through dispositions such as restocking or disposal. The mutation creates [`FulfillmentOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder) objects for exchange items and records all transactions in the merchant's financial reports. You can optionally issue refunds through financial transfers, apply refund duties, and refund shipping costs.
   
@@ -68470,7 +68480,7 @@ input ReturnInput {
   """
   exchangeLineItems: [ExchangeLineItemInput!]
   """
-  The UTC date and time when the return was first solicited by the customer.
+  The date and time, in UTC, when the customer first requested the return.
   """
   requestedAt: DateTime
   """
@@ -69035,7 +69045,7 @@ input ReturnRefundOrderTransactionInput {
   """
   transactionAmount: MoneyInput!
   """
-  The ID of the parent order transaction. The transaction must be of kind `CAPTURE` or a `SALE`.
+  The ID of the parent order transaction. The transaction must be of kind `CAPTURE` or `SALE`.
   """
   parentId: ID!
 }
@@ -69306,10 +69316,10 @@ type ReturnableFulfillmentLineItemEdge {
 }
 
 """
-A reverse delivery is a post-fulfillment object that represents a buyer sending a package to a merchant.
-For example, a buyer requests a return, and a merchant sends the buyer a shipping label.
-The reverse delivery contains the context of the items sent back, how they're being sent back
-(for example, a shipping label), and the current state of the delivery (tracking information).
+A package that a customer sends back to a merchant for a return.
+For example, a customer requests a return, and the merchant sends the customer a shipping label.
+A reverse delivery holds the items that the customer sends back, how they're sent
+(for example, with a shipping label), and the tracking information for the delivery.
 """
 type ReverseDelivery implements Node {
   """
@@ -72894,7 +72904,7 @@ type ShippingLine {
   """
   discountAllocations: [DiscountAllocation!]!
   """
-  The pre-tax shipping price with discounts applied.
+  The shipping price after discounts, in shop currency. If the parent `order.taxesIncluded` field is true, then this price includes taxes. Otherwise, this field is the pre-tax price.
   As of API version 2024-07, this will be calculated including cart level discounts, such as the free shipping discount.
   """
   discountedPrice: MoneyV2! @deprecated(reason: "Use \u0060discountedPriceSet\u0060 instead.")

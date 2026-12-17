@@ -18,7 +18,7 @@ public sealed partial class ReturnInput
     public List<ExchangeLineItemInput>? ExchangeLineItems { get; init; }
 
     /// <summary>
-    /// The UTC date and time when the return was first solicited by the customer.
+    /// The date and time, in UTC, when the customer first requested the return.
     /// </summary>
     [JsonPropertyName("requestedAt")]
     public DateTimeOffset? RequestedAt { get; init; }

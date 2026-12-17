@@ -24,7 +24,7 @@ public sealed partial class ExchangeLineItem : Node
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// The order line item for the exchange. If the exchange line has been processed multiple times, this will be the first associated line item and won't reflect all processed values.
+    /// The order line item for the exchange. If the exchange line item was processed more than one time, then this is the first order line item and doesn't show all processed values.
     /// </summary>
     [JsonPropertyName("lineItem")]
     public LineItem? LineItem { get; init; }
@@ -42,7 +42,7 @@ public sealed partial class ExchangeLineItem : Node
     public int ProcessableQuantity { get; init; }
 
     /// <summary>
-    /// The quantity of the exchange item that have been processed.
+    /// The quantity of the exchange line item that has been processed.
     /// </summary>
     [JsonPropertyName("processedQuantity")]
     public int ProcessedQuantity { get; init; }
@@ -54,7 +54,7 @@ public sealed partial class ExchangeLineItem : Node
     public int Quantity { get; init; }
 
     /// <summary>
-    /// The quantity of the exchange item that haven't been processed.
+    /// The quantity of the exchange line item that hasn't been processed.
     /// </summary>
     [JsonPropertyName("unprocessedQuantity")]
     public int UnprocessedQuantity { get; init; }

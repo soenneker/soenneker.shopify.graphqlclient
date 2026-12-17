@@ -126,8 +126,10 @@ public sealed partial class LineItem : Node
     public FulfillmentService? FulfillmentService { get; init; }
 
     /// <summary>
-    /// The line item's fulfillment status. Returns 'fulfilled' if fulfillableQuantity &gt;= quantity,
-    /// 'partial' if  fulfillableQuantity &gt; 0, and 'unfulfilled' otherwise.
+    /// The fulfillment status of the line item. Returns `not_eligible` when the line item isn't
+    /// eligible for fulfillment, such as a tip. For eligible line items, returns `fulfilled` when
+    /// all non-removed units are fulfilled (with at least one unit fulfilled, or when `quantity`
+    /// is `0`), `partial` when some units are fulfilled, and `unfulfilled` otherwise.
     /// </summary>
     [JsonPropertyName("fulfillmentStatus")]
     public string FulfillmentStatus { get; init; } = null!;
@@ -169,7 +171,7 @@ public sealed partial class LineItem : Node
     public string Name { get; init; } = null!;
 
     /// <summary>
-    /// The total number of units that can't be fulfilled. For example, if items have been refunded, or the item is not something that can be fulfilled, like a tip. Please see the [FulfillmentOrder](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrder) object for more fulfillment details.
+    /// The total number of units that can't be fulfilled, such as refunded units or a tip. For more fulfillment details, refer to the [FulfillmentOrder](https://shopify.dev/api/admin-graphql/latest/objects/FulfillmentOrder) object.
     /// </summary>
     [JsonPropertyName("nonFulfillableQuantity")]
     public int NonFulfillableQuantity { get; init; }

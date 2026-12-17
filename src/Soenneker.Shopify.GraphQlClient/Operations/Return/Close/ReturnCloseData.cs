@@ -10,8 +10,8 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class ReturnCloseData
 {
     /// <summary>
-    /// Indicates a return is complete, either when a refund has been made and items restocked,
-    /// or simply when it has been marked as returned in the system.
+    /// Closes a return and sets its `status` to `CLOSED`.
+    /// Close a return when its work is complete, for example after you refund and restock its items.
     /// </summary>
     [JsonPropertyName("returnClose")]
     public ReturnClosePayload? ReturnClose { get; init; }
