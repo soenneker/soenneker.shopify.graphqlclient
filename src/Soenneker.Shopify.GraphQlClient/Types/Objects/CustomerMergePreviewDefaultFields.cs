@@ -35,7 +35,7 @@ public sealed partial class CustomerMergePreviewDefaultFields
     public DiscountNodeConnection DiscountNodes { get; init; } = null!;
 
     /// <summary>
-    /// The full name of the customer, based on the values for `first_name` and `last_name`. If `first_name` and `last_name` aren't available, then this field falls back to the customer's email address. If the customer's email isn't available, then this field falls back to the customer's phone number.
+    /// The full name of the customer, based on the values for `first_name` and `last_name`. If `first_name` and `last_name` aren't available, then this field falls back to the customer's email address. If the customer's email isn't available, then this field falls back to the customer's phone number. An app that isn't approved to read the customer's email address or phone number gets the ID of the customer that the merge keeps instead of that fallback.
     /// </summary>
     [JsonPropertyName("displayName")]
     public string DisplayName { get; init; } = null!;

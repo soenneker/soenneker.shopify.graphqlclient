@@ -118,7 +118,7 @@ public enum StaffMemberPermission
     MARKETING,
 
     /// <summary>
-    /// The staff member can view, create, and automate marketing campaigns.
+    /// The staff member can view and manage the Growth section and marketing activities.
     /// </summary>
     MARKETINGSECTION,
 

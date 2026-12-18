@@ -105,7 +105,7 @@ public sealed partial class ReturnLineItem : Node, ReturnLineItemType
     public int UnprocessedQuantity { get; init; }
 
     /// <summary>
-    /// The total line price after all discounts on the line item, including both line item level discounts and code-based line item discounts, are applied.
+    /// The total price of the returned quantity of the line item, after all discounts on the line item are applied, including line item discounts and code-based line item discounts.
     /// </summary>
     [JsonPropertyName("withCodeDiscountedTotalPriceSet")]
     public MoneyBag WithCodeDiscountedTotalPriceSet { get; init; } = null!;

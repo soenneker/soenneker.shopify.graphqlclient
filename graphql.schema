@@ -5246,7 +5246,7 @@ type CalculatedLineItem {
   """
   editableQuantityBeforeChanges: Int!
   """
-  The total price of editable lines in shop and presentment currencies.
+  The total price of the units of the line item that can be edited, after line item discounts, in shop and presentment currencies.
   """
   editableSubtotalSet: MoneyBag!
   """
@@ -5290,7 +5290,7 @@ type CalculatedLineItem {
   """
   title: String!
   """
-  The total price of uneditable lines in shop and presentment currencies.
+  The total price of the units of the line item that can't be edited, after line item discounts, in shop and presentment currencies.
   """
   uneditableSubtotalSet: MoneyBag!
   """
@@ -5437,7 +5437,8 @@ type CalculatedOrder implements Node {
   """
   subtotalPriceSet: MoneyBag
   """
-  Taxes charged for the line item.
+  The taxes charged on the order, with the current edit's staged changes applied.
+  The price of each tax line is the total of all the tax lines that have the same `rate` and `title`.
   """
   taxLines: [TaxLine!]!
   """
@@ -16809,7 +16810,7 @@ type CustomerMergePreviewDefaultFields {
   """
   discountNodes(first: Int, after: String, last: Int, before: String, reverse: Boolean = false, sortKey: DiscountSortKeys = CREATED_AT): DiscountNodeConnection!
   """
-  The full name of the customer, based on the values for `first_name` and `last_name`. If `first_name` and `last_name` aren't available, then this field falls back to the customer's email address. If the customer's email isn't available, then this field falls back to the customer's phone number.
+  The full name of the customer, based on the values for `first_name` and `last_name`. If `first_name` and `last_name` aren't available, then this field falls back to the customer's email address. If the customer's email isn't available, then this field falls back to the customer's phone number. An app that isn't approved to read the customer's email address or phone number gets the ID of the customer that the merge keeps instead of that fallback.
   """
   displayName: String!
   """
@@ -36999,7 +37000,7 @@ type LineItem implements Node {
   """
   id: ID!
   """
-  The image associated to the line item's variant.
+  The image associated with the line item's variant.
   """
   image(maxWidth: Int @deprecated(reason: "Use \u0060Image.url(transform: { maxWidth:})\u0060 instead."), maxHeight: Int @deprecated(reason: "Use \u0060Image.url(transform: { maxHeight:})\u0060 instead."), crop: CropRegion @deprecated(reason: "Use \u0060Image.url(transform: { crop:})\u0060 instead."), scale: Int = 1 @deprecated(reason: "Use \u0060Image.url(transform: { scale:})\u0060 instead.")): Image
   """
@@ -37007,7 +37008,7 @@ type LineItem implements Node {
   """
   isGiftCard: Boolean!
   """
-  The line item group associated to the line item.
+  The line item group associated with the line item.
   """
   lineItemGroup: LineItemGroup
   """
@@ -37069,7 +37070,7 @@ type LineItem implements Node {
   """
   sku: String
   """
-  Staff attributed to the line item.
+  The staff member that the line item is attributed to.
   """
   staffMember: StaffMember
   """
@@ -48718,7 +48719,7 @@ type Mutation {
   
   > Caution:
   > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   
   Learn more about [managing inventory quantities and states](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states).
@@ -48733,7 +48734,7 @@ type Mutation {
   
   > Caution:
   > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryAdjustQuantities(input: InventoryAdjustQuantitiesInput!): InventoryAdjustQuantitiesPayload
@@ -48760,7 +48761,7 @@ type Mutation {
   
   > Caution:
   > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryMoveQuantities(input: InventoryMoveQuantitiesInput!): InventoryMoveQuantitiesPayload @deprecated(reason: "Use \u0060inventoryBinMoveCreate\u0060 instead.")
@@ -48771,7 +48772,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventorySetOnHandQuantities(input: InventorySetOnHandQuantitiesInput!): InventorySetOnHandQuantitiesPayload @deprecated(reason: "Use inventory counts (\u0060inventoryCountCreate\u0060) to set on-hand quantities, and \u0060inventorySetQuantities\u0060 to set available quantities.")
@@ -48802,7 +48803,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventorySetQuantities(input: InventorySetQuantitiesInput!): InventorySetQuantitiesPayload
@@ -48811,7 +48812,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventorySetScheduledChanges(input: InventorySetScheduledChangesInput!): InventorySetScheduledChangesPayload @deprecated(reason: "Scheduled changes will be phased out in 2026-07.")
@@ -48820,7 +48821,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryShipmentAddItems(id: ID!, lineItems: [InventoryShipmentLineItemInput!]!): InventoryShipmentAddItemsPayload
@@ -48829,7 +48830,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryShipmentCreate(input: InventoryShipmentCreateInput!): InventoryShipmentCreatePayload
@@ -48838,7 +48839,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryShipmentCreateInTransit(input: InventoryShipmentCreateInput!): InventoryShipmentCreateInTransitPayload
@@ -48855,7 +48856,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryShipmentReceive(id: ID!, lineItems: [InventoryShipmentReceiveItemInput!], dateReceived: DateTime, bulkReceiveAction: InventoryShipmentReceiveLineItemReason): InventoryShipmentReceivePayload
@@ -48882,7 +48883,7 @@ type Mutation {
   
   > Caution:
   > As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryTransferCreate(input: InventoryTransferCreateInput!): InventoryTransferCreatePayload
@@ -48891,7 +48892,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryTransferCreateAsReadyToShip(input: InventoryTransferCreateAsReadyToShipInput!): InventoryTransferCreateAsReadyToShipPayload
@@ -48905,7 +48906,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryTransferDuplicate(id: ID!): InventoryTransferDuplicatePayload
@@ -48959,7 +48960,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   inventoryTransferSetItems(input: InventoryTransferSetItemsInput!): InventoryTransferSetItemsPayload
@@ -48971,7 +48972,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   locationActivate(locationId: ID!): LocationActivatePayload
@@ -48986,7 +48987,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   locationDeactivate(locationId: ID!, destinationLocationId: ID): LocationDeactivatePayload
@@ -50349,7 +50350,7 @@ type Mutation {
   
   > Caution:
   > As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-  > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+  > As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
   > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   """
   refundCreate(input: RefundInput!): RefundCreatePayload
@@ -50474,6 +50475,10 @@ type Mutation {
   returnReopen(id: ID!): ReturnReopenPayload
   """
   Creates a return request that requires merchant approval before processing. The return has its status set to `REQUESTED` and the merchant must approve or decline it.
+  
+  > Caution:
+  > As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+  > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
   
   Use this mutation when customers initiate returns that need review. After creating a requested return, use [`returnApproveRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) to approve it or [`returnDeclineRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnDeclineRequest) to decline it.
   
@@ -52317,6 +52322,8 @@ type Order implements CommentEventSubject & HasEvents & HasLocalizationExtension
   The shipping methods applied to the order.
   Each shipping line represents a shipping option chosen during checkout, including the carrier, service level, and cost.
   Use this to understand shipping charges and delivery options for the order.
+  Line items of more than one fulfillment order can point to the same shipping line (`FulfillmentOrderLineItem.shippingLine`).
+  The GraphQL Admin API doesn't return each location's part of that shipping line's price.
   """
   shippingLines(includeRemovals: Boolean = false, first: Int, after: String, last: Int, before: String, reverse: Boolean = false): ShippingLineConnection!
   """
@@ -68574,7 +68581,7 @@ type ReturnLineItem implements Node & ReturnLineItemType {
   """
   unprocessedQuantity: Int!
   """
-  The total line price after all discounts on the line item, including both line item level discounts and code-based line item discounts, are applied.
+  The total price of the returned quantity of the line item, after all discounts on the line item are applied, including line item discounts and code-based line item discounts.
   """
   withCodeDiscountedTotalPriceSet: MoneyBag!
 }
@@ -76917,7 +76924,7 @@ enum StaffMemberPermission {
   """
   MARKETING
   """
-  The staff member can view, create, and automate marketing campaigns.
+  The staff member can view and manage the Growth section and marketing activities.
   """
   MARKETING_SECTION
   """

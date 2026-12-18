@@ -2194,7 +2194,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// 
     /// Learn more about [managing inventory quantities and states](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states).
@@ -2211,7 +2211,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryAdjustQuantities")]
@@ -2246,7 +2246,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryMoveQuantities")]
@@ -2259,7 +2259,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventorySetOnHandQuantities")]
@@ -2292,7 +2292,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventorySetQuantities")]
@@ -2303,7 +2303,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventorySetScheduledChanges")]
@@ -2314,7 +2314,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryShipmentAddItems")]
@@ -2325,7 +2325,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryShipmentCreate")]
@@ -2336,7 +2336,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryShipmentCreateInTransit")]
@@ -2359,7 +2359,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryShipmentReceive")]
@@ -2396,7 +2396,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of version `2026-01`, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of version `2026-04`, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of version `2026-07`, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryTransferCreate")]
@@ -2407,7 +2407,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryTransferCreateAsReadyToShip")]
@@ -2425,7 +2425,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryTransferDuplicate")]
@@ -2487,7 +2487,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("inventoryTransferSetItems")]
@@ -2501,7 +2501,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("locationActivate")]
@@ -2520,7 +2520,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("locationDeactivate")]
@@ -4157,7 +4157,7 @@ public sealed partial class Mutation
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("refundCreate")]
@@ -4304,6 +4304,10 @@ public sealed partial class Mutation
 
     /// <summary>
     /// Creates a return request that requires merchant approval before processing. The return has its status set to `REQUESTED` and the merchant must approve or decline it.
+    /// 
+    /// &gt; Caution:
+    /// &gt; As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+    /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// 
     /// Use this mutation when customers initiate returns that need review. After creating a requested return, use [`returnApproveRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) to approve it or [`returnDeclineRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnDeclineRequest) to decline it.
     /// 

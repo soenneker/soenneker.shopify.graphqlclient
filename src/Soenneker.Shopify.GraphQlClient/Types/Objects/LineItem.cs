@@ -141,7 +141,7 @@ public sealed partial class LineItem : Node
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// The image associated to the line item's variant.
+    /// The image associated with the line item's variant.
     /// </summary>
     [JsonPropertyName("image")]
     public Image? Image { get; init; }
@@ -153,7 +153,7 @@ public sealed partial class LineItem : Node
     public bool IsGiftCard { get; init; }
 
     /// <summary>
-    /// The line item group associated to the line item.
+    /// The line item group associated with the line item.
     /// </summary>
     [JsonPropertyName("lineItemGroup")]
     public LineItemGroup? LineItemGroup { get; init; }
@@ -245,7 +245,7 @@ public sealed partial class LineItem : Node
     public string? Sku { get; init; }
 
     /// <summary>
-    /// Staff attributed to the line item.
+    /// The staff member that the line item is attributed to.
     /// </summary>
     [JsonPropertyName("staffMember")]
     public StaffMember? StaffMember { get; init; }

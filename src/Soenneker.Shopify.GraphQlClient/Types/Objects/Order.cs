@@ -766,6 +766,8 @@ public sealed partial class Order : CommentEventSubject, HasEvents, HasLocalizat
     /// The shipping methods applied to the order.
     /// Each shipping line represents a shipping option chosen during checkout, including the carrier, service level, and cost.
     /// Use this to understand shipping charges and delivery options for the order.
+    /// Line items of more than one fulfillment order can point to the same shipping line (`FulfillmentOrderLineItem.shippingLine`).
+    /// The GraphQL Admin API doesn't return each location's part of that shipping line's price.
     /// </summary>
     [JsonPropertyName("shippingLines")]
     public ShippingLineConnection ShippingLines { get; init; } = null!;

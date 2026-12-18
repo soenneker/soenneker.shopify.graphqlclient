@@ -12,6 +12,10 @@ public sealed partial class ReturnRequestData
     /// <summary>
     /// Creates a return request that requires merchant approval before processing. The return has its status set to `REQUESTED` and the merchant must approve or decline it.
     /// 
+    /// &gt; Caution:
+    /// &gt; As of 2027-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
+    /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
+    /// 
     /// Use this mutation when customers initiate returns that need review. After creating a requested return, use [`returnApproveRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnApproveRequest) to approve it or [`returnDeclineRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnDeclineRequest) to decline it.
     /// 
     /// For returns that should be immediately open for processing, use the [`returnCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnCreate) mutation instead.

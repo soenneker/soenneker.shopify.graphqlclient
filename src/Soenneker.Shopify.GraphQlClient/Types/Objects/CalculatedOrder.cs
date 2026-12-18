@@ -95,7 +95,8 @@ public sealed partial class CalculatedOrder : Node
     public MoneyBag? SubtotalPriceSet { get; init; }
 
     /// <summary>
-    /// Taxes charged for the line item.
+    /// The taxes charged on the order, with the current edit's staged changes applied.
+    /// The price of each tax line is the total of all the tax lines that have the same `rate` and `title`.
     /// </summary>
     [JsonPropertyName("taxLines")]
     public List<TaxLine> TaxLines { get; init; } = [];

@@ -54,7 +54,7 @@ public sealed partial class CalculatedLineItem
     public int EditableQuantityBeforeChanges { get; init; }
 
     /// <summary>
-    /// The total price of editable lines in shop and presentment currencies.
+    /// The total price of the units of the line item that can be edited, after line item discounts, in shop and presentment currencies.
     /// </summary>
     [JsonPropertyName("editableSubtotalSet")]
     public MoneyBag EditableSubtotalSet { get; init; } = null!;
@@ -120,7 +120,7 @@ public sealed partial class CalculatedLineItem
     public string Title { get; init; } = null!;
 
     /// <summary>
-    /// The total price of uneditable lines in shop and presentment currencies.
+    /// The total price of the units of the line item that can't be edited, after line item discounts, in shop and presentment currencies.
     /// </summary>
     [JsonPropertyName("uneditableSubtotalSet")]
     public MoneyBag UneditableSubtotalSet { get; init; } = null!;

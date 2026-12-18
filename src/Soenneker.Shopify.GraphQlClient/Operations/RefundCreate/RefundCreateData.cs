@@ -50,7 +50,7 @@ public sealed partial class RefundCreateData
     /// 
     /// &gt; Caution:
     /// &gt; As of 2026-01, this mutation supports an optional idempotency key using the `@idempotent` directive.
-    /// &gt; As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
+    /// &gt; As of 2026-07, the idempotency key is required and must be provided using the `@idempotent` directive.
     /// &gt; For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
     /// </summary>
     [JsonPropertyName("refundCreate")]
