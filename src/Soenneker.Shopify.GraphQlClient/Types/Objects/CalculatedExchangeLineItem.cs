@@ -41,7 +41,7 @@ public sealed partial class CalculatedExchangeLineItem
     public int Quantity { get; init; }
 
     /// <summary>
-    /// The calculated subtotal set of the exchange line item, including discounts.
+    /// The subtotal of the exchange line item, including discounts.
     /// </summary>
     [JsonPropertyName("subtotalSet")]
     public MoneyBag SubtotalSet { get; init; } = null!;
@@ -53,7 +53,7 @@ public sealed partial class CalculatedExchangeLineItem
     public MoneyBag TotalTaxSet { get; init; } = null!;
 
     /// <summary>
-    /// The variant being exchanged.
+    /// The product variant that the exchange adds to the order.
     /// </summary>
     [JsonPropertyName("variant")]
     public ProductVariant? Variant { get; init; }

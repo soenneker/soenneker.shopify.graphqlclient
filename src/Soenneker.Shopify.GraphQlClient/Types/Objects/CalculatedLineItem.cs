@@ -72,7 +72,7 @@ public sealed partial class CalculatedLineItem
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// The image object associated to the line item's variant.
+    /// The image associated with the line item's variant.
     /// </summary>
     [JsonPropertyName("image")]
     public Image? Image { get; init; }

@@ -10,7 +10,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class OrderEditRemoveDiscountData
 {
     /// <summary>
-    /// Removes a discount on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+    /// Removes a discount on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
     /// </summary>
     [JsonPropertyName("orderEditRemoveDiscount")]
     public OrderEditRemoveDiscountPayload? OrderEditRemoveDiscount { get; init; }

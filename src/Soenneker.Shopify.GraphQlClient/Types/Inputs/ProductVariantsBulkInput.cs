@@ -55,7 +55,9 @@ public sealed partial class ProductVariantsBulkInput
     public List<InventoryAdjustmentInput>? QuantityAdjustments { get; init; }
 
     /// <summary>
-    /// The inventory item associated with the variant, used for unit cost.
+    /// The inventory item associated with the variant. Use it to set the variant's SKU, unit cost, weight,
+    /// country of origin, and whether the item is tracked or requires shipping.
+    /// `ProductVariantsBulkInput` has no `sku` field of its own.
     /// </summary>
     [JsonPropertyName("inventoryItem")]
     public InventoryItemInput? InventoryItem { get; init; }

@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for an applied discount on a calculated exchange line item.
+/// The input fields for a discount on an exchange line item.
 /// </summary>
 public sealed partial class ExchangeLineItemAppliedDiscountInput
 {

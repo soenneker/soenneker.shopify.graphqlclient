@@ -2520,6 +2520,8 @@ type AppleApplication {
 An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
 
 Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+
+An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
 """
 type Article implements HasEvents & HasMetafieldDefinitions & HasMetafields & HasPublishedTranslations & Navigable & Node {
   """
@@ -5200,7 +5202,7 @@ type CalculatedExchangeLineItem {
   """
   quantity: Int!
   """
-  The calculated subtotal set of the exchange line item, including discounts.
+  The subtotal of the exchange line item, including discounts.
   """
   subtotalSet: MoneyBag!
   """
@@ -5208,7 +5210,7 @@ type CalculatedExchangeLineItem {
   """
   totalTaxSet: MoneyBag!
   """
-  The variant being exchanged.
+  The product variant that the exchange adds to the order.
   """
   variant: ProductVariant
 }
@@ -5258,7 +5260,7 @@ type CalculatedLineItem {
   """
   id: ID!
   """
-  The image object associated to the line item's variant.
+  The image associated with the line item's variant.
   """
   image: Image
   """
@@ -9779,6 +9781,8 @@ type Collection implements HasEvents & HasMetafieldDefinitions & HasMetafields &
   If the title is changed, the handle doesn't automatically change.
   
   The handle can be used in themes by the Liquid templating language to refer to the collection, but using the ID is preferred because it never changes.
+  
+  The handle forms the path of the collection's online store URL, `/collections/{handle}`. The GraphQL Admin API doesn't return this URL. To build the full URL, append this path to the `url` field on the `Shop` object, or query `onlineStoreUrl` on the `Collection` object in the Storefront API.
   """
   handle: String!
   """
@@ -11432,6 +11436,8 @@ type CommentEdge {
 A comment that staff members add to the timeline of [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order), [`DraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder), [`Customer`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer), [`InventoryTransfer`](https://shopify.dev/docs/api/admin-graphql/latest/objects/InventoryTransfer), [`Company`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company), [`CompanyLocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CompanyLocation), or [`PriceRule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceRule) objects. Staff use comments to document internal notes, communicate with team members, and track important information about these types.
 
 The comment includes information like the [`StaffMember`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember) who authored it, when it was created, and whether it's editable or deletable. Comments can have file attachments and reference related objects like [`Product`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) or [`ProductVariant`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant) objects through embeds.
+
+Apps can read comment events through the `events` connection of the object that the comment belongs to. Apps can't create, edit, or delete comment events through the GraphQL Admin API.
 """
 type CommentEvent implements Event & Node {
   """
@@ -26744,7 +26750,7 @@ type ExchangeLineItem implements Node {
 }
 
 """
-The input fields for an applied discount on a calculated exchange line item.
+The input fields for a discount on an exchange line item.
 """
 input ExchangeLineItemAppliedDiscountInput {
   """
@@ -26758,8 +26764,8 @@ input ExchangeLineItemAppliedDiscountInput {
 }
 
 """
-The input value for an applied discount on a calculated exchange line item.
-Can either specify the value as a fixed amount or a percentage.
+The value of a discount on an exchange line item.
+Specify the value as either a fixed amount or a percentage, not both.
 """
 input ExchangeLineItemAppliedDiscountValueInput @oneOf {
   """
@@ -33524,7 +33530,7 @@ input InventoryQuantityInput {
   """
   The current quantity to be compared against the persisted quantity.
   """
-  compareQuantity: Int @deprecated(reason: "Use \u0060changeFromQuantity\u0060 instead. This will be removed in 2026-04.")
+  compareQuantity: Int @deprecated(reason: "Use \u0060changeFromQuantity\u0060 instead. This will be removed in 2026-07.")
   """
   The quantity currently expected at this location, before setting the new quantity.
   
@@ -33860,7 +33866,7 @@ input InventorySetQuantitiesInput {
   """
   Skip the compare quantity check in the quantities field.
   """
-  ignoreCompareQuantity: Boolean = false @deprecated(reason: "Instead of opting out of quantity comparison checks by passing in \u0060ignoreCompareQuantity: true\u0060, you can now opt out by explicitly passing in a null value to \u0060InventoryQuantityInput.changeFromQuantity\u0060. This field will be removed in \u00602026-04\u0060.")
+  ignoreCompareQuantity: Boolean = false @deprecated(reason: "Instead of opting out of quantity comparison checks by passing in \u0060ignoreCompareQuantity: true\u0060, you can now opt out by explicitly passing in a null value to \u0060InventoryQuantityInput.changeFromQuantity\u0060. This field will be removed in \u00602026-07\u0060.")
 }
 
 """
@@ -36957,7 +36963,7 @@ type LineItem implements Node {
   """
   discountedUnitPrice: Money! @deprecated(reason: "Use \u0060discountedUnitPriceSet\u0060 instead.")
   """
-  The approximate unit price of the line item in shop and presentment currencies. This value includes discounts applied to refunded and removed quantities.
+  The approximate unit price of the line item in shop and presentment currencies, after all line-level and order-level discounts. This value includes discounts applied to refunded and removed quantities.
   """
   discountedUnitPriceAfterAllDiscountsSet: MoneyBag!
   """
@@ -37012,7 +37018,7 @@ type LineItem implements Node {
   """
   lineItemGroup: LineItemGroup
   """
-  Whether the line item can be edited or not.
+  Whether the line item can be edited.
   """
   merchantEditable: Boolean!
   """
@@ -48780,12 +48786,12 @@ type Mutation {
   Set quantities of specified name using absolute values. This mutation supports compare-and-swap (CAS) functionality to handle
   concurrent requests properly.
   
-  As of 2026-04, each quantity in `quantities` must include a `changeFromQuantity` value. The mutation only updates the
+  As of 2026-07, each quantity in `quantities` must include a `changeFromQuantity` value. The mutation only updates the
   quantity if the persisted quantity matches `changeFromQuantity`, and otherwise returns a `CHANGE_FROM_QUANTITY_STALE` error.
   In order to opt out of the check for a quantity, explicitly pass `null` as its `changeFromQuantity`. Omitting
   `changeFromQuantity` returns an error.
   
-  Before 2026-04, if `ignoreCompareQuantity` is not set to true,
+  Before 2026-07, if `ignoreCompareQuantity` is not set to true,
   the mutation will only update the quantity if the persisted quantity matches the `compareQuantity` value.
   If the `compareQuantity` value does not match the persisted value, the mutation will return an error. In order to opt out
   of the `compareQuantity` check, the `ignoreCompareQuantity` argument can be set to true.
@@ -48796,9 +48802,9 @@ type Mutation {
   >
   >
   > Opting out of the compare-and-swap check can lead to inaccurate inventory quantities if multiple requests are made concurrently.
-  > It is recommended to always pass the expected current quantity as `changeFromQuantity` (or `compareQuantity` before 2026-04)
+  > It is recommended to always pass the expected current quantity as `changeFromQuantity` (or `compareQuantity` before 2026-07)
   > to ensure the accuracy of the inventory quantities, and to opt out of the check (with a `null` `changeFromQuantity`, or
-  > `ignoreCompareQuantity` before 2026-04) only when necessary.
+  > `ignoreCompareQuantity` before 2026-07) only when necessary.
   > For more information, refer to the [compare and swap documentation](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states#compare-and-swap).
   
   > Caution:
@@ -49452,7 +49458,7 @@ type Mutation {
   """
   orderEditCommit(id: ID!, notifyCustomer: Boolean, staffNote: String): OrderEditCommitPayload
   """
-  Removes a discount on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+  Removes a discount on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
   """
   orderEditRemoveDiscount(id: ID!, discountApplicationId: ID!): OrderEditRemoveDiscountPayload
   """
@@ -49460,7 +49466,7 @@ type Mutation {
   """
   orderEditRemoveLineItemDiscount(id: ID!, discountApplicationId: ID!): OrderEditRemoveLineItemDiscountPayload @deprecated(reason: "Use \u0060orderEditRemoveDiscount\u0060 instead.")
   """
-  Removes a shipping line from an existing order. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+  Removes a shipping line from an existing order. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
   """
   orderEditRemoveShippingLine(id: ID!, shippingLineId: ID!): OrderEditRemoveShippingLinePayload
   """
@@ -49478,11 +49484,11 @@ type Mutation {
   """
   orderEditSetQuantity(id: ID!, lineItemId: ID!, quantity: Int!, restock: Boolean, locationId: ID @deprecated(reason: "No longer supported.")): OrderEditSetQuantityPayload
   """
-  Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+  Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
   """
   orderEditUpdateDiscount(id: ID!, discount: OrderEditAppliedDiscountInput!, discountApplicationId: ID!): OrderEditUpdateDiscountPayload
   """
-  Updates a shipping line on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+  Updates a shipping line on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
   """
   orderEditUpdateShippingLine(id: ID!, shippingLine: OrderEditUpdateShippingLineInput!, shippingLineId: ID!): OrderEditUpdateShippingLinePayload
   """
@@ -54255,7 +54261,7 @@ type OrderEditAgreement implements SalesAgreement {
 }
 
 """
-The input fields used to add a discount during an order edit.
+The input fields used to add a discount during an order edit. Provide either `fixedValue` or `percentValue`, not both.
 """
 input OrderEditAppliedDiscountInput {
   """
@@ -54263,11 +54269,11 @@ input OrderEditAppliedDiscountInput {
   """
   description: String
   """
-  The value of the discount as a fixed amount.
+  The value of the discount as a fixed amount. Must be greater than 0 and in the order's presentment currency.
   """
   fixedValue: MoneyInput
   """
-  The value of the discount as a percentage.
+  The value of the discount as a percentage, greater than 0 and at most 100. For example, `10` is 10%.
   """
   percentValue: Float
 }
@@ -55093,7 +55099,7 @@ enum OrderSortKeys {
 }
 
 """
-A change that has been applied to an order.
+A change that an order edit stages. The change is applied to the order when you commit the edit with the [`orderEditCommit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderEditCommit) mutation.
 """
 union OrderStagedChange = OrderStagedChangeAddCustomItem | OrderStagedChangeAddLineItemDiscount | OrderStagedChangeAddShippingLine | OrderStagedChangeAddVariant | OrderStagedChangeDecrementItem | OrderStagedChangeIncrementItem | OrderStagedChangeRemoveDiscount | OrderStagedChangeRemoveShippingLine
 
@@ -55745,6 +55751,8 @@ type OrderUpdatePayload {
 A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
 
 Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+
+A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
 """
 type Page implements HasEvents & HasMetafieldDefinitions & HasMetafields & HasPublishedTranslations & Navigable & Node {
   """
@@ -62979,7 +62987,7 @@ type ProductVariant implements HasEvents & HasMetafieldDefinitions & HasMetafiel
   """
   image(maxWidth: Int @deprecated(reason: "Use \u0060Image.url(transform: { maxWidth:})\u0060 instead."), maxHeight: Int @deprecated(reason: "Use \u0060Image.url(transform: { maxHeight:})\u0060 instead."), crop: CropRegion @deprecated(reason: "Use \u0060Image.url(transform: { crop:})\u0060 instead."), scale: Int = 1 @deprecated(reason: "Use \u0060Image.url(transform: { scale:})\u0060 instead.")): Image @deprecated(reason: "Use \u0060media\u0060 instead.")
   """
-  The inventory item, which is used to query for inventory information.
+  The inventory item, which is used to query for inventory information. Use it to query the variant's weight (`measurement.weight`), unit cost (`unitCost`), and whether it requires shipping (`requiresShipping`).
   """
   inventoryItem: InventoryItem!
   """
@@ -63955,7 +63963,9 @@ input ProductVariantsBulkInput {
   """
   quantityAdjustments: [InventoryAdjustmentInput!]
   """
-  The inventory item associated with the variant, used for unit cost.
+  The inventory item associated with the variant. Use it to set the variant's SKU, unit cost, weight,
+  country of origin, and whether the item is tracked or requires shipping.
+  `ProductVariantsBulkInput` has no `sku` field of its own.
   """
   inventoryItem: InventoryItemInput
   """
@@ -65768,6 +65778,8 @@ type QueryRoot {
   collection where products are manually added, or a smart ([automated](https://help.shopify.com/manual/products/collections/automated-collections))
   collection where products are automatically included based on defined rules. Each collection has associated metadata including
   title, description, handle, image, and [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields).
+  
+  To retrieve a collection by its handle instead of its ID, use the [`collectionByIdentifier`](https://shopify.dev/docs/api/admin-graphql/latest/queries/collectionByIdentifier) query.
   """
   collection(id: ID!): Collection
   """
@@ -66516,6 +66528,8 @@ type QueryRoot {
   - Build product detail pages and manage inventory.
   - Handle international sales with localized pricing and content.
   - Manage product variants and product options.
+  
+  The `product` query accepts only `id`. To retrieve a product by its handle, use the [`productByIdentifier`](https://shopify.dev/docs/api/admin-graphql/latest/queries/productByIdentifier) query.
   
   Learn more about working with [Shopify's product model](https://shopify.dev/docs/apps/build/graphql/migrate/new-product-model/product-model-components).
   """
@@ -72899,7 +72913,7 @@ type ShippingLine {
   """
   currentDiscountedPriceSet: MoneyBag!
   """
-  Whether the shipping line is custom or not.
+  Whether the shipping line is custom.
   """
   custom: Boolean!
   """
@@ -73196,6 +73210,10 @@ input ShippingRefundInput {
 The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
 
 Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+
+The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+
+The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
 """
 type Shop implements HasMetafieldDefinitions & HasMetafields & HasPublishedTranslations & Node {
   """
@@ -73487,7 +73505,7 @@ type Shop implements HasMetafieldDefinitions & HasMetafields & HasPublishedTrans
   """
   shopOwnerName: String!
   """
-  The list of all legal policies associated with a shop.
+  The shop's legal policies, such as its refund policy, privacy policy, shipping policy, and terms of service. Each policy's `type` identifies the policy. To update a policy, use the [`shopPolicyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopPolicyUpdate) mutation.
   """
   shopPolicies: [ShopPolicy!]!
   """

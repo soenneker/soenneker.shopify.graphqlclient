@@ -104,7 +104,7 @@ public sealed partial class ProductVariant : HasEvents, HasMetafieldDefinitions,
     public Image? Image { get; init; }
 
     /// <summary>
-    /// The inventory item, which is used to query for inventory information.
+    /// The inventory item, which is used to query for inventory information. Use it to query the variant's weight (`measurement.weight`), unit cost (`unitCost`), and whether it requires shipping (`requiresShipping`).
     /// </summary>
     [JsonPropertyName("inventoryItem")]
     public InventoryItem InventoryItem { get; init; } = null!;

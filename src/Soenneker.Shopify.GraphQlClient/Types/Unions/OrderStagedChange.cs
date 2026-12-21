@@ -3,7 +3,7 @@
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// A change that has been applied to an order.
+/// A change that an order edit stages. The change is applied to the order when you commit the edit with the [`orderEditCommit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderEditCommit) mutation.
 /// </summary>
 public interface OrderStagedChange
 {

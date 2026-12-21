@@ -10,6 +10,10 @@ namespace Soenneker.Shopify.GraphQlClient;
 /// The central configuration and settings hub for a Shopify store. Access business information, operational preferences, feature availability, and store-wide settings that control how the shop operates.
 /// 
 /// Includes core business details like the shop name, contact emails, billing address, and currency settings. The shop configuration determines customer account requirements, available sales channels, enabled features, payment settings, and policy documents. Also provides access to shop-level resources such as staff members, fulfillment services, navigation settings, and storefront access tokens.
+/// 
+/// The GraphQL Admin API has no mutation that changes the shop's name, email, address, currency, or time zone. Merchants change these settings in the Shopify admin.
+/// 
+/// The languages enabled on the shop aren't fields of `Shop`. To get them, use the [`shopLocales`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopLocales) root query, where the default language has `primary` set to `true`.
 /// </summary>
 public sealed partial class Shop : HasMetafieldDefinitions, HasMetafields, HasPublishedTranslations, Node
 {
@@ -434,7 +438,7 @@ public sealed partial class Shop : HasMetafieldDefinitions, HasMetafields, HasPu
     public string ShopOwnerName { get; init; } = null!;
 
     /// <summary>
-    /// The list of all legal policies associated with a shop.
+    /// The shop's legal policies, such as its refund policy, privacy policy, shipping policy, and terms of service. Each policy's `type` identifies the policy. To update a policy, use the [`shopPolicyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopPolicyUpdate) mutation.
     /// </summary>
     [JsonPropertyName("shopPolicies")]
     public List<ShopPolicy> ShopPolicies { get; init; } = [];

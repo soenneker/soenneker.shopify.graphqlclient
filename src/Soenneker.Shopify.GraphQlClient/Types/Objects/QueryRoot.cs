@@ -413,6 +413,8 @@ public sealed partial class QueryRoot
     /// collection where products are manually added, or a smart ([automated](https://help.shopify.com/manual/products/collections/automated-collections))
     /// collection where products are automatically included based on defined rules. Each collection has associated metadata including
     /// title, description, handle, image, and [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields).
+    /// 
+    /// To retrieve a collection by its handle instead of its ID, use the [`collectionByIdentifier`](https://shopify.dev/docs/api/admin-graphql/latest/queries/collectionByIdentifier) query.
     /// </summary>
     [JsonPropertyName("collection")]
     public Collection? Collection { get; init; }
@@ -1433,6 +1435,8 @@ public sealed partial class QueryRoot
     /// - Build product detail pages and manage inventory.
     /// - Handle international sales with localized pricing and content.
     /// - Manage product variants and product options.
+    /// 
+    /// The `product` query accepts only `id`. To retrieve a product by its handle, use the [`productByIdentifier`](https://shopify.dev/docs/api/admin-graphql/latest/queries/productByIdentifier) query.
     /// 
     /// Learn more about working with [Shopify's product model](https://shopify.dev/docs/apps/build/graphql/migrate/new-product-model/product-model-components).
     /// </summary>

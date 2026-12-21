@@ -84,7 +84,7 @@ public sealed partial class LineItem : Node
     public string DiscountedUnitPrice { get; init; } = null!;
 
     /// <summary>
-    /// The approximate unit price of the line item in shop and presentment currencies. This value includes discounts applied to refunded and removed quantities.
+    /// The approximate unit price of the line item in shop and presentment currencies, after all line-level and order-level discounts. This value includes discounts applied to refunded and removed quantities.
     /// </summary>
     [JsonPropertyName("discountedUnitPriceAfterAllDiscountsSet")]
     public MoneyBag DiscountedUnitPriceAfterAllDiscountsSet { get; init; } = null!;
@@ -159,7 +159,7 @@ public sealed partial class LineItem : Node
     public LineItemGroup? LineItemGroup { get; init; }
 
     /// <summary>
-    /// Whether the line item can be edited or not.
+    /// Whether the line item can be edited.
     /// </summary>
     [JsonPropertyName("merchantEditable")]
     public bool MerchantEditable { get; init; }

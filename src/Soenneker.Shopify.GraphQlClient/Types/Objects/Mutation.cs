@@ -2269,12 +2269,12 @@ public sealed partial class Mutation
     /// Set quantities of specified name using absolute values. This mutation supports compare-and-swap (CAS) functionality to handle
     /// concurrent requests properly.
     /// 
-    /// As of 2026-04, each quantity in `quantities` must include a `changeFromQuantity` value. The mutation only updates the
+    /// As of 2026-07, each quantity in `quantities` must include a `changeFromQuantity` value. The mutation only updates the
     /// quantity if the persisted quantity matches `changeFromQuantity`, and otherwise returns a `CHANGE_FROM_QUANTITY_STALE` error.
     /// In order to opt out of the check for a quantity, explicitly pass `null` as its `changeFromQuantity`. Omitting
     /// `changeFromQuantity` returns an error.
     /// 
-    /// Before 2026-04, if `ignoreCompareQuantity` is not set to true,
+    /// Before 2026-07, if `ignoreCompareQuantity` is not set to true,
     /// the mutation will only update the quantity if the persisted quantity matches the `compareQuantity` value.
     /// If the `compareQuantity` value does not match the persisted value, the mutation will return an error. In order to opt out
     /// of the `compareQuantity` check, the `ignoreCompareQuantity` argument can be set to true.
@@ -2285,9 +2285,9 @@ public sealed partial class Mutation
     /// &gt;
     /// &gt;
     /// &gt; Opting out of the compare-and-swap check can lead to inaccurate inventory quantities if multiple requests are made concurrently.
-    /// &gt; It is recommended to always pass the expected current quantity as `changeFromQuantity` (or `compareQuantity` before 2026-04)
+    /// &gt; It is recommended to always pass the expected current quantity as `changeFromQuantity` (or `compareQuantity` before 2026-07)
     /// &gt; to ensure the accuracy of the inventory quantities, and to opt out of the check (with a `null` `changeFromQuantity`, or
-    /// &gt; `ignoreCompareQuantity` before 2026-04) only when necessary.
+    /// &gt; `ignoreCompareQuantity` before 2026-07) only when necessary.
     /// &gt; For more information, refer to the [compare and swap documentation](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states#compare-and-swap).
     /// 
     /// &gt; Caution:
@@ -3109,7 +3109,7 @@ public sealed partial class Mutation
     public OrderEditCommitPayload? OrderEditCommit { get; init; }
 
     /// <summary>
-    /// Removes a discount on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+    /// Removes a discount on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
     /// </summary>
     [JsonPropertyName("orderEditRemoveDiscount")]
     public OrderEditRemoveDiscountPayload? OrderEditRemoveDiscount { get; init; }
@@ -3121,7 +3121,7 @@ public sealed partial class Mutation
     public OrderEditRemoveLineItemDiscountPayload? OrderEditRemoveLineItemDiscount { get; init; }
 
     /// <summary>
-    /// Removes a shipping line from an existing order. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+    /// Removes a shipping line from an existing order. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
     /// </summary>
     [JsonPropertyName("orderEditRemoveShippingLine")]
     public OrderEditRemoveShippingLinePayload? OrderEditRemoveShippingLine { get; init; }
@@ -3143,13 +3143,13 @@ public sealed partial class Mutation
     public OrderEditSetQuantityPayload? OrderEditSetQuantity { get; init; }
 
     /// <summary>
-    /// Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+    /// Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
     /// </summary>
     [JsonPropertyName("orderEditUpdateDiscount")]
     public OrderEditUpdateDiscountPayload? OrderEditUpdateDiscount { get; init; }
 
     /// <summary>
-    /// Updates a shipping line on the current order edit. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+    /// Updates a shipping line on the current order edit. Learn more about [editing existing orders](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps/edit-orders).
     /// </summary>
     [JsonPropertyName("orderEditUpdateShippingLine")]
     public OrderEditUpdateShippingLinePayload? OrderEditUpdateShippingLine { get; init; }

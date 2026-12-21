@@ -10,6 +10,8 @@ namespace Soenneker.Shopify.GraphQlClient;
 /// An article that contains content, author information, and metadata. Articles belong to a [`Blog`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Blog) and can include HTML-formatted body text, summary text, and an associated image. Merchants publish articles to share content, drive traffic, and engage customers.
 /// 
 /// Articles can be organized with tags and published immediately or scheduled for future publication using the [`publishedAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Article#field-Article.fields.publishedAt) timestamp. The API manages comments on articles when the blog's comment policy enables them.
+/// 
+/// An article stores its search engine page title and meta description in the `title_tag` and `description_tag` metafields in the `global` namespace. Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
 /// </summary>
 public sealed partial class Article : HasEvents, HasMetafieldDefinitions, HasMetafields, HasPublishedTranslations, Navigable, Node
 {

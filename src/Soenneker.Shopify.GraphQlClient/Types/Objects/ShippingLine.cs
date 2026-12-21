@@ -37,7 +37,7 @@ public sealed partial class ShippingLine
     public MoneyBag CurrentDiscountedPriceSet { get; init; } = null!;
 
     /// <summary>
-    /// Whether the shipping line is custom or not.
+    /// Whether the shipping line is custom.
     /// </summary>
     [JsonPropertyName("custom")]
     public bool Custom { get; init; }

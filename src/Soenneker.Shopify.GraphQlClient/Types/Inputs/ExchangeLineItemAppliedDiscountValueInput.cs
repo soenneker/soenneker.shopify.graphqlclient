@@ -5,8 +5,8 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input value for an applied discount on a calculated exchange line item.
-/// Can either specify the value as a fixed amount or a percentage.
+/// The value of a discount on an exchange line item.
+/// Specify the value as either a fixed amount or a percentage, not both.
 /// </summary>
 public sealed partial class ExchangeLineItemAppliedDiscountValueInput
 {

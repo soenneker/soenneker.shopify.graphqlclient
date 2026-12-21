@@ -10,6 +10,8 @@ namespace Soenneker.Shopify.GraphQlClient;
 /// A standalone content page in the online store. Pages display HTML-formatted content for informational pages like "About Us", contact information, or shipping policies.
 /// 
 /// Each page has a unique handle for URL routing and supports custom template suffixes for specialized layouts. Pages can be published or hidden, and include creation and update timestamps.
+/// 
+/// A page's search engine title and meta description are stored in the `title_tag` and `description_tag` metafields in the `global` namespace (`single_line_text_field`). Learn how to [optimize storefront SEO](https://shopify.dev/docs/apps/build/marketing/optimize-storefront-seo).
 /// </summary>
 public sealed partial class Page : HasEvents, HasMetafieldDefinitions, HasMetafields, HasPublishedTranslations, Navigable, Node
 {

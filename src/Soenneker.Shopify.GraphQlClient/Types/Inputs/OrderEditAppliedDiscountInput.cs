@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields used to add a discount during an order edit.
+/// The input fields used to add a discount during an order edit. Provide either `fixedValue` or `percentValue`, not both.
 /// </summary>
 public sealed partial class OrderEditAppliedDiscountInput
 {
@@ -16,13 +16,13 @@ public sealed partial class OrderEditAppliedDiscountInput
     public string? Description { get; init; }
 
     /// <summary>
-    /// The value of the discount as a fixed amount.
+    /// The value of the discount as a fixed amount. Must be greater than 0 and in the order's presentment currency.
     /// </summary>
     [JsonPropertyName("fixedValue")]
     public MoneyInput? FixedValue { get; init; }
 
     /// <summary>
-    /// The value of the discount as a percentage.
+    /// The value of the discount as a percentage, greater than 0 and at most 100. For example, `10` is 10%.
     /// </summary>
     [JsonPropertyName("percentValue")]
     public double? PercentValue { get; init; }

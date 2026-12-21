@@ -86,6 +86,8 @@ public sealed partial class Collection : HasEvents, HasMetafieldDefinitions, Has
     /// If the title is changed, the handle doesn't automatically change.
     /// 
     /// The handle can be used in themes by the Liquid templating language to refer to the collection, but using the ID is preferred because it never changes.
+    /// 
+    /// The handle forms the path of the collection's online store URL, `/collections/{handle}`. The GraphQL Admin API doesn't return this URL. To build the full URL, append this path to the `url` field on the `Shop` object, or query `onlineStoreUrl` on the `Collection` object in the Storefront API.
     /// </summary>
     [JsonPropertyName("handle")]
     public string Handle { get; init; } = null!;
