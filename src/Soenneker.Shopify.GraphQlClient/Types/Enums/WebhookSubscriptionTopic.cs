@@ -409,17 +409,17 @@ public enum WebhookSubscriptionTopic
     PRODUCTLISTINGSUPDATE,
 
     /// <summary>
-    /// The webhook topic for `scheduled_product_listings/add` events. Occurs whenever a product is scheduled to be published. Requires the `read_product_listings` scope.
+    /// The webhook topic for `scheduled_product_listings/add` events. Occurs whenever a product is scheduled to be published. Shopify sends this webhook only to the app that owns the channel where the product is scheduled to be published. For example, a third-party app doesn't receive it for the Online Store channel. Requires the `read_product_listings` scope.
     /// </summary>
     SCHEDULEDPRODUCTLISTINGSADD,
 
     /// <summary>
-    /// The webhook topic for `scheduled_product_listings/update` events. Occurs whenever a product's scheduled availability date changes. Requires the `read_product_listings` scope.
+    /// The webhook topic for `scheduled_product_listings/update` events. Occurs whenever a product's scheduled availability date changes. Shopify sends this webhook only to the app that owns the channel where the product is scheduled to be published. For example, a third-party app doesn't receive it for the Online Store channel. Requires the `read_product_listings` scope.
     /// </summary>
     SCHEDULEDPRODUCTLISTINGSUPDATE,
 
     /// <summary>
-    /// The webhook topic for `scheduled_product_listings/remove` events. Occurs whenever a product is no longer scheduled to be published. Requires the `read_product_listings` scope.
+    /// The webhook topic for `scheduled_product_listings/remove` events. Occurs whenever a product is no longer scheduled to be published. Shopify sends this webhook only to the app that owns the channel where the product is scheduled to be published. For example, a third-party app doesn't receive it for the Online Store channel. Requires the `read_product_listings` scope.
     /// </summary>
     SCHEDULEDPRODUCTLISTINGSREMOVE,
 
