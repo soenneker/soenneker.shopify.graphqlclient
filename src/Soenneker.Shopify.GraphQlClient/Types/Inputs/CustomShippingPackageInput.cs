@@ -5,36 +5,36 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for a custom shipping package used to pack shipment.
+/// The input fields for the new values of a shop's saved shipping package, used by the [`shippingPackageUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageUpdate) mutation. No field is required: the update changes only the fields that you include. Include `dimensions` and `weight` together, because they're saved together.
 /// </summary>
 public sealed partial class CustomShippingPackageInput
 {
     /// <summary>
-    /// Weight of the empty shipping package.
+    /// The weight of the empty shipping package. The value must be at least 0 and less than 1,000,000 in the given unit. If you leave out `weight` and include `dimensions`, then the package's saved weight is cleared.
     /// </summary>
     [JsonPropertyName("weight")]
     public WeightInput? Weight { get; init; }
 
     /// <summary>
-    /// Outside dimensions of the empty shipping package.
+    /// The outside dimensions of the empty shipping package. Each dimension must be greater than 0 and less than 1,000,000 in the given unit. When you also set `type` to `ENVELOPE`, the height that you send is replaced with 0.75 inches, converted to the given unit.
     /// </summary>
     [JsonPropertyName("dimensions")]
     public ObjectDimensionsInput? Dimensions { get; init; }
 
     /// <summary>
-    /// The default package is the one used to calculate shipping costs on checkout.
+    /// Whether to make the package the shop's default package. Shopify uses the default package to calculate carrier shipping rates at checkout when no other package is selected for the items. `true` makes the package the default. `false` leaves the shop's current default package unchanged, and never unsets it.
     /// </summary>
     [JsonPropertyName("default")]
     public bool? @Default { get; init; }
 
     /// <summary>
-    /// Descriptive name for the package.
+    /// The name that the merchant sees for the package, such as `Small mailer box`. The name can have at most 255 characters. If you send a blank or `null` name, then it's ignored and the package keeps its current name. A shop can't have two custom packages with the same name, dimensions, and weight.
     /// </summary>
     [JsonPropertyName("name")]
     public string? Name { get; init; }
 
     /// <summary>
-    /// Type of package.
+    /// The kind of package, such as a box or an envelope. You can't set it to `FLAT_RATE`, because carrier flat-rate packages can't be updated.
     /// </summary>
     [JsonPropertyName("type")]
     public ShippingPackageType? Type { get; init; }

@@ -3,42 +3,42 @@
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The status of a fulfillment order.
+/// Where a [`FulfillmentOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder) is in its lifecycle, from waiting for work to closed, as returned by its [`status`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-status) field. Use it to find out whether work on a fulfillment order can start, has started, or has ended. It's separate from the fulfillment order's [`requestStatus`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-requeststatus), which tracks fulfillment and cancellation requests sent to a fulfillment service.
 /// </summary>
 public enum FulfillmentOrderStatus
 {
     /// <summary>
-    /// The fulfillment order is ready for fulfillment.
+    /// The fulfillment order is ready for fulfillment and no work on it has started. A new fulfillment order starts as `OPEN` unless it's on hold or scheduled. A fulfillment order also becomes `OPEN` when its last hold is released, or when [`fulfillmentOrderOpen`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderOpen) opens a scheduled fulfillment order. Creating a fulfillment for some of its line items, or a fulfillment service accepting its fulfillment request, changes the status to `IN_PROGRESS`.
     /// </summary>
     OPEN,
 
     /// <summary>
-    /// The fulfillment order is being processed.
+    /// Work on the fulfillment order has started, but some line items aren't fulfilled yet. This happens when a fulfillment service accepts the fulfillment request, when a fulfillment is created for some of its line items, or when items are picked or packed. From API version 2026-04, an app can also report progress with [`fulfillmentOrderReportProgress`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderReportProgress). When all of its line items are fulfilled, the status changes to `CLOSED`.
     /// </summary>
     INPROGRESS,
 
     /// <summary>
-    /// The fulfillment order has been cancelled by the merchant.
+    /// The fulfillment service accepted a cancellation request for the fulfillment order, with [`fulfillmentOrderAcceptCancellationRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderAcceptCancellationRequest). The merchant can still fulfill the remaining line items, or move them, hold them, or request fulfillment again. Moving, holding, or requesting fulfillment again creates a replacement fulfillment order and closes this one. A fulfillment order that's canceled in another way, such as with [`fulfillmentOrderCancel`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderCancel), by canceling the order, by removing its line items with a refund or an order edit, or by merging it into another fulfillment order, ends as `CLOSED` instead.
     /// </summary>
     CANCELLED,
 
     /// <summary>
-    /// The fulfillment order cannot be completed as requested.
+    /// Work on the fulfillment order started but stopped before all of its line items were fulfilled. This happens when the fulfillment service that accepted the fulfillment request can't ship the remaining line items and calls [`fulfillmentOrderClose`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderClose), or when Shopify can't issue a gift card in the fulfillment order. Only an `IN_PROGRESS` fulfillment order becomes `INCOMPLETE`. The merchant can still fulfill the remaining line items, or move them, hold them, or request fulfillment again. Moving, holding, or requesting fulfillment again creates a replacement fulfillment order and closes this one.
     /// </summary>
     INCOMPLETE,
 
     /// <summary>
-    /// The fulfillment order has been completed and closed.
+    /// No work remains on the fulfillment order. This happens when all of its line items are fulfilled, or when the fulfillment order is canceled, replaced by another fulfillment order, or emptied because its line items were removed by a refund or an order edit. `CLOSED` is final: the status doesn't change again.
     /// </summary>
     CLOSED,
 
     /// <summary>
-    /// The fulfillment order is deferred and will be ready for fulfillment after the date and time specified in `fulfill_at`.
+    /// The fulfillment order isn't ready for fulfillment until the date and time in its [`fulfillAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-fulfillat) field. [`fulfillmentOrderOpen`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderOpen) changes the status to `OPEN` before then, and [`fulfillmentOrderReschedule`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderReschedule) changes the date.
     /// </summary>
     SCHEDULED,
 
     /// <summary>
-    /// The fulfillment order is on hold. The fulfillment process can't be initiated until the hold on the fulfillment order is released.
+    /// The fulfillment order has one or more holds, listed in its [`fulfillmentHolds`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-fulfillmentholds) field, and work on it can't start or continue until they're released, for example with [`fulfillmentOrderReleaseHold`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderReleaseHold). Apps add holds with [`fulfillmentOrderHold`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderHold). When the last hold is released, the status changes to `SCHEDULED` if `fulfillAt` is in the future, to `IN_PROGRESS` if work had already started, and to `OPEN` otherwise.
     /// </summary>
     ONHOLD
 

@@ -8,17 +8,17 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum AppInstallationSortKeys
 {
     /// <summary>
-    /// Sort by the `app_title` value.
+    /// Sort by the [`title`](https://shopify.dev/docs/api/admin-graphql/latest/objects/App#field-App.fields.title) field of the installed app, which is the app's name. Sorting ignores letter case.
     /// </summary>
     APPTITLE,
 
     /// <summary>
-    /// Sort by the `id` value.
+    /// Sort by the [`id`](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppInstallation#field-AppInstallation.fields.id) field of the app installation.
     /// </summary>
     ID,
 
     /// <summary>
-    /// Sort by the `installed_at` value.
+    /// Sort by the date and time when the app was installed on the shop. This is the default sort key.
     /// </summary>
     INSTALLEDAT
 

@@ -15,7 +15,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class PriceList : Node
 {
     /// <summary>
-    /// The catalog that the price list is associated with.
+    /// The [catalog](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/Catalog) that uses the price list. The catalog's contexts, such as markets, company locations, or apps, determine which buyers see the price list's prices. Returns `null` when no catalog uses the price list.
     /// </summary>
     [JsonPropertyName("catalog")]
     public Catalog? Catalog { get; init; }
@@ -27,13 +27,13 @@ public sealed partial class PriceList : Node
     public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The currency for fixed prices associated with this price list.
+    /// The [currency](https://shopify.dev/docs/api/admin-graphql/latest/enums/CurrencyCode) of the fixed prices on the price list, such as `EUR`.
     /// </summary>
     [JsonPropertyName("currency")]
     public CurrencyCode Currency { get; init; }
 
     /// <summary>
-    /// The number of fixed prices on the price list.
+    /// The number of fixed prices on the price list, one for each product variant that has a fixed price. Product variants whose prices are calculated from the price list's adjustment aren't counted.
     /// </summary>
     [JsonPropertyName("fixedPricesCount")]
     public int FixedPricesCount { get; init; }
@@ -45,25 +45,27 @@ public sealed partial class PriceList : Node
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// The unique name of the price list, used as a human-readable identifier.
+    /// The name of the price list, used as a human-readable identifier. When you create or rename a price list, the name must be unique among the shop's price lists, matched case-sensitively, and can have at most 255 characters.
     /// </summary>
     [JsonPropertyName("name")]
     public string Name { get; init; } = null!;
 
     /// <summary>
-    /// Relative adjustments to other prices.
+    /// The [adjustment](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceListParent) that calculates relative prices on the price list: a percentage increase or decrease in `adjustment`, and how compare-at prices are set in `settings`. Relative prices apply to product variants that don't have a fixed price on the price list.
     /// </summary>
     [JsonPropertyName("parent")]
     public PriceListParent? Parent { get; init; }
 
     /// <summary>
-    /// A list of prices associated with the price list.
+    /// A list of [`PriceListPrice`](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceListPrice) objects, one for each of the shop's product variants. A fixed price is set on the price list for a product variant. A relative price is calculated from the product variant's price using the price list's [`parent`](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceListParent) adjustment.
+    /// 
+    /// Use `originType` to return only fixed or only relative prices, and `query` to filter by product or product variant ID. Results are sorted by product variant ID by default.
     /// </summary>
     [JsonPropertyName("prices")]
     public PriceListPriceConnection Prices { get; init; } = null!;
 
     /// <summary>
-    /// A list of quantity rules associated with the price list, ordered by product variants.
+    /// A list of [`QuantityRule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/QuantityRule) objects for the price list's product variants. A quantity rule sets the minimum, maximum, and increment quantities that a buyer can purchase of a product variant. Results are sorted by ID by default.
     /// </summary>
     [JsonPropertyName("quantityRules")]
     public QuantityRuleConnection QuantityRules { get; init; } = null!;

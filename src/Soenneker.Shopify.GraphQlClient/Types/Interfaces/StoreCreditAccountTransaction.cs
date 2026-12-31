@@ -5,7 +5,7 @@ using System;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Interface for a store credit account transaction.
+/// An entry in a [`StoreCreditAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccount)'s history that changes the account's balance. A [`StoreCreditAccountCreditTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountCreditTransaction) adds store credit, and a [`StoreCreditAccountDebitTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountDebitTransaction) spends it. A [`StoreCreditAccountDebitRevertTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountDebitRevertTransaction) returns spent credit, for example when a store credit payment is refunded or voided. A [`StoreCreditAccountExpirationTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountExpirationTransaction) removes a credit's unspent amount when it expires. The account's [`transactions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccount#connection-transactions) connection returns these entries.
 /// </summary>
 public interface StoreCreditAccountTransaction
 {
@@ -15,27 +15,27 @@ public interface StoreCreditAccountTransaction
     StoreCreditAccount Account { get; }
 
     /// <summary>
-    /// The amount of the transaction.
+    /// The amount that the transaction changed the account's balance by, in the account's currency. Credit and debit revert transactions have a positive amount. Debit and expiration transactions have a negative amount.
     /// </summary>
     MoneyV2 Amount { get; }
 
     /// <summary>
-    /// The balance of the account after the transaction.
+    /// The account's balance immediately after the transaction was applied, in the account's currency.
     /// </summary>
     MoneyV2 BalanceAfterTransaction { get; }
 
     /// <summary>
-    /// The date and time when the transaction was created.
+    /// The date and time when the transaction was created. For an expiration transaction, this is when the credit expired.
     /// </summary>
     DateTimeOffset CreatedAt { get; }
 
     /// <summary>
-    /// The event that caused the store credit account transaction.
+    /// The [`StoreCreditSystemEvent`](https://shopify.dev/docs/api/admin-graphql/latest/enums/StoreCreditSystemEvent) that caused the transaction. For example, credits and debits made with the [`storeCreditAccountCredit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountCredit) and [`storeCreditAccountDebit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountDebit) mutations have the `ADJUSTMENT` event, and store credit used to pay for a one-time order has the `ORDER_PAYMENT` event.
     /// </summary>
     StoreCreditSystemEvent @Event { get; }
 
     /// <summary>
-    /// The origin of the store credit account transaction.
+    /// The [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that caused the transaction, such as the order payment that spent the store credit or the refund that returned it. Returns `null` when no order transaction caused the transaction, such as for credits and debits made with the `storeCreditAccountCredit` and `storeCreditAccountDebit` mutations. When an order transaction is linked but the app doesn't have access to the `OrderTransaction` object, the field returns an access-denied error.
     /// </summary>
     StoreCreditAccountTransactionOrigin? Origin { get; }
 

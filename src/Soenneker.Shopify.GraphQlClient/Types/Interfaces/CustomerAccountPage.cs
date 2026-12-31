@@ -5,12 +5,12 @@ using System;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// A customer account page.
+/// A page in the shop's customer accounts that a [`MenuItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MenuItem) of type `CUSTOMER_ACCOUNT_PAGE` can link to through its `resourceId`. A page is either a [`CustomerAccountNativePage`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CustomerAccountNativePage), which Shopify provides (such as the orders, profile, or settings page), or a [`CustomerAccountAppExtensionPage`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CustomerAccountAppExtensionPage), which an app's full-page extension adds. Apps read these pages with the [`customerAccountPages`](https://shopify.dev/docs/api/admin-graphql/latest/queries/customerAccountPages) and [`customerAccountPage`](https://shopify.dev/docs/api/admin-graphql/latest/queries/customerAccountPage) queries, for example to build menu links.
 /// </summary>
 public interface CustomerAccountPage
 {
     /// <summary>
-    /// The date and time when the customer account page was created.
+    /// The date and time when the page was created, in ISO 8601 format.
     /// </summary>
     DateTimeOffset CreatedAt { get; }
 
@@ -20,17 +20,17 @@ public interface CustomerAccountPage
     string DefaultCursor { get; }
 
     /// <summary>
-    /// A unique, human-friendly string for the customer account page.
+    /// A human-friendly identifier for the page, unique among the shop's customer account pages that aren't deleted. Leading and trailing whitespace is removed, and app extension page handles are stored in lowercase. For a native page, the handle is the last segment of the page's URL in customer accounts, such as `orders`.
     /// </summary>
     string Handle { get; }
 
     /// <summary>
-    /// The unique ID for the customer account page.
+    /// A globally-unique ID for the customer account page.
     /// </summary>
     string Id { get; }
 
     /// <summary>
-    /// The title of the customer account page.
+    /// The page's title. Every page has a title, and leading and trailing whitespace is removed when the page is saved.
     /// </summary>
     string Title { get; }
 

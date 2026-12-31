@@ -5,18 +5,18 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for a risk assessment fact.
+/// The input fields for one fact in an order risk assessment that's created with the [`orderRiskAssessmentCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderRiskAssessmentCreate) mutation. A fact describes a signal that the app found and whether it raises or lowers the order's risk.
 /// </summary>
 public sealed partial class OrderRiskAssessmentFactInput
 {
     /// <summary>
-    /// Indicates whether the fact contributes negatively, neutrally, or positively to risk.
+    /// Whether the fact increases the order's risk (`NEGATIVE`), lowers it (`POSITIVE`), or doesn't affect it (`NEUTRAL`).
     /// </summary>
     [JsonPropertyName("sentiment")]
     public RiskFactSentiment Sentiment { get; init; }
 
     /// <summary>
-    /// Descriptions longer than 256 characters are truncated.
+    /// A short explanation of the fact, such as `The billing and shipping addresses are in different countries.` Can't be blank. Descriptions longer than 256 characters are truncated to that length, ending with `...`.
     /// </summary>
     [JsonPropertyName("description")]
     public string Description { get; init; } = null!;

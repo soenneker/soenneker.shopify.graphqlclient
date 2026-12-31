@@ -5,18 +5,18 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for retrieving a metaobject by handle.
+/// The input fields that identify a metaobject by its type and handle. The [`metaobjectByHandle`](https://shopify.dev/docs/api/admin-graphql/latest/queries/metaobjectByHandle) query uses them to find a metaobject. The [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert) mutation uses them to find the metaobject to update, or to set the type and handle of the metaobject that it creates.
 /// </summary>
 public sealed partial class MetaobjectHandleInput
 {
     /// <summary>
-    /// The type of the metaobject. Must match an existing metaobject definition type.
+    /// The type of the metaobject, which is the `type` of its [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition). For an [app-owned](https://shopify.dev/docs/apps/build/metaobjects#app-owned-metaobjects) type, use the `$app:` prefix, for example `$app:author`.
     /// </summary>
     [JsonPropertyName("type")]
     public string Type { get; init; } = null!;
 
     /// <summary>
-    /// The handle of the metaobject to create or update.
+    /// The handle of the metaobject, which is unique among the metaobjects of its type, for example `spring-sale`. `metaobjectByHandle` returns the metaobject with this handle. `metaobjectUpsert` updates the metaobject with this handle, or creates a metaobject with this handle when none exists and the mutation's input doesn't set a new handle.
     /// </summary>
     [JsonPropertyName("handle")]
     public string Handle { get; init; } = null!;

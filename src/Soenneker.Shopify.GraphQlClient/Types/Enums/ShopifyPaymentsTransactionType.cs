@@ -3,7 +3,7 @@
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The possible types of transactions.
+/// The type of a Shopify Payments balance transaction, returned by the `type` field of [`ShopifyPaymentsBalanceTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction). The type tells an app what kind of money movement changed the balance, such as charges, refunds, disputes, reserves, payouts, fees, lending remittances, Shop Cash, Shopify Collective payments, and Managed Markets duties, taxes, and shipping costs. In API versions where a newer transaction type isn't available yet, that type is returned as `ADJUSTMENT`.
 /// </summary>
 public enum ShopifyPaymentsTransactionType
 {

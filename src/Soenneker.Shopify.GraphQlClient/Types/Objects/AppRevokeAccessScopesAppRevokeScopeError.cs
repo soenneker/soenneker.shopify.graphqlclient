@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Represents an error that happens while revoking a granted scope.
+/// An error that `appRevokeAccessScopes` returns when it can't revoke the requested access scopes. The `code` field says why the mutation refused the request.
 /// </summary>
 public sealed partial class AppRevokeAccessScopesAppRevokeScopeError : DisplayableError
 {

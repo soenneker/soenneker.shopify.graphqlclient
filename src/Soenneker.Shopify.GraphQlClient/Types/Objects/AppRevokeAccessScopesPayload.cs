@@ -11,7 +11,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class AppRevokeAccessScopesPayload
 {
     /// <summary>
-    /// The list of scope handles that have been revoked.
+    /// A list of the access scopes that the mutation removed from the app's installation. Includes only the listed scopes that the app was granted. Returns `null` when the mutation returns `userErrors`.
     /// </summary>
     [JsonPropertyName("revoked")]
     public List<AccessScope>? Revoked { get; init; }

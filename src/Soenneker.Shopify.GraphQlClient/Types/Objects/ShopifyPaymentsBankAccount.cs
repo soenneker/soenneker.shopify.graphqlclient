@@ -6,36 +6,36 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// A bank account that can receive payouts.
+/// A bank account that a merchant set up to receive [`ShopifyPaymentsPayout`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsPayout) transfers from their [`ShopifyPaymentsAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount). Apps reach it through the account's `bankAccounts` connection or by ID. An account can have bank accounts in several currencies. Only redacted account details are exposed.
 /// </summary>
 public sealed partial class ShopifyPaymentsBankAccount : Node
 {
     /// <summary>
-    /// The last digits of the account number (the rest is redacted).
+    /// The final digits of the bank account number. The rest of the number is redacted, and the number of digits returned can vary between bank accounts.
     /// </summary>
     [JsonPropertyName("accountNumberLastDigits")]
     public string AccountNumberLastDigits { get; init; } = null!;
 
     /// <summary>
-    /// The name of the bank.
+    /// The name of the bank where the account is held. Returns `null` when the bank name isn't known.
     /// </summary>
     [JsonPropertyName("bankName")]
     public string? BankName { get; init; }
 
     /// <summary>
-    /// The country of the bank.
+    /// The country where the bank account is held.
     /// </summary>
     [JsonPropertyName("country")]
     public CountryCode Country { get; init; }
 
     /// <summary>
-    /// The date that the bank account was created.
+    /// The date and time when the bank account was created.
     /// </summary>
     [JsonPropertyName("createdAt")]
     public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The currency of the bank account.
+    /// The currency that payouts to this bank account are made in.
     /// </summary>
     [JsonPropertyName("currency")]
     public CurrencyCode Currency { get; init; }
@@ -53,7 +53,7 @@ public sealed partial class ShopifyPaymentsBankAccount : Node
     public ShopifyPaymentsPayoutConnection Payouts { get; init; } = null!;
 
     /// <summary>
-    /// The status of the bank account.
+    /// The verification state of the bank account, as a [`ShopifyPaymentsBankAccountStatus`](https://shopify.dev/docs/api/admin-graphql/latest/enums/ShopifyPaymentsBankAccountStatus) value. The status changes as the bank account is validated and when a payout to it fails.
     /// </summary>
     [JsonPropertyName("status")]
     public ShopifyPaymentsBankAccountStatus Status { get; init; }

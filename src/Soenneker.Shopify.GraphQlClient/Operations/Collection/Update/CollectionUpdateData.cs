@@ -10,27 +10,43 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class CollectionUpdateData
 {
     /// <summary>
-    /// Updates a [collection](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection),
-    /// modifying its properties, products, or publication settings. Collections help organize
-    /// [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) together
-    /// in the [online store](https://shopify.dev/docs/apps/build/online-store) and
-    /// other [sales channels](https://shopify.dev/docs/apps/build/sales-channels).
+    /// Updates an existing [collection](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection).
+    /// Collections group [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
+    /// so that customers can browse them in the [online store](https://shopify.dev/docs/apps/build/online-store)
+    /// and other [sales channels](https://shopify.dev/docs/apps/build/sales-channels).
     /// 
-    /// Use the `collectionUpdate` mutation to programmatically modify collections in scenarios such as:
+    /// Use the `collectionUpdate` mutation to change a collection's details, such as its title, description, handle,
+    /// image, SEO title and description, sort order, theme template, and
+    /// [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields),
+    /// and to change which products the collection includes. The mutation changes only the fields that you pass,
+    /// except that passing `seo` sets both the SEO title and the SEO description, and clears the one that you leave
+    /// out.
     /// 
-    /// - Updating collection details, like title, description, or image
-    /// - Modifying SEO metadata for better search visibility
-    /// - Changing which products are included in a collection by updating its rules, sources, or conditions
-    /// - Updating custom data using [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields)
+    /// You identify the collection to update by its ID. From API version 2026-07, pass the ID and the changes in the
+    /// `collection` argument, a
+    /// [`CollectionUpdateInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CollectionUpdateInput).
+    /// It changes which products the collection includes by creating, updating, and deleting the collection's sources.
+    /// In earlier versions, pass them in the `input` argument, a
+    /// [`CollectionInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CollectionInput),
+    /// which changes the products of a collection with conditions through its `ruleSet`. From 2026-07, `input` is
+    /// deprecated. When you update a collection through `input`, you can't pass its `products` or `publications`
+    /// fields.
     /// 
-    /// Collections can include products manually and can also include products automatically based on rules, sources,
-    /// or conditions. When product membership is updated through rules, sources, or conditions, the operation might
-    /// be processed asynchronously. In these cases, the mutation returns a [`job`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Job) object
-    /// that you can use to track the progress of the update.
+    /// The mutation returns the updated collection. When an update through the deprecated `input` argument changes
+    /// the collection's conditions, it can also return a
+    /// [`Job`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Job) that updates the
+    /// collection's products in the background. When you pass the `collection` argument, the `job` field is always
+    /// `null`.
     /// 
-    /// To publish or unpublish collections to specific sales channels, use the dedicated
-    /// [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish) and
-    /// [`publishableUnpublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishableUnpublish) mutations.
+    /// Use these mutations for related tasks:
+    /// 
+    /// - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish)
+    /// and [`publishableUnpublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishableUnpublish):
+    /// Publish the collection to sales channels, or unpublish it from them.
+    /// - [`collectionReorderProducts`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionReorderProducts):
+    /// Change the order of the products in a collection whose sort order is `MANUAL`.
+    /// - [`collectionDelete`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionDelete):
+    /// Delete the collection.
     /// 
     /// Learn more about [using metafields with collection conditions](https://shopify.dev/docs/apps/build/custom-data/metafields/use-metafield-capabilities).
     /// </summary>

@@ -10,17 +10,23 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class AppRevokeAccessScopesData
 {
     /// <summary>
-    /// Revokes previously granted access scopes from an app installation, allowing merchants to reduce an app's permissions without completely uninstalling it. This provides granular control over what data and functionality apps can access.
+    /// Revokes access scopes that the calling app was granted on the shop, without uninstalling the app. An app calls
+    /// this mutation on its own installation to give up optional access scopes that it no longer needs, for example
+    /// after a merchant turns off a feature that used them. The app must be installed on the shop.
     /// 
-    /// For example, if a merchant no longer wants an app to access customer information but still wants to use its inventory features, they can revoke the customer-related scopes while keeping inventory permissions active.
+    /// Scopes in the app's declared required scopes, and the read scopes that its required write scopes imply, can't
+    /// be revoked. A read scope that the app holds only because it was granted the matching write scope can't be
+    /// revoked on its own. Listed scopes that the app wasn't granted are ignored. When the app revokes a write scope
+    /// whose matching read scope is declared as required, the app keeps the read scope.
     /// 
-    /// Use the `appRevokeAccessScopes` mutation to:
-    /// - Remove specific permissions from installed apps
-    /// - Maintain app functionality while minimizing data exposure
+    /// The mutation returns the access scopes that it removed. To get a revoked optional scope back, the app
+    /// [requests it again](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes#request-new-access-scopes-dynamically).
+    /// To remove the app from the shop entirely, use
+    /// [`appUninstall`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/appUninstall). From
+    /// 2027-01, to give up a write scope but keep its read access, use
+    /// [`appDowngradeAccessScopes`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/appDowngradeAccessScopes).
     /// 
-    /// The mutation returns details about which scopes were successfully revoked and any errors that prevented certain permissions from being removed.
-    /// 
-    /// Learn more about [managing app permissions](https://shopify.dev/docs/apps/build/authentication-authorization/app-installation/manage-access-scopes#revoke-granted-scopes-dynamically).
+    /// Learn more about [revoking granted scopes](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes#revoke-granted-scopes-dynamically).
     /// </summary>
     [JsonPropertyName("appRevokeAccessScopes")]
     public AppRevokeAccessScopesPayload? AppRevokeAccessScopes { get; init; }

@@ -6,42 +6,42 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The adjustment order object.
+/// An order that a Shopify Payments balance adjustment is attributed to, with the gross, fee, and net amounts of the attributed order transaction. Apps read it from the `adjustmentsOrders` field of a [`ShopifyPaymentsBalanceTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction) to find the [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) behind an adjustment. Currently, only Shop Cash adjustments return adjustment orders.
 /// </summary>
 public sealed partial class ShopifyPaymentsAdjustmentOrder
 {
     /// <summary>
-    /// The amount of the adjustment order.
+    /// The gross amount of the order transaction that the adjustment is attributed to, before fees. `fees` and `net` use the same currency.
     /// </summary>
     [JsonPropertyName("amount")]
     public MoneyV2 Amount { get; init; } = null!;
 
     /// <summary>
-    /// The fee of the adjustment order.
+    /// The fees deducted from the order transaction's amount, including tax on those fees. The value is zero when no fees apply. Uses the same currency as `amount`.
     /// </summary>
     [JsonPropertyName("fees")]
     public MoneyV2 Fees { get; init; } = null!;
 
     /// <summary>
-    /// The link to the adjustment order.
+    /// The URL of the order's page in the Shopify admin.
     /// </summary>
     [JsonPropertyName("link")]
     public Uri Link { get; init; } = null!;
 
     /// <summary>
-    /// The name of the adjustment order.
+    /// The name of the order, such as `#1001`.
     /// </summary>
     [JsonPropertyName("name")]
     public string Name { get; init; } = null!;
 
     /// <summary>
-    /// The net of the adjustment order.
+    /// The amount of the order transaction after `fees` are deducted. When no fees apply, `net` equals `amount`. Uses the same currency as `amount`.
     /// </summary>
     [JsonPropertyName("net")]
     public MoneyV2 Net { get; init; } = null!;
 
     /// <summary>
-    /// The ID of the order transaction.
+    /// The numeric ID of the [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that the adjustment is attributed to.
     /// </summary>
     [JsonPropertyName("orderTransactionId")]
     public long OrderTransactionId { get; init; }

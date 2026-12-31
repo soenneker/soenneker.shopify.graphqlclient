@@ -11,13 +11,15 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class CollectionUpdatePayload
 {
     /// <summary>
-    /// The updated collection.
+    /// The updated collection. When the update fails, this can be `null`, so check `userErrors` first.
     /// </summary>
     [JsonPropertyName("collection")]
     public Collection? Collection { get; init; }
 
     /// <summary>
-    /// The asynchronous job updating the products based on the new rule set.
+    /// The background job that updates which products the collection includes after an update through the
+    /// deprecated `input` argument changes the collection's conditions. Query the job to check whether it's done.
+    /// Returns `null` when no job was started. Always `null` when you pass the `collection` argument.
     /// </summary>
     [JsonPropertyName("job")]
     public Job? Job { get; init; }

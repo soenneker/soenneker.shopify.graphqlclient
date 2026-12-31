@@ -6,36 +6,36 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Represents an individual result returned from a search.
+/// A single resource that matches a search of the Shopify admin, such as a product, order, customer, or article. The `search` connection on the [`Shop`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop) object returns search results, and its `types` argument limits them to the resource types in [`SearchResultType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/SearchResultType). Apps use a search result to show a match's title, description, and image, link to the resource in the Shopify admin, or query the resource through the `reference` field.
 /// </summary>
 public sealed partial class SearchResult
 {
     /// <summary>
-    /// Returns the search result description text.
+    /// Secondary text about the resource. Its content depends on the resource type: for example, a product's vendor, or an order's number, customer, and date. The value is `null` when the resource type has no secondary text or the resource has no value for it.
     /// </summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
     /// <summary>
-    /// Returns the Image resource presented to accompany a search result.
+    /// An image that represents the resource, such as a product's image. The value is `null` when the resource type has no image, such as an order, or when the resource has no image.
     /// </summary>
     [JsonPropertyName("image")]
     public Image? Image { get; init; }
 
     /// <summary>
-    /// Returns the resource represented by the search result.
+    /// The resource that the search result represents. Use an inline fragment on the resource's type, such as `... on Product`, to query its fields.
     /// </summary>
     [JsonPropertyName("reference")]
     public Node Reference { get; init; } = null!;
 
     /// <summary>
-    /// Returns the resource title.
+    /// The display title of the resource. Its text depends on the resource type: for example, a product's title, or a label with an order's number.
     /// </summary>
     [JsonPropertyName("title")]
     public string Title { get; init; } = null!;
 
     /// <summary>
-    /// Returns the absolute URL to the resource in the search result.
+    /// The absolute URL of the resource's page. For most resource types, such as products and orders, it's the resource's page in the Shopify admin.
     /// </summary>
     [JsonPropertyName("url")]
     public Uri Url { get; init; } = null!;

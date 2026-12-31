@@ -3,47 +3,47 @@
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Available shop policy types.
+/// The type of a shop's legal policy, such as its refund policy or privacy policy. [`ShopPolicy`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPolicy) returns it in `type` to identify which policy a record is, and [`shopPolicyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopPolicyUpdate) takes it in `ShopPolicyInput.type` to choose which policy to write. A shop has at most one active policy of each type, so updating a type that already has a policy changes that policy.
 /// </summary>
 public enum ShopPolicyType
 {
     /// <summary>
-    /// The refund policy.
+    /// The shop's refund policy, which tells customers whether and how they can return items and get refunds.
     /// </summary>
     REFUNDPOLICY,
 
     /// <summary>
-    /// The shipping policy.
+    /// The shop's shipping policy, which tells customers how and where the shop ships orders.
     /// </summary>
     SHIPPINGPOLICY,
 
     /// <summary>
-    /// The privacy policy.
+    /// The shop's privacy policy, which tells customers what personal information the shop collects and how it uses and shares that information.
     /// </summary>
     PRIVACYPOLICY,
 
     /// <summary>
-    /// The terms of service.
+    /// The shop's terms of service, which tell customers the terms they agree to when they use the online store and buy from it.
     /// </summary>
     TERMSOFSERVICE,
 
     /// <summary>
-    /// The terms of sale.
+    /// The shop's terms of sale, which tell customers the conditions that apply when they buy from the shop.
     /// </summary>
     TERMSOFSALE,
 
     /// <summary>
-    /// The legal notice.
+    /// The shop's legal notice, which tells customers which business operates the store, such as its legal business name and how to contact it.
     /// </summary>
     LEGALNOTICE,
 
     /// <summary>
-    /// The cancellation policy.
+    /// The shop's cancellation policy for subscription purchases, titled Cancellation policy in the Shopify admin, which tells customers how they can cancel a subscription. When the shop sells subscriptions, `shopPolicyUpdate` returns a user error for a blank body. When it doesn't, a blank body removes the policy.
     /// </summary>
     SUBSCRIPTIONPOLICY,
 
     /// <summary>
-    /// The contact information.
+    /// The shop's contact information, which tells customers how to reach the business, such as its name, address, email, and phone number.
     /// </summary>
     CONTACTINFORMATION
 

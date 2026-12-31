@@ -5,27 +5,24 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// A market's currency settings.
+/// A [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market)'s currency configuration: the base currency that the market's buyers pay in, whether buyers see prices in their own local currency, and whether converted prices are rounded. Returned by the `currencySettings` field on `Market`. Set these values with the `currencySettings` input ([`MarketCurrencySettingsUpdateInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/MarketCurrencySettingsUpdateInput)) of the [`marketCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketCreate) and [`marketUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketUpdate) mutations. Apps read it to find out which currency a market's buyers see prices in and pay in.
 /// </summary>
 public sealed partial class MarketCurrencySettings
 {
     /// <summary>
-    /// The currency which this market's customers must use if local currencies are disabled.
+    /// The currency that buyers in this market see prices in and pay in when `localCurrencies` is `false`. Returned as a [`CurrencySetting`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CurrencySetting), which includes the currency's code and name, whether the currency is enabled, and the manual exchange rate, if one is set.
     /// </summary>
     [JsonPropertyName("baseCurrency")]
     public CurrencySetting BaseCurrency { get; init; } = null!;
 
     /// <summary>
-    /// Whether or not local currencies are enabled. If enabled, then prices will
-    /// be converted to give each customer the best experience based on their
-    /// region. If disabled, then all customers in this market will see prices
-    /// in the market's base currency.
+    /// Whether buyers in this market see prices in their local currency. When `true`, prices are converted into the currency of the buyer's country if the shop has that currency enabled. When `false`, all buyers in the market see prices in the market's base currency (`baseCurrency`). This field is `false` when the shop can't sell in multiple currencies, even if local currencies are turned on for the market. To sell in multiple currencies, the shop's own currency must be one that buyers can pay in, and the shop's payment gateway must support multiple currencies.
     /// </summary>
     [JsonPropertyName("localCurrencies")]
     public bool LocalCurrencies { get; init; }
 
     /// <summary>
-    /// Whether or not rounding is enabled on multi-currency prices.
+    /// Whether prices that are converted from the shop's currency into another currency are rounded. When `true`, each converted price is rounded by the rounding rule for its currency, which by default rounds the price up to a fixed ending. When `false`, converted prices aren't rounded. Gift card prices are never rounded.
     /// </summary>
     [JsonPropertyName("roundingEnabled")]
     public bool RoundingEnabled { get; init; }

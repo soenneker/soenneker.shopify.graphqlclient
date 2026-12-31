@@ -10,9 +10,9 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class MetaobjectUpsertData
 {
     /// <summary>
-    /// Creates or updates a [`Metaobject`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Metaobject) based on its handle. If a metaobject with the specified handle exists, the mutation updates it with the provided field values. If no matching metaobject exists, the mutation creates a new one.
+    /// Creates or updates a [`Metaobject`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Metaobject) that's identified by its type and handle. If a metaobject of that type has the handle, then the mutation updates it. Otherwise, the mutation creates a metaobject with that type and handle. Use this mutation to sync entries from another system without first checking whether each one exists. To create a metaobject with a generated handle, use [`metaobjectCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectCreate). To update a metaobject by its ID, use [`metaobjectUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpdate).
     /// 
-    /// The handle serves as a unique identifier within a metaobject type. Field values map to the [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition)'s field keys and overwrite existing values during updates.
+    /// The type must be the type of a [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition) on the shop, or of a [standard metaobject definition](https://shopify.dev/docs/apps/build/metaobjects/list-of-standard-definitions) that the mutation enables when it creates the metaobject. Field values are matched to the keys of the definition's fields. When the mutation updates a metaobject, the `fields` of the `metaobject` argument change only the fields that they include. From API version 2026-07, you can pass `values` instead of `metaobject` to replace all the metaobject's field values. The mutation returns the created or updated metaobject.
     /// </summary>
     [JsonPropertyName("metaobjectUpsert")]
     public MetaobjectUpsertPayload? MetaobjectUpsert { get; init; }

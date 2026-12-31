@@ -5,18 +5,18 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for a metaobject field value.
+/// The input fields for the value of one field of a metaobject, as a key and a value. Mutations that create or update metaobjects, such as [`metaobjectCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectCreate), [`metaobjectUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpdate), and [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert), take a list of these in their `fields` input field.
 /// </summary>
 public sealed partial class MetaobjectFieldInput
 {
     /// <summary>
-    /// The key of the field.
+    /// The key of the field, for example `title`. The key must match the key of a field definition on the metaobject's [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition).
     /// </summary>
     [JsonPropertyName("key")]
     public string Key { get; init; } = null!;
 
     /// <summary>
-    /// The value of the field.
+    /// The value of the field, as a string in the format of the field definition's [type](https://shopify.dev/docs/apps/build/metafields/list-of-data-types). A list or JSON type takes a JSON string, for example `["gid://shopify/Product/1"]` for a list of product references, and a reference type takes the global ID of the referenced resource. An empty string leaves the field without a value, and on an update it clears the field's stored value.
     /// </summary>
     [JsonPropertyName("value")]
     public string Value { get; init; } = null!;

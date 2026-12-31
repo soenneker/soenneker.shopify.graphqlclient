@@ -1153,7 +1153,7 @@ public sealed partial class QueryRoot
     /// <summary>
     /// Returns a paginated list of [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) objects configured for the shop. Markets match buyers based on defined conditions to deliver customized shopping experiences.
     /// 
-    /// Filter markets by [`MarketType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketType) and [`MarketStatus`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketStatus), search by name, and control sort order. Retrieve market configurations including [`MarketCurrencySettings`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketCurrencySettings), [`MarketWebPresence`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketWebPresence) objects, and [`MarketConditions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketConditions).
+    /// Filter markets by [`MarketType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketType) and [`MarketStatus`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketStatus), search by name, and control sort order. Results are sorted by `NAME` in ascending order by default. Use the `sortKey` and `reverse` arguments to change the order. The list is paginated with cursors through the `first`, `last`, `after`, and `before` arguments. Retrieve market configurations including [`MarketCurrencySettings`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketCurrencySettings), [`MarketWebPresence`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketWebPresence) objects, and [`MarketConditions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketConditions).
     /// 
     /// Learn more about [Shopify Markets](https://shopify.dev/docs/apps/build/markets).
     /// </summary>
@@ -1937,9 +1937,11 @@ public sealed partial class QueryRoot
     public ShopifyqlQueryResponse? ShopifyqlQuery { get; init; }
 
     /// <summary>
-    /// Retrieves a [staff member](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember) by ID. If no ID is provided, the query returns the staff member that's making the request. A staff member is a user who can access the Shopify admin to manage store operations.
+    /// Returns a [staff member](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember) of the shop by ID. A staff member is a user who can access the Shopify admin to manage store operations. If you omit the `id` argument, then the query returns the staff member who's making the request, like the [`currentStaffMember`](https://shopify.dev/docs/api/admin-graphql/latest/queries/currentStaffMember) query.
     /// 
-    /// Provides staff member details such as email, name, and shop owner status. When querying the current user (with or without an ID), additional [private data](https://shopify.dev/docs/api/admin-graphql/latest/queries/staffMember#returns-StaffMember.fields.privateData) becomes available.
+    /// The query returns `null` when the `id` doesn't match a staff member of the shop. It also returns `null` when you omit the `id` and no staff member is making the request, such as a request made with an app's offline access token.
+    /// 
+    /// The staff member's [`privateData`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember#field-StaffMember.fields.privateData) field is available only when the returned staff member is the user who's making the request.
     /// </summary>
     [JsonPropertyName("staffMember")]
     public StaffMember? StaffMember { get; init; }

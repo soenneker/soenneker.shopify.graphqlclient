@@ -5,18 +5,34 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for how the discount will be applied. Currently, only percentage off is supported.
+/// The input fields for the discount that a Buy X Get Y (BXGY) discount applies to the items that the customer gets.
+/// Set it in the `effect` field of
+/// [`DiscountOnQuantityInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/DiscountOnQuantityInput)
+/// when you create or update a BXGY discount with
+/// [`discountCodeBxgyCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountCodeBxgyCreate),
+/// [`discountCodeBxgyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountCodeBxgyUpdate),
+/// [`discountAutomaticBxgyCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountAutomaticBxgyCreate),
+/// or [`discountAutomaticBxgyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountAutomaticBxgyUpdate).
+/// Specify either `percentage` for a percentage off or `amount` for a fixed amount off.
 /// </summary>
 public sealed partial class DiscountEffectInput
 {
     /// <summary>
-    /// The percentage value of the discount. Value must be between 0.00 - 1.00.
+    /// The percentage off each item that the customer gets, as a decimal fraction between 0.00 and 1.00.
+    /// For example, `0.5` is 50% off and `1.0` makes the items free.
+    /// Automatic discounts require a value of at least 0.01.
+    /// A value outside the allowed range returns the `VALUE_OUTSIDE_RANGE` user error.
+    /// The value is rounded to four decimal places.
+    /// When you specify both `percentage` and `amount`, `percentage` is used and `amount` is ignored.
     /// </summary>
     [JsonPropertyName("percentage")]
     public double? Percentage { get; init; }
 
     /// <summary>
-    /// The value of the discount.
+    /// The fixed amount off each item that the customer gets, in the shop's currency.
+    /// Specify a positive decimal, such as `9.00`.
+    /// Code discounts reject a negative value, and automatic discounts require a value greater than 0.
+    /// When `percentage` is also specified, `amount` is ignored.
     /// </summary>
     [JsonPropertyName("amount")]
     public decimal? Amount { get; init; }

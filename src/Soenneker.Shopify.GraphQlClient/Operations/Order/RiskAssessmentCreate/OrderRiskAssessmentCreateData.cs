@@ -10,7 +10,21 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class OrderRiskAssessmentCreateData
 {
     /// <summary>
-    /// Creates a risk assessment for a specific order using the provided risk level and facts. Shopify sends an `orders/risk_assessment_changed` webhook when the assessment is created.
+    /// Creates a risk assessment for an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
+    /// on behalf of the app that makes the request. Fraud prevention and risk analysis apps use this mutation to
+    /// share a risk level for an order, and the facts behind it, with the merchant.
+    /// 
+    /// The order must belong to the shop, and it can't be deleted or fully fulfilled. An assessment can include up to
+    /// 20 facts. Each new assessment replaces the app's previous assessment for the same order. If the
+    /// risk level and facts match the app's current assessment for the order, then the mutation returns that assessment
+    /// and doesn't create a new one.
+    /// 
+    /// The mutation returns the app's
+    /// [`OrderRiskAssessment`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskAssessment).
+    /// The assessment appears alongside Shopify's assessment and other apps' assessments in the order's
+    /// [`risk`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskSummary) field, and
+    /// Shopify updates the order's risk recommendation from those assessments. Shopify sends an
+    /// `orders/risk_assessment_changed` webhook when it creates a new assessment.
     /// </summary>
     [JsonPropertyName("orderRiskAssessmentCreate")]
     public OrderRiskAssessmentCreatePayload? OrderRiskAssessmentCreate { get; init; }

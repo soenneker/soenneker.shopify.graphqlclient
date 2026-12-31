@@ -7,33 +7,20 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The `OrderTransaction` object represents a payment transaction that's associated with an order. An order
-/// transaction is a specific action or event that happens within the context of an order, such as a customer paying
-/// for a purchase or receiving a refund, or other payment-related activity.
-/// 
-/// Use the `OrderTransaction` object to capture the complete lifecycle of a payment, from initial
-/// authorization to final settlement, including refunds and currency exchanges. Common use cases for using the
-/// `OrderTransaction` object include:
-/// 
-/// - Processing new payments for orders
-/// - Managing payment authorizations and captures
-/// - Processing refunds for returned items
-/// - Tracking payment status and errors
-/// - Managing multi-currency transactions
-/// - Handling payment gateway integrations
-/// 
-/// Each `OrderTransaction` object has a [`kind`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionKind)
-/// that defines the type of transaction and a [`status`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus)
-/// that indicates the current state of the transaction. The object stores detailed information about payment
-/// methods, gateway processing, and settlement details.
-/// 
-/// Learn more about [payment processing](https://help.shopify.com/manual/payments)
-/// and [payment gateway integrations](https://www.shopify.com/ca/payment-gateways).
+/// A payment action on an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order),
+/// such as an authorization, capture, sale, refund, or void. Its
+/// [`kind`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionKind) says which action
+/// it records and its [`status`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus)
+/// says whether it succeeded. A capture, void, or refund points to the transaction it acts on through
+/// `parentTransaction`. Apps read order transactions to reconcile payments and to check what's left to capture or refund.
+/// Mutations such as [`orderCapture`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderCapture),
+/// [`transactionVoid`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/transactionVoid), and
+/// [`refundCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate) create them.
 /// </summary>
 public sealed partial class OrderTransaction : Node
 {
     /// <summary>
-    /// The masked account number associated with the payment method.
+    /// The masked identifier of the payment method used for the order transaction, such as a masked card number (`•••• •••• •••• 4242`) or a masked gift card code. The value is an empty string when no identifier is recorded.
     /// </summary>
     [JsonPropertyName("accountNumber")]
     public string? AccountNumber { get; init; }
@@ -45,13 +32,13 @@ public sealed partial class OrderTransaction : Node
     public string Amount { get; init; } = null!;
 
     /// <summary>
-    /// The rounding adjustment applied on the cash amount in shop and presentment currencies.
+    /// The cash rounding adjustment applied to the order transaction's amount, in shop and presentment currencies. Returns `null` when no rounding adjustment was applied.
     /// </summary>
     [JsonPropertyName("amountRoundingSet")]
     public MoneyBag? AmountRoundingSet { get; init; }
 
     /// <summary>
-    /// The amount and currency of the transaction in shop and presentment currencies.
+    /// The amount of money that the order transaction authorized, captured, or refunded, in shop and presentment currencies.
     /// </summary>
     [JsonPropertyName("amountSet")]
     public MoneyBag AmountSet { get; init; } = null!;
@@ -69,49 +56,49 @@ public sealed partial class OrderTransaction : Node
     public string? AuthorizationCode { get; init; }
 
     /// <summary>
-    /// The time when the authorization expires. This field is available only to stores on a Shopify Plus plan.
+    /// The date and time when the authorization expires, in ISO 8601 format. After this time, the authorization can't be captured. Returns `null` when the order transaction isn't a successful authorization, or when the payment gateway didn't report an expiry time.
     /// </summary>
     [JsonPropertyName("authorizationExpiresAt")]
     public DateTimeOffset? AuthorizationExpiresAt { get; init; }
 
     /// <summary>
-    /// Date and time when the transaction was created.
+    /// The date and time when the order transaction was created, in ISO 8601 format.
     /// </summary>
     [JsonPropertyName("createdAt")]
     public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// An adjustment on the transaction showing the amount lost or gained  due to fluctuations in the currency exchange rate.
+    /// The amount gained or lost on a capture or refund because the exchange rate between the shop currency and the presentment currency changed since the parent transaction. A capture has an adjustment only when it captures the full authorized amount. Returns `null` for other kinds of order transactions, when the shop and presentment currencies are the same, or when the amount didn't change.
     /// </summary>
     [JsonPropertyName("currencyExchangeAdjustment")]
     public CurrencyExchangeAdjustment? CurrencyExchangeAdjustment { get; init; }
 
     /// <summary>
-    /// The Shopify Point of Sale device used to process the transaction.
+    /// The Shopify POS device that processed the order transaction. Returns `null` when the order transaction wasn't processed on a Shopify POS device.
     /// </summary>
     [JsonPropertyName("device")]
     public PointOfSaleDevice? Device { get; init; }
 
     /// <summary>
-    /// A standardized error code, independent of the payment provider.
+    /// The standardized reason that the order transaction failed, independent of the payment gateway. Returns `null` when the payment gateway didn't report an error code.
     /// </summary>
     [JsonPropertyName("errorCode")]
     public OrderTransactionErrorCode? ErrorCode { get; init; }
 
     /// <summary>
-    /// The transaction fees charged on the order transaction. Only present for Shopify Payments transactions.
+    /// A list of the fees that Shopify Payments charged on the order transaction. The list is empty when the order transaction wasn't processed by Shopify Payments.
     /// </summary>
     [JsonPropertyName("fees")]
     public List<TransactionFee> Fees { get; init; } = [];
 
     /// <summary>
-    /// The human-readable payment gateway name used to process the transaction.
+    /// The display name of the payment gateway that processed the order transaction, such as `Shopify Payments`. When the payment gateway is a generic credit card gateway, the value is the card company instead, such as `Visa`. When no payment gateway is recorded, the value is `No gateway - no payment received`.
     /// </summary>
     [JsonPropertyName("formattedGateway")]
     public string? FormattedGateway { get; init; }
 
     /// <summary>
-    /// The payment gateway used to process the transaction.
+    /// The handle of the payment gateway that processed the order transaction, such as `shopify_payments`, `manual`, or `gift_card`. For a name to show to merchants, use `formattedGateway`. Returns `null` when no payment gateway is recorded on the order transaction.
     /// </summary>
     [JsonPropertyName("gateway")]
     public string? Gateway { get; init; }
@@ -123,25 +110,25 @@ public sealed partial class OrderTransaction : Node
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// The kind of transaction.
+    /// The payment action that the order transaction records, such as `AUTHORIZATION`, `CAPTURE`, `SALE`, `REFUND`, or `VOID`.
     /// </summary>
     [JsonPropertyName("kind")]
     public OrderTransactionKind Kind { get; init; }
 
     /// <summary>
-    /// The physical location where the transaction was processed.
+    /// The location where the order transaction was processed, such as the retail store of a Shopify POS sale. Returns `null` when no location is recorded on the order transaction.
     /// </summary>
     [JsonPropertyName("location")]
     public Location? Location { get; init; }
 
     /// <summary>
-    /// Whether the transaction is processed by manual payment gateway.
+    /// Whether the order transaction was processed by a manual payment gateway, such as cash on delivery or a bank deposit, where the merchant collects the money outside Shopify.
     /// </summary>
     [JsonPropertyName("manualPaymentGateway")]
     public bool ManualPaymentGateway { get; init; }
 
     /// <summary>
-    /// Whether the transaction can be manually captured.
+    /// Whether the payment that the order transaction belongs to can be resolved manually, such as by marking it as paid, instead of through the payment gateway. This is `true` when the payment has a pending sale, an authorization that's about to expire, or a failed capture, and the payment isn't voided or fully captured.
     /// </summary>
     [JsonPropertyName("manuallyCapturable")]
     public bool ManuallyCapturable { get; init; }
@@ -154,44 +141,44 @@ public sealed partial class OrderTransaction : Node
     public string? MaximumRefundable { get; init; }
 
     /// <summary>
-    /// Specifies the available amount with currency to refund on the gateway.
-    /// This value is only available for transactions of type `SuggestedRefund`.
+    /// The maximum amount, with currency, that the payment gateway can refund for a suggested refund.
+    /// Only order transactions whose `kind` is `SUGGESTED_REFUND` have this value. For every other order transaction, the value is `null`.
     /// </summary>
     [JsonPropertyName("maximumRefundableV2")]
     public MoneyV2? MaximumRefundableV2 { get; init; }
 
     /// <summary>
-    /// Whether the transaction can be captured multiple times.
+    /// Whether the authorization that the order transaction belongs to can be captured in several partial captures instead of one. The value depends on the payment gateway and the payment method.
     /// </summary>
     [JsonPropertyName("multiCapturable")]
     public bool MultiCapturable { get; init; }
 
     /// <summary>
-    /// The associated order.
+    /// The order that the order transaction pays for or refunds.
     /// </summary>
     [JsonPropertyName("order")]
     public Order? Order { get; init; }
 
     /// <summary>
-    /// The associated parent transaction, for example the authorization of a capture.
+    /// The order transaction that this order transaction acts on, such as the authorization that a capture or void settles, or the sale or capture that a refund returns. Returns `null` for an order transaction that starts a payment, such as an authorization or a sale.
     /// </summary>
     [JsonPropertyName("parentTransaction")]
     public OrderTransaction? ParentTransaction { get; init; }
 
     /// <summary>
-    /// The payment details for the transaction.
+    /// The details of the payment method used for the order transaction, such as a card, a local payment method, a PayPal wallet, or Shop Pay Installments. Returns `null` when no payment details are recorded on the order transaction.
     /// </summary>
     [JsonPropertyName("paymentDetails")]
     public PaymentDetails? PaymentDetails { get; init; }
 
     /// <summary>
-    /// The payment icon to display for the transaction.
+    /// The icon of the payment method used for the order transaction, such as a card company's logo, for display in an app. Returns `null` when no icon is available for the payment method.
     /// </summary>
     [JsonPropertyName("paymentIcon")]
     public Image? PaymentIcon { get; init; }
 
     /// <summary>
-    /// The payment ID associated with the transaction.
+    /// The payment reference ID of the order transaction, such as `c12345678.1` or `#1001.1`. The format depends on how the payment was processed.
     /// </summary>
     [JsonPropertyName("paymentId")]
     public string? PaymentId { get; init; }
@@ -203,46 +190,47 @@ public sealed partial class OrderTransaction : Node
     public PaymentMethods? PaymentMethod { get; init; }
 
     /// <summary>
-    /// Date and time when the transaction was processed.
+    /// The date and time when the order transaction was processed, in ISO 8601 format. Returns `null` when no processing time is recorded.
     /// </summary>
     [JsonPropertyName("processedAt")]
     public DateTimeOffset? ProcessedAt { get; init; }
 
     /// <summary>
-    /// The transaction receipt that the payment gateway attaches to the transaction.
-    /// &gt; **Note:** This field is **gateway-specific** and **not a stable contract**.
-    /// &gt; Its structure and contents can vary by payment gateway and may change without notice.
-    /// &gt; Apps **shouldn't parse or rely on this field for business logic**; prefer typed fields on `OrderTransaction` and related objects.
+    /// The receipt, as JSON, that the payment gateway attached to the order transaction.
+    /// &gt; Note: This field is specific to each payment gateway and isn't a stable contract.
+    /// &gt; Its structure and contents vary by payment gateway and can change without notice.
+    /// &gt; Apps shouldn't parse or rely on this field for business logic.
+    /// &gt; Use the typed fields on `OrderTransaction` and related objects instead.
     /// </summary>
     [JsonPropertyName("receiptJson")]
     public string? ReceiptJson { get; init; }
 
     /// <summary>
-    /// The settlement currency.
+    /// The currency that Shopify Payments settles the order transaction in, which is the default payout currency of the shop's Shopify Payments account. Returns `null` when the order transaction wasn't processed by Shopify Payments.
     /// </summary>
     [JsonPropertyName("settlementCurrency")]
     public CurrencyCode? SettlementCurrency { get; init; }
 
     /// <summary>
-    /// The rate used when converting the transaction amount to settlement currency.
+    /// The exchange rate used to convert the order transaction's amount from its presentment currency to the currency in `settlementCurrency`. The value is `1` when the two currencies are the same. Returns `null` when `settlementCurrency` is `null`.
     /// </summary>
     [JsonPropertyName("settlementCurrencyRate")]
     public decimal? SettlementCurrencyRate { get; init; }
 
     /// <summary>
-    /// Contains all Shopify Payments information related to an order transaction. This field is available only to stores on a Shopify Plus plan.
+    /// The Shopify Payments details of the order transaction, such as its extended authorization and refund details. Returns `null` when the order transaction wasn't processed by Shopify Payments.
     /// </summary>
     [JsonPropertyName("shopifyPaymentsSet")]
     public ShopifyPaymentsTransactionSet? ShopifyPaymentsSet { get; init; }
 
     /// <summary>
-    /// The status of this transaction.
+    /// The processing state of the order transaction, such as `SUCCESS`, `PENDING`, or `FAILURE`. When no state is recorded yet, the value is `AWAITING_RESPONSE`.
     /// </summary>
     [JsonPropertyName("status")]
     public OrderTransactionStatus Status { get; init; }
 
     /// <summary>
-    /// Whether the transaction is a test transaction.
+    /// Whether the order transaction was processed in test mode, so no real money moved.
     /// </summary>
     [JsonPropertyName("test")]
     public bool Test { get; init; }
@@ -275,7 +263,7 @@ public sealed partial class OrderTransaction : Node
     public MoneyV2? TotalUnsettledV2 { get; init; }
 
     /// <summary>
-    /// Staff member who was logged into the Shopify POS device when the transaction was processed.
+    /// The staff member who was logged in to the Shopify POS device when the order transaction was processed. Returns `null` when no staff member is recorded on the order transaction.
     /// </summary>
     [JsonPropertyName("user")]
     public StaffMember? User { get; init; }

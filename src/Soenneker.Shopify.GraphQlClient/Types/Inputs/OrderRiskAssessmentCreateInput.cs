@@ -6,24 +6,24 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for creating an order risk assessment.
+/// The input fields for creating an order risk assessment with the [`orderRiskAssessmentCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderRiskAssessmentCreate) mutation. Every field is required: the order to assess, the risk level that the app assigns to it, and the facts that support that risk level.
 /// </summary>
 public sealed partial class OrderRiskAssessmentCreateInput
 {
     /// <summary>
-    /// The ID of the order to assess.
+    /// The ID of the order to assess. The order must belong to the shop, and it can't be deleted or fully fulfilled.
     /// </summary>
     [JsonPropertyName("orderId")]
     public string OrderId { get; init; } = null!;
 
     /// <summary>
-    /// The risk level assigned to the order.
+    /// The risk level that the app assigns to the order, such as `HIGH`, `MEDIUM`, or `LOW`. The created assessment returns this value in its `riskLevel` field.
     /// </summary>
     [JsonPropertyName("riskLevel")]
     public RiskAssessmentResult RiskLevel { get; init; }
 
     /// <summary>
-    /// Facts to include with the risk assessment. Up to 20 facts can be provided.
+    /// A list of facts that explain the risk level, such as signals that the app found in the order. Up to 20 facts can be provided. Pass an empty list to create an assessment without facts.
     /// </summary>
     [JsonPropertyName("facts")]
     public List<OrderRiskAssessmentFactInput> Facts { get; init; } = [];

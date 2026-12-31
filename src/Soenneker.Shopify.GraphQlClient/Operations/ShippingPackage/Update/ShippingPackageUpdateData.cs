@@ -10,7 +10,13 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class ShippingPackageUpdateData
 {
     /// <summary>
-    /// Updates a shipping package.
+    /// Updates one of the shop's saved shipping packages. A shipping package is a box, envelope, soft pack, or carrier flat-rate package that the merchant saved with its outside dimensions and empty weight, for use when calculating shipping rates and buying shipping labels.
+    /// 
+    /// The mutation changes the package's name, type, dimensions, or weight, and can make the package the shop's default package. It changes only the fields that you include in `shippingPackage`: `name` and `type` keep their current values when you leave them out. The dimensions and weight are saved together, so when you include either one, include both. If you send `dimensions` without `weight`, then the package's saved weight is cleared, and if you send `weight` without `dimensions`, then the update fails.
+    /// 
+    /// Setting `default` to `false` doesn't unset the shop's current default package. You can't update a carrier flat-rate package, or change a package's type to `FLAT_RATE`.
+    /// 
+    /// To make a package the default without changing it, including a carrier flat-rate package, use [`shippingPackageMakeDefault`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageMakeDefault). To remove a package, use [`shippingPackageDelete`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageDelete).
     /// </summary>
     [JsonPropertyName("shippingPackageUpdate")]
     public ShippingPackageUpdatePayload? ShippingPackageUpdate { get; init; }

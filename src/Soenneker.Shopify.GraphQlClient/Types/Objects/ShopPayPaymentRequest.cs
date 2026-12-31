@@ -6,66 +6,84 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Represents a Shop Pay payment request.
+/// A snapshot of the cart that an app sent to Shop Pay with the Storefront API's
+/// [`shopPayPaymentRequestSessionSubmit`](https://shopify.dev/docs/api/storefront/latest/mutations/shopPayPaymentRequestSessionSubmit)
+/// mutation: its line items, discounts, shipping, totals, and currency, plus the buyer's shipping address. It's
+/// stored on the [`ShopPayPaymentRequestReceipt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestReceipt) and returned by its `paymentRequest` field, which
+/// the [`shopPayPaymentRequestReceipt`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopPayPaymentRequestReceipt) and [`shopPayPaymentRequestReceipts`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopPayPaymentRequestReceipts) queries read.
+/// Shop Pay charges only `total`. The other amounts and the line items are display data from the merchant's cart.
 /// </summary>
 public sealed partial class ShopPayPaymentRequest
 {
     /// <summary>
-    /// The discounts for the payment request order.
+    /// A list of the order-level [discounts](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestDiscount) that the app sent with the request, each with a label and an
+    /// amount. Discounts on individual line items are on `lineItems`, and discounts on shipping are on
+    /// `totalShippingPrice`. An empty list means the request has no order-level discounts.
     /// </summary>
     [JsonPropertyName("discounts")]
     public List<ShopPayPaymentRequestDiscount>? Discounts { get; init; }
 
     /// <summary>
-    /// The line items for the payment request.
+    /// A list of the [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestLineItem) in the merchant's cart, as the app sent them. They're display data for
+    /// the buyer: Shop Pay doesn't match them to the shop's product variants. The list is empty when the request
+    /// has no line items.
     /// </summary>
     [JsonPropertyName("lineItems")]
     public List<ShopPayPaymentRequestLineItem> LineItems { get; init; } = [];
 
     /// <summary>
-    /// The presentment currency for the payment request.
+    /// The currency that the buyer pays in. `total` is always in this currency.
     /// </summary>
     [JsonPropertyName("presentmentCurrency")]
     public CurrencyCode PresentmentCurrency { get; init; }
 
     /// <summary>
-    /// The delivery method type for the payment request.
+    /// How the buyer receives the order: `SHIPPING` or `PICKUP`. See
+    /// [`ShopPayPaymentRequestDeliveryMethodType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/ShopPayPaymentRequestDeliveryMethodType). Defaults to `SHIPPING` when the app didn't set a
+    /// delivery method type.
     /// </summary>
     [JsonPropertyName("selectedDeliveryMethodType")]
     public ShopPayPaymentRequestDeliveryMethodType SelectedDeliveryMethodType { get; init; }
 
     /// <summary>
-    /// The shipping address for the payment request.
+    /// The [shipping address](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestContactField) that the buyer chose in Shop Pay. Shop Pay reads it from the buyer's payment
+    /// method when the payment request is submitted, not from the app's request. Returns `null` when the buyer's
+    /// payment method has no shipping address.
     /// </summary>
     [JsonPropertyName("shippingAddress")]
     public ShopPayPaymentRequestContactField? ShippingAddress { get; init; }
 
     /// <summary>
-    /// The shipping lines for the payment request.
+    /// A list of the [shipping lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestShippingLine) that the app sent with the request, each with a label, a code, and an
+    /// amount. The list is empty when the request has no shipping lines.
     /// </summary>
     [JsonPropertyName("shippingLines")]
     public List<ShopPayPaymentRequestShippingLine> ShippingLines { get; init; } = [];
 
     /// <summary>
-    /// The subtotal amount for the payment request.
+    /// The subtotal that the app sent with the request. It's display data from the merchant's cart: Shop Pay
+    /// doesn't recalculate it from `lineItems` and doesn't charge it.
     /// </summary>
     [JsonPropertyName("subtotal")]
     public MoneyV2 Subtotal { get; init; } = null!;
 
     /// <summary>
-    /// The total amount for the payment request.
+    /// The amount that Shop Pay charges the buyer. It's always in `presentmentCurrency`. It's the only amount on
+    /// the payment request that Shop Pay charges: `subtotal`, `totalShippingPrice`, `totalTax`, `discounts`, and
+    /// `lineItems` are display data from the merchant's cart.
     /// </summary>
     [JsonPropertyName("total")]
     public MoneyV2 Total { get; init; } = null!;
 
     /// <summary>
-    /// The total shipping price for the payment request.
+    /// The [shipping total](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestTotalShippingPrice) that the app sent with the request, with its original and final amounts and its
+    /// shipping discounts. Returns `null` when the request has no shipping total.
     /// </summary>
     [JsonPropertyName("totalShippingPrice")]
     public ShopPayPaymentRequestTotalShippingPrice? TotalShippingPrice { get; init; }
 
     /// <summary>
-    /// The total tax for the payment request.
+    /// The total tax that the app sent with the request. Returns `null` when the request has no total tax.
     /// </summary>
     [JsonPropertyName("totalTax")]
     public MoneyV2? TotalTax { get; init; }

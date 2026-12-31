@@ -11,7 +11,7 @@ namespace Soenneker.Shopify.GraphQlClient;
 public sealed partial class MetaobjectUpsertPayload
 {
     /// <summary>
-    /// The created or updated metaobject.
+    /// The metaobject that the mutation created or updated. Returns `null` when the mutation returns user errors.
     /// </summary>
     [JsonPropertyName("metaobject")]
     public Metaobject? Metaobject { get; init; }

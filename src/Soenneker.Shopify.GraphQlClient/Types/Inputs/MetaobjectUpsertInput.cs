@@ -6,24 +6,24 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The input fields for upserting a metaobject.
+/// The input fields for the `metaobject` argument of [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert), which set the handle, field values, and capabilities of the metaobject that the mutation creates or updates. When the mutation creates a metaobject, include a value in `fields` for each required field of the definition, other than fields whose value the definition computes. When the mutation updates a metaobject, include only what you want to change.
 /// </summary>
 public sealed partial class MetaobjectUpsertInput
 {
     /// <summary>
-    /// The handle of the metaobject.
+    /// A new handle for the metaobject. When the mutation updates a metaobject, the metaobject's handle changes to this value. When the mutation creates a metaobject, the metaobject gets this handle instead of the handle in the mutation's `handle` argument. When `null` or omitted, an updated metaobject keeps its handle and a created metaobject gets the handle in the `handle` argument.
     /// </summary>
     [JsonPropertyName("handle")]
     public string? Handle { get; init; }
 
     /// <summary>
-    /// Values for fields. These are mapped by key to fields of the metaobject definition.
+    /// A list of values for the metaobject's fields, each matched by its `key` to a field definition of the metaobject's definition. When the mutation updates a metaobject, only the fields in the list change, and a field with an empty `value` is cleared.
     /// </summary>
     [JsonPropertyName("fields")]
     public List<MetaobjectFieldInput>? Fields { get; init; }
 
     /// <summary>
-    /// Capabilities for the metaobject.
+    /// The [capability](https://shopify.dev/docs/apps/build/metaobjects/use-metaobject-capabilities) data to set on the metaobject, such as its publishing status or its online store template suffix. Each capability that you set must be enabled on the metaobject's definition. When the mutation updates a metaobject, capabilities that you leave out don't change.
     /// </summary>
     [JsonPropertyName("capabilities")]
     public MetaobjectCapabilityDataInput? Capabilities { get; init; }

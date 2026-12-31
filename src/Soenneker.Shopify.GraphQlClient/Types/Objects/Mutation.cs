@@ -39,17 +39,23 @@ public sealed partial class Mutation
     public AppPurchaseOneTimeCreatePayload? AppPurchaseOneTimeCreate { get; init; }
 
     /// <summary>
-    /// Revokes previously granted access scopes from an app installation, allowing merchants to reduce an app's permissions without completely uninstalling it. This provides granular control over what data and functionality apps can access.
+    /// Revokes access scopes that the calling app was granted on the shop, without uninstalling the app. An app calls
+    /// this mutation on its own installation to give up optional access scopes that it no longer needs, for example
+    /// after a merchant turns off a feature that used them. The app must be installed on the shop.
     /// 
-    /// For example, if a merchant no longer wants an app to access customer information but still wants to use its inventory features, they can revoke the customer-related scopes while keeping inventory permissions active.
+    /// Scopes in the app's declared required scopes, and the read scopes that its required write scopes imply, can't
+    /// be revoked. A read scope that the app holds only because it was granted the matching write scope can't be
+    /// revoked on its own. Listed scopes that the app wasn't granted are ignored. When the app revokes a write scope
+    /// whose matching read scope is declared as required, the app keeps the read scope.
     /// 
-    /// Use the `appRevokeAccessScopes` mutation to:
-    /// - Remove specific permissions from installed apps
-    /// - Maintain app functionality while minimizing data exposure
+    /// The mutation returns the access scopes that it removed. To get a revoked optional scope back, the app
+    /// [requests it again](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes#request-new-access-scopes-dynamically).
+    /// To remove the app from the shop entirely, use
+    /// [`appUninstall`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/appUninstall). From
+    /// 2027-01, to give up a write scope but keep its read access, use
+    /// [`appDowngradeAccessScopes`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/appDowngradeAccessScopes).
     /// 
-    /// The mutation returns details about which scopes were successfully revoked and any errors that prevented certain permissions from being removed.
-    /// 
-    /// Learn more about [managing app permissions](https://shopify.dev/docs/apps/build/authentication-authorization/app-installation/manage-access-scopes#revoke-granted-scopes-dynamically).
+    /// Learn more about [revoking granted scopes](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes#revoke-granted-scopes-dynamically).
     /// </summary>
     [JsonPropertyName("appRevokeAccessScopes")]
     public AppRevokeAccessScopesPayload? AppRevokeAccessScopes { get; init; }
@@ -508,27 +514,43 @@ public sealed partial class Mutation
     public CollectionUnpublishPayload? CollectionUnpublish { get; init; }
 
     /// <summary>
-    /// Updates a [collection](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection),
-    /// modifying its properties, products, or publication settings. Collections help organize
-    /// [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) together
-    /// in the [online store](https://shopify.dev/docs/apps/build/online-store) and
-    /// other [sales channels](https://shopify.dev/docs/apps/build/sales-channels).
+    /// Updates an existing [collection](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection).
+    /// Collections group [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
+    /// so that customers can browse them in the [online store](https://shopify.dev/docs/apps/build/online-store)
+    /// and other [sales channels](https://shopify.dev/docs/apps/build/sales-channels).
     /// 
-    /// Use the `collectionUpdate` mutation to programmatically modify collections in scenarios such as:
+    /// Use the `collectionUpdate` mutation to change a collection's details, such as its title, description, handle,
+    /// image, SEO title and description, sort order, theme template, and
+    /// [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields),
+    /// and to change which products the collection includes. The mutation changes only the fields that you pass,
+    /// except that passing `seo` sets both the SEO title and the SEO description, and clears the one that you leave
+    /// out.
     /// 
-    /// - Updating collection details, like title, description, or image
-    /// - Modifying SEO metadata for better search visibility
-    /// - Changing which products are included in a collection by updating its rules, sources, or conditions
-    /// - Updating custom data using [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields)
+    /// You identify the collection to update by its ID. From API version 2026-07, pass the ID and the changes in the
+    /// `collection` argument, a
+    /// [`CollectionUpdateInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CollectionUpdateInput).
+    /// It changes which products the collection includes by creating, updating, and deleting the collection's sources.
+    /// In earlier versions, pass them in the `input` argument, a
+    /// [`CollectionInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CollectionInput),
+    /// which changes the products of a collection with conditions through its `ruleSet`. From 2026-07, `input` is
+    /// deprecated. When you update a collection through `input`, you can't pass its `products` or `publications`
+    /// fields.
     /// 
-    /// Collections can include products manually and can also include products automatically based on rules, sources,
-    /// or conditions. When product membership is updated through rules, sources, or conditions, the operation might
-    /// be processed asynchronously. In these cases, the mutation returns a [`job`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Job) object
-    /// that you can use to track the progress of the update.
+    /// The mutation returns the updated collection. When an update through the deprecated `input` argument changes
+    /// the collection's conditions, it can also return a
+    /// [`Job`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Job) that updates the
+    /// collection's products in the background. When you pass the `collection` argument, the `job` field is always
+    /// `null`.
     /// 
-    /// To publish or unpublish collections to specific sales channels, use the dedicated
-    /// [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish) and
-    /// [`publishableUnpublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishableUnpublish) mutations.
+    /// Use these mutations for related tasks:
+    /// 
+    /// - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish)
+    /// and [`publishableUnpublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishableUnpublish):
+    /// Publish the collection to sales channels, or unpublish it from them.
+    /// - [`collectionReorderProducts`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionReorderProducts):
+    /// Change the order of the products in a collection whose sort order is `MANUAL`.
+    /// - [`collectionDelete`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionDelete):
+    /// Delete the collection.
     /// 
     /// Learn more about [using metafields with collection conditions](https://shopify.dev/docs/apps/build/custom-data/metafields/use-metafield-capabilities).
     /// </summary>
@@ -2840,9 +2862,9 @@ public sealed partial class Mutation
     public MetaobjectUpdatePayload? MetaobjectUpdate { get; init; }
 
     /// <summary>
-    /// Creates or updates a [`Metaobject`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Metaobject) based on its handle. If a metaobject with the specified handle exists, the mutation updates it with the provided field values. If no matching metaobject exists, the mutation creates a new one.
+    /// Creates or updates a [`Metaobject`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Metaobject) that's identified by its type and handle. If a metaobject of that type has the handle, then the mutation updates it. Otherwise, the mutation creates a metaobject with that type and handle. Use this mutation to sync entries from another system without first checking whether each one exists. To create a metaobject with a generated handle, use [`metaobjectCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectCreate). To update a metaobject by its ID, use [`metaobjectUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpdate).
     /// 
-    /// The handle serves as a unique identifier within a metaobject type. Field values map to the [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition)'s field keys and overwrite existing values during updates.
+    /// The type must be the type of a [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition) on the shop, or of a [standard metaobject definition](https://shopify.dev/docs/apps/build/metaobjects/list-of-standard-definitions) that the mutation enables when it creates the metaobject. Field values are matched to the keys of the definition's fields. When the mutation updates a metaobject, the `fields` of the `metaobject` argument change only the fields that they include. From API version 2026-07, you can pass `values` instead of `metaobject` to replace all the metaobject's field values. The mutation returns the created or updated metaobject.
     /// </summary>
     [JsonPropertyName("metaobjectUpsert")]
     public MetaobjectUpsertPayload? MetaobjectUpsert { get; init; }
@@ -3199,7 +3221,21 @@ public sealed partial class Mutation
     public OrderOpenPayload? OrderOpen { get; init; }
 
     /// <summary>
-    /// Creates a risk assessment for a specific order using the provided risk level and facts. Shopify sends an `orders/risk_assessment_changed` webhook when the assessment is created.
+    /// Creates a risk assessment for an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
+    /// on behalf of the app that makes the request. Fraud prevention and risk analysis apps use this mutation to
+    /// share a risk level for an order, and the facts behind it, with the merchant.
+    /// 
+    /// The order must belong to the shop, and it can't be deleted or fully fulfilled. An assessment can include up to
+    /// 20 facts. Each new assessment replaces the app's previous assessment for the same order. If the
+    /// risk level and facts match the app's current assessment for the order, then the mutation returns that assessment
+    /// and doesn't create a new one.
+    /// 
+    /// The mutation returns the app's
+    /// [`OrderRiskAssessment`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskAssessment).
+    /// The assessment appears alongside Shopify's assessment and other apps' assessments in the order's
+    /// [`risk`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskSummary) field, and
+    /// Shopify updates the order's risk recommendation from those assessments. Shopify sends an
+    /// `orders/risk_assessment_changed` webhook when it creates a new assessment.
     /// </summary>
     [JsonPropertyName("orderRiskAssessmentCreate")]
     public OrderRiskAssessmentCreatePayload? OrderRiskAssessmentCreate { get; init; }
@@ -4474,7 +4510,13 @@ public sealed partial class Mutation
     public ShippingPackageMakeDefaultPayload? ShippingPackageMakeDefault { get; init; }
 
     /// <summary>
-    /// Updates a shipping package.
+    /// Updates one of the shop's saved shipping packages. A shipping package is a box, envelope, soft pack, or carrier flat-rate package that the merchant saved with its outside dimensions and empty weight, for use when calculating shipping rates and buying shipping labels.
+    /// 
+    /// The mutation changes the package's name, type, dimensions, or weight, and can make the package the shop's default package. It changes only the fields that you include in `shippingPackage`: `name` and `type` keep their current values when you leave them out. The dimensions and weight are saved together, so when you include either one, include both. If you send `dimensions` without `weight`, then the package's saved weight is cleared, and if you send `weight` without `dimensions`, then the update fails.
+    /// 
+    /// Setting `default` to `false` doesn't unset the shop's current default package. You can't update a carrier flat-rate package, or change a package's type to `FLAT_RATE`.
+    /// 
+    /// To make a package the default without changing it, including a carrier flat-rate package, use [`shippingPackageMakeDefault`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageMakeDefault). To remove a package, use [`shippingPackageDelete`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageDelete).
     /// </summary>
     [JsonPropertyName("shippingPackageUpdate")]
     public ShippingPackageUpdatePayload? ShippingPackageUpdate { get; init; }

@@ -6,80 +6,78 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Tracks a [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer)'s incomplete shopping journey, whether they abandoned while browsing [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), adding items to cart, or during checkout. Provides data about the customer's behavior and products they interacted with.
-/// 
-/// The abandonment includes fields that indicate whether the customer has completed any [orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) or [draft orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) after the abandonment occurred. It also tracks when emails were sent and how long since the customer's last activity across different abandonment types.
+/// Records a [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer) leaving without buying: while browsing [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), after adding products to the cart, or during checkout. Includes the products involved, whether the customer placed an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) or [draft order](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) afterward, and the state of the abandonment email. Apps and marketing automations read it to decide whether and when to follow up with the customer.
 /// </summary>
 public sealed partial class Abandonment : Node
 {
     /// <summary>
-    /// The abandonment payload for the abandoned checkout.
+    /// The [abandoned checkout](https://shopify.dev/docs/api/admin-graphql/latest/objects/AbandonedCheckout) linked to this abandonment. Returns `null` when the abandonment has no linked abandoned checkout.
     /// </summary>
     [JsonPropertyName("abandonedCheckoutPayload")]
     public AbandonedCheckout? AbandonedCheckoutPayload { get; init; }
 
     /// <summary>
-    /// The abandonment type.
+    /// The stage at which the customer abandoned their visit: `BROWSE` after viewing products, `CART` after adding products to the cart, or `CHECKOUT` during checkout.
     /// </summary>
     [JsonPropertyName("abandonmentType")]
     public AbandonmentAbandonmentType AbandonmentType { get; init; }
 
     /// <summary>
-    /// The app associated with an abandoned checkout.
+    /// The [app](https://shopify.dev/docs/api/admin-graphql/latest/objects/App) that the abandonment came from. Browse and cart abandonments return the Online Store. A checkout abandonment returns the app that created the checkout, or the Online Store when the checkout can't be read.
     /// </summary>
     [JsonPropertyName("app")]
     public App App { get; init; } = null!;
 
     /// <summary>
-    /// Permalink to the cart page.
+    /// A URL to the cart on the shop's domain, pre-filled with the variant ID and quantity of each product the customer added to the cart. Returns `null` when the abandonment has no recorded products added to the cart.
     /// </summary>
     [JsonPropertyName("cartUrl")]
     public Uri? CartUrl { get; init; }
 
     /// <summary>
-    /// The date and time when the abandonment was created.
+    /// The date and time when Shopify recorded the abandonment.
     /// </summary>
     [JsonPropertyName("createdAt")]
     public DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// The customer who abandoned this event.
+    /// The [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer) who abandoned the visit, cart, or checkout. Returns an error when the customer has been deleted.
     /// </summary>
     [JsonPropertyName("customer")]
     public Customer Customer { get; init; } = null!;
 
     /// <summary>
-    /// Whether the customer has a draft order since this abandonment has been abandoned.
+    /// Whether the customer has no draft orders created since this abandonment. Returns `true` when the customer has no draft orders in the shop or their most recent draft order was created before the abandonment, and `false` when the customer record doesn't exist.
     /// </summary>
     [JsonPropertyName("customerHasNoDraftOrderSinceAbandonment")]
     public bool CustomerHasNoDraftOrderSinceAbandonment { get; init; }
 
     /// <summary>
-    /// Whether the customer has completed an order since this checkout has been abandoned.
+    /// Whether the customer has placed no orders since this abandonment. Returns `true` when the customer has no orders or their most recent order was created before the abandonment, and `false` when the customer record doesn't exist.
     /// </summary>
     [JsonPropertyName("customerHasNoOrderSinceAbandonment")]
     public bool CustomerHasNoOrderSinceAbandonment { get; init; }
 
     /// <summary>
-    /// The number of days since the last abandonment email was sent to the customer.
+    /// The number of whole days since an abandonment email was last sent to the customer, across all of the customer's abandonments in the shop. Returns `9999` when no email has been sent. Returns an error when the customer has been deleted.
     /// </summary>
     [JsonPropertyName("daysSinceLastAbandonmentEmail")]
     public int DaysSinceLastAbandonmentEmail { get; init; }
 
     /// <summary>
-    /// When the email was sent, if that's the case.
+    /// The date and time when the abandonment email was sent to the customer. Returns `null` when no send time was recorded, such as when the email hasn't been sent.
     /// </summary>
     [JsonPropertyName("emailSentAt")]
     public DateTimeOffset? EmailSentAt { get; init; }
 
     /// <summary>
-    /// The email state (e.g., sent or not sent).
+    /// The state of the abandonment email to the customer: not sent, scheduled, or sent. Returns `null` when no email state was recorded.
     /// </summary>
     [JsonPropertyName("emailState")]
     public AbandonmentEmailState? EmailState { get; init; }
 
     /// <summary>
-    /// The number of hours since the customer has last abandoned a checkout.
+    /// The number of hours between this abandonment and the customer's previous checkout abandonment in the shop, rounded to two decimal places. The previous checkout abandonment is the second most recent checkout abandonment at or before this abandonment's date, so for a checkout abandonment it's the one before this one. Returns the largest double-precision float value (`1.7976931348623157e+308`) when there's no previous checkout abandonment.
     /// </summary>
     [JsonPropertyName("hoursSinceLastAbandonedCheckout")]
     public double? HoursSinceLastAbandonedCheckout { get; init; }
@@ -91,79 +89,79 @@ public sealed partial class Abandonment : Node
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// Whether the products in abandonment are available.
+    /// Whether any of the abandoned products are in stock. A browse abandonment checks the products viewed, a cart abandonment checks the products added to the cart, and a checkout abandonment checks the checkout's line items. For browse and cart abandonments, a product that doesn't track inventory counts as available. Returns `false` when there are no products to check or the checkout can't be read.
     /// </summary>
     [JsonPropertyName("inventoryAvailable")]
     public bool InventoryAvailable { get; init; }
 
     /// <summary>
-    /// Whether the abandonment event comes from a custom storefront channel.
+    /// Whether this is a checkout abandonment from a checkout created through the Hydrogen or Headless sales channel. Always `false` for browse and cart abandonments, and when the checkout can't be read.
     /// </summary>
     [JsonPropertyName("isFromCustomStorefront")]
     public bool IsFromCustomStorefront { get; init; }
 
     /// <summary>
-    /// Whether the abandonment event comes from the Online Store sales channel.
+    /// Whether the abandonment counts as coming from the Online Store sales channel. Always `true` for browse and cart abandonments. A checkout abandonment returns `true` whenever its checkout can be read, whichever sales channel created the checkout, and `false` when it can't.
     /// </summary>
     [JsonPropertyName("isFromOnlineStore")]
     public bool IsFromOnlineStore { get; init; }
 
     /// <summary>
-    /// Whether the abandonment event comes from the Shop app sales channel.
+    /// Whether this is a checkout abandonment from a checkout created through the Shop app sales channel. Always `false` for browse and cart abandonments, and when the checkout can't be read.
     /// </summary>
     [JsonPropertyName("isFromShopApp")]
     public bool IsFromShopApp { get; init; }
 
     /// <summary>
-    /// Whether the abandonment event comes from Shop Pay.
+    /// Whether this is a checkout abandonment where the customer used Shop Pay and gave a phone number to opt in. Always `false` for browse and cart abandonments, and when the checkout can't be read.
     /// </summary>
     [JsonPropertyName("isFromShopPay")]
     public bool IsFromShopPay { get; init; }
 
     /// <summary>
-    /// Whether the customer didn't complete another most significant step since this abandonment.
+    /// Whether this abandonment is the furthest stage the customer reached without ordering afterward. Returns `false` when the customer placed an order after this abandonment was emitted. Otherwise, compares the customer's abandonments emitted later: returns `true` when there are none, when all of them are browse abandonments and this one isn't, or when this is a checkout abandonment and none of them is. A browse abandonment with later abandonments is never the most significant. Returns an error when the abandonment has no emission date.
     /// </summary>
     [JsonPropertyName("isMostSignificantAbandonment")]
     public bool IsMostSignificantAbandonment { get; init; }
 
     /// <summary>
-    /// The date for the latest browse abandonment.
+    /// The date of the customer's most recent browse abandonment in the shop, other than this one. Returns a placeholder date of January 1, 2006 when the customer has no other browse abandonment.
     /// </summary>
     [JsonPropertyName("lastBrowseAbandonmentDate")]
     public DateTimeOffset LastBrowseAbandonmentDate { get; init; }
 
     /// <summary>
-    /// The date for the latest cart abandonment.
+    /// The date of the customer's most recent cart abandonment in the shop, other than this one. Returns a placeholder date of January 1, 2006 when the customer has no other cart abandonment.
     /// </summary>
     [JsonPropertyName("lastCartAbandonmentDate")]
     public DateTimeOffset LastCartAbandonmentDate { get; init; }
 
     /// <summary>
-    /// The date for the latest checkout abandonment.
+    /// The date of the customer's most recent checkout abandonment in the shop, other than this one. Returns a placeholder date of January 1, 2006 when the customer has no other checkout abandonment.
     /// </summary>
     [JsonPropertyName("lastCheckoutAbandonmentDate")]
     public DateTimeOffset LastCheckoutAbandonmentDate { get; init; }
 
     /// <summary>
-    /// The most recent step type.
+    /// The last abandonment stage recorded for the customer's visit. Returns the same value as `abandonmentType` when no step was recorded.
     /// </summary>
     [JsonPropertyName("mostRecentStep")]
     public AbandonmentAbandonmentType MostRecentStep { get; init; }
 
     /// <summary>
-    /// The products added to the cart during the customer abandoned visit.
+    /// A list of products that the customer added to the cart, with the variant and quantity of each. For a checkout abandonment, the list holds the products in the checkout's line items, and it's empty when the checkout can't be read.
     /// </summary>
     [JsonPropertyName("productsAddedToCart")]
     public CustomerVisitProductInfoConnection ProductsAddedToCart { get; init; } = null!;
 
     /// <summary>
-    /// The products viewed during the customer abandoned visit.
+    /// A list of products that the customer viewed during the visit that ended in this abandonment. Each product appears once, with the variant from its most recent view. By default, the products viewed the most times come first, and products with the same count are ordered from most recently viewed.
     /// </summary>
     [JsonPropertyName("productsViewed")]
     public CustomerVisitProductInfoConnection ProductsViewed { get; init; } = null!;
 
     /// <summary>
-    /// The date and time when the visit started.
+    /// The date and time when the customer's visit that ended in this abandonment started. Returns `null` when no visit start time was recorded.
     /// </summary>
     [JsonPropertyName("visitStartedAt")]
     public DateTimeOffset? VisitStartedAt { get; init; }

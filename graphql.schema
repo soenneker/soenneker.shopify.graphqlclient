@@ -338,57 +338,55 @@ enum AbandonedCheckoutSortKeys {
 }
 
 """
-Tracks a [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer)'s incomplete shopping journey, whether they abandoned while browsing [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), adding items to cart, or during checkout. Provides data about the customer's behavior and products they interacted with.
-
-The abandonment includes fields that indicate whether the customer has completed any [orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) or [draft orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) after the abandonment occurred. It also tracks when emails were sent and how long since the customer's last activity across different abandonment types.
+Records a [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer) leaving without buying: while browsing [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), after adding products to the cart, or during checkout. Includes the products involved, whether the customer placed an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) or [draft order](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) afterward, and the state of the abandonment email. Apps and marketing automations read it to decide whether and when to follow up with the customer.
 """
 type Abandonment implements Node {
   """
-  The abandonment payload for the abandoned checkout.
+  The [abandoned checkout](https://shopify.dev/docs/api/admin-graphql/latest/objects/AbandonedCheckout) linked to this abandonment. Returns `null` when the abandonment has no linked abandoned checkout.
   """
   abandonedCheckoutPayload: AbandonedCheckout
   """
-  The abandonment type.
+  The stage at which the customer abandoned their visit: `BROWSE` after viewing products, `CART` after adding products to the cart, or `CHECKOUT` during checkout.
   """
   abandonmentType: AbandonmentAbandonmentType!
   """
-  The app associated with an abandoned checkout.
+  The [app](https://shopify.dev/docs/api/admin-graphql/latest/objects/App) that the abandonment came from. Browse and cart abandonments return the Online Store. A checkout abandonment returns the app that created the checkout, or the Online Store when the checkout can't be read.
   """
   app: App!
   """
-  Permalink to the cart page.
+  A URL to the cart on the shop's domain, pre-filled with the variant ID and quantity of each product the customer added to the cart. Returns `null` when the abandonment has no recorded products added to the cart.
   """
   cartUrl: URL
   """
-  The date and time when the abandonment was created.
+  The date and time when Shopify recorded the abandonment.
   """
   createdAt: DateTime!
   """
-  The customer who abandoned this event.
+  The [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer) who abandoned the visit, cart, or checkout. Returns an error when the customer has been deleted.
   """
   customer: Customer!
   """
-  Whether the customer has a draft order since this abandonment has been abandoned.
+  Whether the customer has no draft orders created since this abandonment. Returns `true` when the customer has no draft orders in the shop or their most recent draft order was created before the abandonment, and `false` when the customer record doesn't exist.
   """
   customerHasNoDraftOrderSinceAbandonment: Boolean!
   """
-  Whether the customer has completed an order since this checkout has been abandoned.
+  Whether the customer has placed no orders since this abandonment. Returns `true` when the customer has no orders or their most recent order was created before the abandonment, and `false` when the customer record doesn't exist.
   """
   customerHasNoOrderSinceAbandonment: Boolean!
   """
-  The number of days since the last abandonment email was sent to the customer.
+  The number of whole days since an abandonment email was last sent to the customer, across all of the customer's abandonments in the shop. Returns `9999` when no email has been sent. Returns an error when the customer has been deleted.
   """
   daysSinceLastAbandonmentEmail: Int!
   """
-  When the email was sent, if that's the case.
+  The date and time when the abandonment email was sent to the customer. Returns `null` when no send time was recorded, such as when the email hasn't been sent.
   """
   emailSentAt: DateTime
   """
-  The email state (e.g., sent or not sent).
+  The state of the abandonment email to the customer: not sent, scheduled, or sent. Returns `null` when no email state was recorded.
   """
   emailState: AbandonmentEmailState
   """
-  The number of hours since the customer has last abandoned a checkout.
+  The number of hours between this abandonment and the customer's previous checkout abandonment in the shop, rounded to two decimal places. The previous checkout abandonment is the second most recent checkout abandonment at or before this abandonment's date, so for a checkout abandonment it's the one before this one. Returns the largest double-precision float value (`1.7976931348623157e+308`) when there's no previous checkout abandonment.
   """
   hoursSinceLastAbandonedCheckout: Float
   """
@@ -396,55 +394,55 @@ type Abandonment implements Node {
   """
   id: ID!
   """
-  Whether the products in abandonment are available.
+  Whether any of the abandoned products are in stock. A browse abandonment checks the products viewed, a cart abandonment checks the products added to the cart, and a checkout abandonment checks the checkout's line items. For browse and cart abandonments, a product that doesn't track inventory counts as available. Returns `false` when there are no products to check or the checkout can't be read.
   """
   inventoryAvailable: Boolean!
   """
-  Whether the abandonment event comes from a custom storefront channel.
+  Whether this is a checkout abandonment from a checkout created through the Hydrogen or Headless sales channel. Always `false` for browse and cart abandonments, and when the checkout can't be read.
   """
   isFromCustomStorefront: Boolean!
   """
-  Whether the abandonment event comes from the Online Store sales channel.
+  Whether the abandonment counts as coming from the Online Store sales channel. Always `true` for browse and cart abandonments. A checkout abandonment returns `true` whenever its checkout can be read, whichever sales channel created the checkout, and `false` when it can't.
   """
   isFromOnlineStore: Boolean!
   """
-  Whether the abandonment event comes from the Shop app sales channel.
+  Whether this is a checkout abandonment from a checkout created through the Shop app sales channel. Always `false` for browse and cart abandonments, and when the checkout can't be read.
   """
   isFromShopApp: Boolean!
   """
-  Whether the abandonment event comes from Shop Pay.
+  Whether this is a checkout abandonment where the customer used Shop Pay and gave a phone number to opt in. Always `false` for browse and cart abandonments, and when the checkout can't be read.
   """
   isFromShopPay: Boolean!
   """
-  Whether the customer didn't complete another most significant step since this abandonment.
+  Whether this abandonment is the furthest stage the customer reached without ordering afterward. Returns `false` when the customer placed an order after this abandonment was emitted. Otherwise, compares the customer's abandonments emitted later: returns `true` when there are none, when all of them are browse abandonments and this one isn't, or when this is a checkout abandonment and none of them is. A browse abandonment with later abandonments is never the most significant. Returns an error when the abandonment has no emission date.
   """
   isMostSignificantAbandonment: Boolean!
   """
-  The date for the latest browse abandonment.
+  The date of the customer's most recent browse abandonment in the shop, other than this one. Returns a placeholder date of January 1, 2006 when the customer has no other browse abandonment.
   """
   lastBrowseAbandonmentDate: DateTime!
   """
-  The date for the latest cart abandonment.
+  The date of the customer's most recent cart abandonment in the shop, other than this one. Returns a placeholder date of January 1, 2006 when the customer has no other cart abandonment.
   """
   lastCartAbandonmentDate: DateTime!
   """
-  The date for the latest checkout abandonment.
+  The date of the customer's most recent checkout abandonment in the shop, other than this one. Returns a placeholder date of January 1, 2006 when the customer has no other checkout abandonment.
   """
   lastCheckoutAbandonmentDate: DateTime!
   """
-  The most recent step type.
+  The last abandonment stage recorded for the customer's visit. Returns the same value as `abandonmentType` when no step was recorded.
   """
   mostRecentStep: AbandonmentAbandonmentType!
   """
-  The products added to the cart during the customer abandoned visit.
+  A list of products that the customer added to the cart, with the variant and quantity of each. For a checkout abandonment, the list holds the products in the checkout's line items, and it's empty when the checkout can't be read.
   """
   productsAddedToCart(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): CustomerVisitProductInfoConnection!
   """
-  The products viewed during the customer abandoned visit.
+  A list of products that the customer viewed during the visit that ended in this abandonment. Each product appears once, with the variant from its most recent view. By default, the products viewed the most times come first, and products with the same count are ordered from most recently viewed.
   """
   productsViewed(first: Int, after: String, last: Int, before: String, reverse: Boolean = false): CustomerVisitProductInfoConnection!
   """
-  The date and time when the visit started.
+  The date and time when the customer's visit that ended in this abandonment started. Returns `null` when no visit start time was recorded.
   """
   visitStartedAt: DateTime
 }
@@ -1440,15 +1438,15 @@ The set of valid sort keys for the AppInstallation query.
 """
 enum AppInstallationSortKeys {
   """
-  Sort by the `app_title` value.
+  Sort by the [`title`](https://shopify.dev/docs/api/admin-graphql/latest/objects/App#field-App.fields.title) field of the installed app, which is the app's name. Sorting ignores letter case.
   """
   APP_TITLE
   """
-  Sort by the `id` value.
+  Sort by the [`id`](https://shopify.dev/docs/api/admin-graphql/latest/objects/AppInstallation#field-AppInstallation.fields.id) field of the app installation.
   """
   ID
   """
-  Sort by the `installed_at` value.
+  Sort by the date and time when the app was installed on the shop. This is the default sort key.
   """
   INSTALLED_AT
 }
@@ -1843,7 +1841,7 @@ enum AppRevenueAttributionType {
 }
 
 """
-Represents an error that happens while revoking a granted scope.
+An error that `appRevokeAccessScopes` returns when it can't revoke the requested access scopes. The `code` field says why the mutation refused the request.
 """
 type AppRevokeAccessScopesAppRevokeScopeError implements DisplayableError {
   """
@@ -1865,31 +1863,31 @@ Possible error codes that can be returned by `AppRevokeAccessScopesAppRevokeScop
 """
 enum AppRevokeAccessScopesAppRevokeScopeErrorCode {
   """
-  No app found on the access token.
+  The request's access token doesn't belong to an app.
   """
   MISSING_SOURCE_APP
   """
-  The application cannot be found.
+  No app exists with the requested app ID.
   """
   APPLICATION_CANNOT_BE_FOUND
   """
-  The requested list of scopes to revoke includes invalid handles.
+  One or more of the listed scopes isn't a known access scope handle. Nothing was revoked.
   """
   UNKNOWN_SCOPES
   """
-  Required scopes cannot be revoked.
+  One or more of the listed scopes is in the app's declared required scopes, or is a read scope that a required write scope implies. Required scopes can't be revoked. Nothing was revoked.
   """
   CANNOT_REVOKE_REQUIRED_SCOPES
   """
-  Already granted implied scopes cannot be revoked.
+  One or more of the listed read scopes is granted only because the app holds the matching write scope, for example `read_products` when `write_products` is granted. Revoke the write scope instead. Nothing was revoked.
   """
   CANNOT_REVOKE_IMPLIED_SCOPES
   """
-  Cannot revoke optional scopes that haven't been declared.
+  The app's access scope configuration doesn't declare its required scopes, so the app can't revoke scopes. This happens when the app uses the legacy installation flow (`use_legacy_install_flow`) or doesn't declare a `scopes` field. Nothing was revoked.
   """
   CANNOT_REVOKE_UNDECLARED_SCOPES
   """
-  App is not installed on shop.
+  The app isn't installed on the shop. Nothing was revoked.
   """
   APP_NOT_INSTALLED
 }
@@ -1899,7 +1897,7 @@ Return type for `appRevokeAccessScopes` mutation.
 """
 type AppRevokeAccessScopesPayload {
   """
-  The list of scope handles that have been revoked.
+  A list of the access scopes that the mutation removed from the app's installation. Includes only the listed scopes that the app was granted. Returns `null` when the mutation returns `userErrors`.
   """
   revoked: [AccessScope!]
   """
@@ -10842,11 +10840,13 @@ Return type for `collectionUpdate` mutation.
 """
 type CollectionUpdatePayload {
   """
-  The updated collection.
+  The updated collection. When the update fails, this can be `null`, so check `userErrors` first.
   """
   collection: Collection
   """
-  The asynchronous job updating the products based on the new rule set.
+  The background job that updates which products the collection includes after an update through the
+  deprecated `input` argument changes the collection's conditions. Query the job to check whether it's done.
+  Returns `null` when no job was started. Always `null` when you pass the `collection` argument.
   """
   job: Job
   """
@@ -15425,27 +15425,27 @@ type CurrencySettingEdge {
 }
 
 """
-The input fields for a custom shipping package used to pack shipment.
+The input fields for the new values of a shop's saved shipping package, used by the [`shippingPackageUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageUpdate) mutation. No field is required: the update changes only the fields that you include. Include `dimensions` and `weight` together, because they're saved together.
 """
 input CustomShippingPackageInput {
   """
-  Weight of the empty shipping package.
+  The weight of the empty shipping package. The value must be at least 0 and less than 1,000,000 in the given unit. If you leave out `weight` and include `dimensions`, then the package's saved weight is cleared.
   """
   weight: WeightInput
   """
-  Outside dimensions of the empty shipping package.
+  The outside dimensions of the empty shipping package. Each dimension must be greater than 0 and less than 1,000,000 in the given unit. When you also set `type` to `ENVELOPE`, the height that you send is replaced with 0.75 inches, converted to the given unit.
   """
   dimensions: ObjectDimensionsInput
   """
-  The default package is the one used to calculate shipping costs on checkout.
+  Whether to make the package the shop's default package. Shopify uses the default package to calculate carrier shipping rates at checkout when no other package is selected for the items. `true` makes the package the default. `false` leaves the shop's current default package unchanged, and never unsets it.
   """
   default: Boolean = false
   """
-  Descriptive name for the package.
+  The name that the merchant sees for the package, such as `Small mailer box`. The name can have at most 255 characters. If you send a blank or `null` name, then it's ignored and the package keeps its current name. A shop can't have two custom packages with the same name, dimensions, and weight.
   """
   name: String
   """
-  Type of package.
+  The kind of package, such as a box or an envelope. You can't set it to `FLAT_RATE`, because carrier flat-rate packages can't be updated.
   """
   type: ShippingPackageType
 }
@@ -15679,7 +15679,7 @@ type CustomerAccountAppExtensionPage implements CustomerAccountPage & Navigable 
   """
   appExtensionUuid: String
   """
-  The date and time when the customer account page was created.
+  The date and time when the page was created, in ISO 8601 format.
   """
   createdAt: DateTime!
   """
@@ -15687,15 +15687,15 @@ type CustomerAccountAppExtensionPage implements CustomerAccountPage & Navigable 
   """
   defaultCursor: String!
   """
-  A unique, human-friendly string for the customer account page.
+  A human-friendly identifier for the page, unique among the shop's customer account pages that aren't deleted. Leading and trailing whitespace is removed, and app extension page handles are stored in lowercase. For a native page, the handle is the last segment of the page's URL in customer accounts, such as `orders`.
   """
   handle: String!
   """
-  The unique ID for the customer account page.
+  A globally-unique ID for the customer account page.
   """
   id: ID!
   """
-  The title of the customer account page.
+  The page's title. Every page has a title, and leading and trailing whitespace is removed when the page is saved.
   """
   title: String!
 }
@@ -15705,7 +15705,7 @@ A native page for the customer account navigation menu.
 """
 type CustomerAccountNativePage implements CustomerAccountPage & Navigable & Node {
   """
-  The date and time when the customer account page was created.
+  The date and time when the page was created, in ISO 8601 format.
   """
   createdAt: DateTime!
   """
@@ -15713,11 +15713,11 @@ type CustomerAccountNativePage implements CustomerAccountPage & Navigable & Node
   """
   defaultCursor: String!
   """
-  A unique, human-friendly string for the customer account page.
+  A human-friendly identifier for the page, unique among the shop's customer account pages that aren't deleted. Leading and trailing whitespace is removed, and app extension page handles are stored in lowercase. For a native page, the handle is the last segment of the page's URL in customer accounts, such as `orders`.
   """
   handle: String!
   """
-  The unique ID for the customer account page.
+  A globally-unique ID for the customer account page.
   """
   id: ID!
   """
@@ -15725,7 +15725,7 @@ type CustomerAccountNativePage implements CustomerAccountPage & Navigable & Node
   """
   pageType: CustomerAccountNativePagePageType!
   """
-  The title of the customer account page.
+  The page's title. Every page has a title, and leading and trailing whitespace is removed when the page is saved.
   """
   title: String!
 }
@@ -15753,11 +15753,11 @@ enum CustomerAccountNativePagePageType {
 }
 
 """
-A customer account page.
+A page in the shop's customer accounts that a [`MenuItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MenuItem) of type `CUSTOMER_ACCOUNT_PAGE` can link to through its `resourceId`. A page is either a [`CustomerAccountNativePage`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CustomerAccountNativePage), which Shopify provides (such as the orders, profile, or settings page), or a [`CustomerAccountAppExtensionPage`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CustomerAccountAppExtensionPage), which an app's full-page extension adds. Apps read these pages with the [`customerAccountPages`](https://shopify.dev/docs/api/admin-graphql/latest/queries/customerAccountPages) and [`customerAccountPage`](https://shopify.dev/docs/api/admin-graphql/latest/queries/customerAccountPage) queries, for example to build menu links.
 """
 interface CustomerAccountPage implements Navigable & Node {
   """
-  The date and time when the customer account page was created.
+  The date and time when the page was created, in ISO 8601 format.
   """
   createdAt: DateTime!
   """
@@ -15765,15 +15765,15 @@ interface CustomerAccountPage implements Navigable & Node {
   """
   defaultCursor: String!
   """
-  A unique, human-friendly string for the customer account page.
+  A human-friendly identifier for the page, unique among the shop's customer account pages that aren't deleted. Leading and trailing whitespace is removed, and app extension page handles are stored in lowercase. For a native page, the handle is the last segment of the page's URL in customer accounts, such as `orders`.
   """
   handle: String!
   """
-  The unique ID for the customer account page.
+  A globally-unique ID for the customer account page.
   """
   id: ID!
   """
-  The title of the customer account page.
+  The page's title. Every page has a title, and leading and trailing whitespace is removed when the page is saved.
   """
   title: String!
 }
@@ -18664,8 +18664,12 @@ enum DataSaleOptOutUserErrorCode {
 }
 
 """
-Represents an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)-encoded date string.
-For example, September 7, 2019 is represented as `"2019-07-16"`.
+Represents a calendar date as an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)-encoded string in `YYYY-MM-DD` format.
+For example, September 7, 2019 is represented as `"2019-09-07"`.
+
+An input value must use `YYYY-MM-DD` format, with a four-digit year and a two-digit month and day.
+From API version 2026-04, every returned value is a date only, with no time or time zone,
+and a date and time value is returned as its UTC date.
 
 """
 scalar Date
@@ -23907,15 +23911,31 @@ The type of discount that will be applied. Currently, only a percentage discount
 union DiscountEffect = DiscountAmount | DiscountPercentage
 
 """
-The input fields for how the discount will be applied. Currently, only percentage off is supported.
+The input fields for the discount that a Buy X Get Y (BXGY) discount applies to the items that the customer gets.
+Set it in the `effect` field of
+[`DiscountOnQuantityInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/DiscountOnQuantityInput)
+when you create or update a BXGY discount with
+[`discountCodeBxgyCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountCodeBxgyCreate),
+[`discountCodeBxgyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountCodeBxgyUpdate),
+[`discountAutomaticBxgyCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountAutomaticBxgyCreate),
+or [`discountAutomaticBxgyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountAutomaticBxgyUpdate).
+Specify either `percentage` for a percentage off or `amount` for a fixed amount off.
 """
 input DiscountEffectInput {
   """
-  The percentage value of the discount. Value must be between 0.00 - 1.00.
+  The percentage off each item that the customer gets, as a decimal fraction between 0.00 and 1.00.
+  For example, `0.5` is 50% off and `1.0` makes the items free.
+  Automatic discounts require a value of at least 0.01.
+  A value outside the allowed range returns the `VALUE_OUTSIDE_RANGE` user error.
+  The value is rounded to four decimal places.
+  When you specify both `percentage` and `amount`, `percentage` is used and `amount` is ignored.
   """
   percentage: Float
   """
-  The value of the discount.
+  The fixed amount off each item that the customer gets, in the shop's currency.
+  Specify a positive decimal, such as `9.00`.
+  Code discounts reject a negative value, and automatic discounts require a value greater than 0.
+  When `percentage` is also specified, `amount` is ignored.
   """
   amount: Decimal
 }
@@ -26004,23 +26024,23 @@ type DraftOrderMarketRegionCountryCodeNotSupportedWarning implements DraftOrderW
 }
 
 """
-The platform discounts applied to the draft order.
+A Shopify discount, either automatic or applied with a code, that applies to a [`DraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) or [`CalculatedDraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CalculatedDraftOrder). It differs from the custom discount that the merchant sets in [`appliedDiscount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder#field-DraftOrder.fields.appliedDiscount). Read it from the `platformDiscounts` field to show which discounts apply, their amounts, and how each one is allocated to line items through [`DraftOrderPlatformDiscountAllocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrderPlatformDiscountAllocation).
 """
 type DraftOrderPlatformDiscount {
   """
-  Price reduction allocations across the draft order's lines.
+  A list of [`DraftOrderPlatformDiscountAllocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrderPlatformDiscountAllocation) objects that show how the discount's amount is distributed across the draft order's line items.
   """
   allocations: [DraftOrderPlatformDiscountAllocation!]!
   """
-  Whether the discount is an automatic discount.
+  Whether the discount applies automatically, without a discount code.
   """
   automaticDiscount: Boolean!
   """
-  Whether the discount is a buy x get y discount.
+  Whether the discount is a Buy X Get Y discount, which discounts items when the buyer buys other qualifying items.
   """
   bxgyDiscount: Boolean!
   """
-  If a code-based discount, the code used to add the discount.
+  The discount code that applied the discount. Returns `null` for automatic discounts.
   """
   code: String
   """
@@ -26028,39 +26048,39 @@ type DraftOrderPlatformDiscount {
   """
   discountClass: DiscountClass! @deprecated(reason: "Use \u0060discountClasses\u0060 instead.")
   """
-  The discount classes.
+  A list of the [`DiscountClass`](https://shopify.dev/docs/api/admin-graphql/latest/enums/DiscountClass) values of the discount, such as `PRODUCT`, `ORDER`, or `SHIPPING`. When the discount was deleted and is no longer available, the list contains the classes that the discount applied as on this draft order, or is empty.
   """
   discountClasses: [DiscountClass!]!
   """
-  The discount node for the platform discount.
+  The [`DiscountNode`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountNode) for the discount that this platform discount comes from. Returns `null` when the caller can't read the discount with the `discountNode` query, or when the discount was deleted and is no longer available.
   """
   discountNode: DiscountNode
   """
-  The ID of the discount.
+  A globally-unique ID for the platform discount. Returns `null` when the discount isn't saved, such as on a calculated draft order from `draftOrderCalculate`.
   """
   id: ID
   """
-  Whether the discount is line, order or shipping level.
+  The level that the discount applies at: `line_level` for a product discount, `order_level` for an order discount, or `shipping_level` for a shipping discount.
   """
   presentationLevel: String!
   """
-  The short summary of the discount.
+  A shorter version of `summary` that describes the discount's value and what it applies to. Returns an empty string when the discount was deleted and is no longer available, or when an app sets its value.
   """
   shortSummary: String!
   """
-  The summary of the discount.
+  A merchant-facing summary of the discount, such as its value, what it applies to, and any prerequisites like a minimum purchase. Returns an empty string when the discount was deleted and is no longer available, or when an app sets its value.
   """
   summary: String!
   """
-  The name of the discount.
+  The title of the discount, as set by the discount that Shopify applied. Every platform discount has a title.
   """
   title: String!
   """
-  The discount total amount in shop currency.
+  The total amount that the discount reduces the draft order by, in the shop currency.
   """
   totalAmount: MoneyV2!
   """
-  The amount of money discounted, with values shown in both shop currency and presentment currency.
+  The total amount that the discount reduces the draft order by, in shop and presentment currencies.
   """
   totalAmountPriceSet: MoneyBag!
 }
@@ -30393,35 +30413,35 @@ enum FulfillmentOrderSplitUserErrorCode {
 }
 
 """
-The status of a fulfillment order.
+Where a [`FulfillmentOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder) is in its lifecycle, from waiting for work to closed, as returned by its [`status`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-status) field. Use it to find out whether work on a fulfillment order can start, has started, or has ended. It's separate from the fulfillment order's [`requestStatus`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-requeststatus), which tracks fulfillment and cancellation requests sent to a fulfillment service.
 """
 enum FulfillmentOrderStatus {
   """
-  The fulfillment order is ready for fulfillment.
+  The fulfillment order is ready for fulfillment and no work on it has started. A new fulfillment order starts as `OPEN` unless it's on hold or scheduled. A fulfillment order also becomes `OPEN` when its last hold is released, or when [`fulfillmentOrderOpen`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderOpen) opens a scheduled fulfillment order. Creating a fulfillment for some of its line items, or a fulfillment service accepting its fulfillment request, changes the status to `IN_PROGRESS`.
   """
   OPEN
   """
-  The fulfillment order is being processed.
+  Work on the fulfillment order has started, but some line items aren't fulfilled yet. This happens when a fulfillment service accepts the fulfillment request, when a fulfillment is created for some of its line items, or when items are picked or packed. From API version 2026-04, an app can also report progress with [`fulfillmentOrderReportProgress`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderReportProgress). When all of its line items are fulfilled, the status changes to `CLOSED`.
   """
   IN_PROGRESS
   """
-  The fulfillment order has been cancelled by the merchant.
+  The fulfillment service accepted a cancellation request for the fulfillment order, with [`fulfillmentOrderAcceptCancellationRequest`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderAcceptCancellationRequest). The merchant can still fulfill the remaining line items, or move them, hold them, or request fulfillment again. Moving, holding, or requesting fulfillment again creates a replacement fulfillment order and closes this one. A fulfillment order that's canceled in another way, such as with [`fulfillmentOrderCancel`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderCancel), by canceling the order, by removing its line items with a refund or an order edit, or by merging it into another fulfillment order, ends as `CLOSED` instead.
   """
   CANCELLED
   """
-  The fulfillment order cannot be completed as requested.
+  Work on the fulfillment order started but stopped before all of its line items were fulfilled. This happens when the fulfillment service that accepted the fulfillment request can't ship the remaining line items and calls [`fulfillmentOrderClose`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderClose), or when Shopify can't issue a gift card in the fulfillment order. Only an `IN_PROGRESS` fulfillment order becomes `INCOMPLETE`. The merchant can still fulfill the remaining line items, or move them, hold them, or request fulfillment again. Moving, holding, or requesting fulfillment again creates a replacement fulfillment order and closes this one.
   """
   INCOMPLETE
   """
-  The fulfillment order has been completed and closed.
+  No work remains on the fulfillment order. This happens when all of its line items are fulfilled, or when the fulfillment order is canceled, replaced by another fulfillment order, or emptied because its line items were removed by a refund or an order edit. `CLOSED` is final: the status doesn't change again.
   """
   CLOSED
   """
-  The fulfillment order is deferred and will be ready for fulfillment after the date and time specified in `fulfill_at`.
+  The fulfillment order isn't ready for fulfillment until the date and time in its [`fulfillAt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-fulfillat) field. [`fulfillmentOrderOpen`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderOpen) changes the status to `OPEN` before then, and [`fulfillmentOrderReschedule`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderReschedule) changes the date.
   """
   SCHEDULED
   """
-  The fulfillment order is on hold. The fulfillment process can't be initiated until the hold on the fulfillment order is released.
+  The fulfillment order has one or more holds, listed in its [`fulfillmentHolds`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-fulfillmentholds) field, and work on it can't start or continue until they're released, for example with [`fulfillmentOrderReleaseHold`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderReleaseHold). Apps add holds with [`fulfillmentOrderHold`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderHold). When the last hold is released, the status changes to `SCHEDULED` if `fulfillAt` is in the future, to `IN_PROGRESS` if work had already started, and to `OPEN` otherwise.
   """
   ON_HOLD
 }
@@ -39527,22 +39547,19 @@ type MarketCreatePayload {
 }
 
 """
-A market's currency settings.
+A [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market)'s currency configuration: the base currency that the market's buyers pay in, whether buyers see prices in their own local currency, and whether converted prices are rounded. Returned by the `currencySettings` field on `Market`. Set these values with the `currencySettings` input ([`MarketCurrencySettingsUpdateInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/MarketCurrencySettingsUpdateInput)) of the [`marketCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketCreate) and [`marketUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketUpdate) mutations. Apps read it to find out which currency a market's buyers see prices in and pay in.
 """
 type MarketCurrencySettings {
   """
-  The currency which this market's customers must use if local currencies are disabled.
+  The currency that buyers in this market see prices in and pay in when `localCurrencies` is `false`. Returned as a [`CurrencySetting`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CurrencySetting), which includes the currency's code and name, whether the currency is enabled, and the manual exchange rate, if one is set.
   """
   baseCurrency: CurrencySetting!
   """
-  Whether or not local currencies are enabled. If enabled, then prices will
-  be converted to give each customer the best experience based on their
-  region. If disabled, then all customers in this market will see prices
-  in the market's base currency.
+  Whether buyers in this market see prices in their local currency. When `true`, prices are converted into the currency of the buyer's country if the shop has that currency enabled. When `false`, all buyers in the market see prices in the market's base currency (`baseCurrency`). This field is `false` when the shop can't sell in multiple currencies, even if local currencies are turned on for the market. To sell in multiple currencies, the shop's own currency must be one that buyers can pay in, and the shop's payment gateway must support multiple currencies.
   """
   localCurrencies: Boolean!
   """
-  Whether or not rounding is enabled on multi-currency prices.
+  Whether prices that are converted from the shop's currency into another currency are rounded. When `true`, each converted price is rounded by the rounding rule for its currency, which by default rounds the price up to a fixed ending. When `false`, converted prices aren't rounded. Gift card prices are never rounded.
   """
   roundingEnabled: Boolean!
 }
@@ -46193,29 +46210,29 @@ input MetaobjectFieldDefinitionUpdateInput {
 }
 
 """
-The input fields for a metaobject field value.
+The input fields for the value of one field of a metaobject, as a key and a value. Mutations that create or update metaobjects, such as [`metaobjectCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectCreate), [`metaobjectUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpdate), and [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert), take a list of these in their `fields` input field.
 """
 input MetaobjectFieldInput {
   """
-  The key of the field.
+  The key of the field, for example `title`. The key must match the key of a field definition on the metaobject's [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition).
   """
   key: String!
   """
-  The value of the field.
+  The value of the field, as a string in the format of the field definition's [type](https://shopify.dev/docs/apps/build/metafields/list-of-data-types). A list or JSON type takes a JSON string, for example `["gid://shopify/Product/1"]` for a list of product references, and a reference type takes the global ID of the referenced resource. An empty string leaves the field without a value, and on an update it clears the field's stored value.
   """
   value: String!
 }
 
 """
-The input fields for retrieving a metaobject by handle.
+The input fields that identify a metaobject by its type and handle. The [`metaobjectByHandle`](https://shopify.dev/docs/api/admin-graphql/latest/queries/metaobjectByHandle) query uses them to find a metaobject. The [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert) mutation uses them to find the metaobject to update, or to set the type and handle of the metaobject that it creates.
 """
 input MetaobjectHandleInput {
   """
-  The type of the metaobject. Must match an existing metaobject definition type.
+  The type of the metaobject, which is the `type` of its [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition). For an [app-owned](https://shopify.dev/docs/apps/build/metaobjects#app-owned-metaobjects) type, use the `$app:` prefix, for example `$app:author`.
   """
   type: String!
   """
-  The handle of the metaobject to create or update.
+  The handle of the metaobject, which is unique among the metaobjects of its type, for example `spring-sale`. `metaobjectByHandle` returns the metaobject with this handle. `metaobjectUpsert` updates the metaobject with this handle, or creates a metaobject with this handle when none exists and the mutation's input doesn't set a new handle.
   """
   handle: String!
 }
@@ -46299,19 +46316,19 @@ type MetaobjectUpdatePayload {
 }
 
 """
-The input fields for upserting a metaobject.
+The input fields for the `metaobject` argument of [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert), which set the handle, field values, and capabilities of the metaobject that the mutation creates or updates. When the mutation creates a metaobject, include a value in `fields` for each required field of the definition, other than fields whose value the definition computes. When the mutation updates a metaobject, include only what you want to change.
 """
 input MetaobjectUpsertInput {
   """
-  The handle of the metaobject.
+  A new handle for the metaobject. When the mutation updates a metaobject, the metaobject's handle changes to this value. When the mutation creates a metaobject, the metaobject gets this handle instead of the handle in the mutation's `handle` argument. When `null` or omitted, an updated metaobject keeps its handle and a created metaobject gets the handle in the `handle` argument.
   """
   handle: String
   """
-  Values for fields. These are mapped by key to fields of the metaobject definition.
+  A list of values for the metaobject's fields, each matched by its `key` to a field definition of the metaobject's definition. When the mutation updates a metaobject, only the fields in the list change, and a field with an empty `value` is cleared.
   """
   fields: [MetaobjectFieldInput!]
   """
-  Capabilities for the metaobject.
+  The [capability](https://shopify.dev/docs/apps/build/metaobjects/use-metaobject-capabilities) data to set on the metaobject, such as its publishing status or its online store template suffix. Each capability that you set must be enabled on the metaobject's definition. When the mutation updates a metaobject, capabilities that you leave out don't change.
   """
   capabilities: MetaobjectCapabilityDataInput
 }
@@ -46321,7 +46338,7 @@ Return type for `metaobjectUpsert` mutation.
 """
 type MetaobjectUpsertPayload {
   """
-  The created or updated metaobject.
+  The metaobject that the mutation created or updated. Returns `null` when the mutation returns user errors.
   """
   metaobject: Metaobject
   """
@@ -46982,17 +46999,23 @@ type Mutation {
   """
   appPurchaseOneTimeCreate(name: String!, price: MoneyInput!, returnUrl: URL!, test: Boolean = false): AppPurchaseOneTimeCreatePayload
   """
-  Revokes previously granted access scopes from an app installation, allowing merchants to reduce an app's permissions without completely uninstalling it. This provides granular control over what data and functionality apps can access.
+  Revokes access scopes that the calling app was granted on the shop, without uninstalling the app. An app calls
+  this mutation on its own installation to give up optional access scopes that it no longer needs, for example
+  after a merchant turns off a feature that used them. The app must be installed on the shop.
   
-  For example, if a merchant no longer wants an app to access customer information but still wants to use its inventory features, they can revoke the customer-related scopes while keeping inventory permissions active.
+  Scopes in the app's declared required scopes, and the read scopes that its required write scopes imply, can't
+  be revoked. A read scope that the app holds only because it was granted the matching write scope can't be
+  revoked on its own. Listed scopes that the app wasn't granted are ignored. When the app revokes a write scope
+  whose matching read scope is declared as required, the app keeps the read scope.
   
-  Use the `appRevokeAccessScopes` mutation to:
-  - Remove specific permissions from installed apps
-  - Maintain app functionality while minimizing data exposure
+  The mutation returns the access scopes that it removed. To get a revoked optional scope back, the app
+  [requests it again](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes#request-new-access-scopes-dynamically).
+  To remove the app from the shop entirely, use
+  [`appUninstall`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/appUninstall). From
+  2027-01, to give up a write scope but keep its read access, use
+  [`appDowngradeAccessScopes`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/appDowngradeAccessScopes).
   
-  The mutation returns details about which scopes were successfully revoked and any errors that prevented certain permissions from being removed.
-  
-  Learn more about [managing app permissions](https://shopify.dev/docs/apps/build/authentication-authorization/app-installation/manage-access-scopes#revoke-granted-scopes-dynamically).
+  Learn more about [revoking granted scopes](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes#revoke-granted-scopes-dynamically).
   """
   appRevokeAccessScopes(scopes: [String!]!): AppRevokeAccessScopesPayload
   """
@@ -47377,27 +47400,43 @@ type Mutation {
   """
   collectionUnpublish(input: CollectionUnpublishInput!): CollectionUnpublishPayload @deprecated(reason: "Use \u0060publishableUnpublish\u0060 instead.")
   """
-  Updates a [collection](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection),
-  modifying its properties, products, or publication settings. Collections help organize
-  [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product) together
-  in the [online store](https://shopify.dev/docs/apps/build/online-store) and
-  other [sales channels](https://shopify.dev/docs/apps/build/sales-channels).
+  Updates an existing [collection](https://shopify.dev/docs/api/admin-graphql/latest/objects/Collection).
+  Collections group [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
+  so that customers can browse them in the [online store](https://shopify.dev/docs/apps/build/online-store)
+  and other [sales channels](https://shopify.dev/docs/apps/build/sales-channels).
   
-  Use the `collectionUpdate` mutation to programmatically modify collections in scenarios such as:
+  Use the `collectionUpdate` mutation to change a collection's details, such as its title, description, handle,
+  image, SEO title and description, sort order, theme template, and
+  [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields),
+  and to change which products the collection includes. The mutation changes only the fields that you pass,
+  except that passing `seo` sets both the SEO title and the SEO description, and clears the one that you leave
+  out.
   
-  - Updating collection details, like title, description, or image
-  - Modifying SEO metadata for better search visibility
-  - Changing which products are included in a collection by updating its rules, sources, or conditions
-  - Updating custom data using [metafields](https://shopify.dev/docs/apps/build/custom-data/metafields)
+  You identify the collection to update by its ID. From API version 2026-07, pass the ID and the changes in the
+  `collection` argument, a
+  [`CollectionUpdateInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CollectionUpdateInput).
+  It changes which products the collection includes by creating, updating, and deleting the collection's sources.
+  In earlier versions, pass them in the `input` argument, a
+  [`CollectionInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CollectionInput),
+  which changes the products of a collection with conditions through its `ruleSet`. From 2026-07, `input` is
+  deprecated. When you update a collection through `input`, you can't pass its `products` or `publications`
+  fields.
   
-  Collections can include products manually and can also include products automatically based on rules, sources,
-  or conditions. When product membership is updated through rules, sources, or conditions, the operation might
-  be processed asynchronously. In these cases, the mutation returns a [`job`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Job) object
-  that you can use to track the progress of the update.
+  The mutation returns the updated collection. When an update through the deprecated `input` argument changes
+  the collection's conditions, it can also return a
+  [`Job`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Job) that updates the
+  collection's products in the background. When you pass the `collection` argument, the `job` field is always
+  `null`.
   
-  To publish or unpublish collections to specific sales channels, use the dedicated
-  [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish) and
-  [`publishableUnpublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishableUnpublish) mutations.
+  Use these mutations for related tasks:
+  
+  - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish)
+  and [`publishableUnpublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishableUnpublish):
+  Publish the collection to sales channels, or unpublish it from them.
+  - [`collectionReorderProducts`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionReorderProducts):
+  Change the order of the products in a collection whose sort order is `MANUAL`.
+  - [`collectionDelete`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionDelete):
+  Delete the collection.
   
   Learn more about [using metafields with collection conditions](https://shopify.dev/docs/apps/build/custom-data/metafields/use-metafield-capabilities).
   """
@@ -49227,9 +49266,9 @@ type Mutation {
   """
   metaobjectUpdate(id: ID!, metaobject: MetaobjectUpdateInput!): MetaobjectUpdatePayload
   """
-  Creates or updates a [`Metaobject`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Metaobject) based on its handle. If a metaobject with the specified handle exists, the mutation updates it with the provided field values. If no matching metaobject exists, the mutation creates a new one.
+  Creates or updates a [`Metaobject`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Metaobject) that's identified by its type and handle. If a metaobject of that type has the handle, then the mutation updates it. Otherwise, the mutation creates a metaobject with that type and handle. Use this mutation to sync entries from another system without first checking whether each one exists. To create a metaobject with a generated handle, use [`metaobjectCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectCreate). To update a metaobject by its ID, use [`metaobjectUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpdate).
   
-  The handle serves as a unique identifier within a metaobject type. Field values map to the [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition)'s field keys and overwrite existing values during updates.
+  The type must be the type of a [`MetaobjectDefinition`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MetaobjectDefinition) on the shop, or of a [standard metaobject definition](https://shopify.dev/docs/apps/build/metaobjects/list-of-standard-definitions) that the mutation enables when it creates the metaobject. Field values are matched to the keys of the definition's fields. When the mutation updates a metaobject, the `fields` of the `metaobject` argument change only the fields that they include. From API version 2026-07, you can pass `values` instead of `metaobject` to replace all the metaobject's field values. The mutation returns the created or updated metaobject.
   """
   metaobjectUpsert(handle: MetaobjectHandleInput!, metaobject: MetaobjectUpsertInput!): MetaobjectUpsertPayload
   """
@@ -49530,7 +49569,21 @@ type Mutation {
   """
   orderOpen(input: OrderOpenInput!): OrderOpenPayload
   """
-  Creates a risk assessment for a specific order using the provided risk level and facts. Shopify sends an `orders/risk_assessment_changed` webhook when the assessment is created.
+  Creates a risk assessment for an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)
+  on behalf of the app that makes the request. Fraud prevention and risk analysis apps use this mutation to
+  share a risk level for an order, and the facts behind it, with the merchant.
+  
+  The order must belong to the shop, and it can't be deleted or fully fulfilled. An assessment can include up to
+  20 facts. Each new assessment replaces the app's previous assessment for the same order. If the
+  risk level and facts match the app's current assessment for the order, then the mutation returns that assessment
+  and doesn't create a new one.
+  
+  The mutation returns the app's
+  [`OrderRiskAssessment`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskAssessment).
+  The assessment appears alongside Shopify's assessment and other apps' assessments in the order's
+  [`risk`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderRiskSummary) field, and
+  Shopify updates the order's risk recommendation from those assessments. Shopify sends an
+  `orders/risk_assessment_changed` webhook when it creates a new assessment.
   """
   orderRiskAssessmentCreate(orderRiskAssessmentInput: OrderRiskAssessmentCreateInput!): OrderRiskAssessmentCreatePayload
   """
@@ -50603,7 +50656,13 @@ type Mutation {
   """
   shippingPackageMakeDefault(id: ID!): ShippingPackageMakeDefaultPayload
   """
-  Updates a shipping package.
+  Updates one of the shop's saved shipping packages. A shipping package is a box, envelope, soft pack, or carrier flat-rate package that the merchant saved with its outside dimensions and empty weight, for use when calculating shipping rates and buying shipping labels.
+  
+  The mutation changes the package's name, type, dimensions, or weight, and can make the package the shop's default package. It changes only the fields that you include in `shippingPackage`: `name` and `type` keep their current values when you leave them out. The dimensions and weight are saved together, so when you include either one, include both. If you send `dimensions` without `weight`, then the package's saved weight is cleared, and if you send `weight` without `dimensions`, then the update fails.
+  
+  Setting `default` to `false` doesn't unset the shop's current default package. You can't update a carrier flat-rate package, or change a package's type to `FLAT_RATE`.
+  
+  To make a package the default without changing it, including a carrier flat-rate package, use [`shippingPackageMakeDefault`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageMakeDefault). To remove a package, use [`shippingPackageDelete`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageDelete).
   """
   shippingPackageUpdate(id: ID!, shippingPackage: CustomShippingPackageInput!): ShippingPackageUpdatePayload
   """
@@ -52630,23 +52689,29 @@ type OrderAdjustmentEdge {
 }
 
 """
-Discrepancy reasons for order adjustments.
+The reason a merchant gives for a refund discrepancy, passed as `discrepancyReason` to
+[`refundCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate).
+A refund discrepancy is the difference between the calculated refund amount and the refund's actual
+transaction amounts. Shopify records that difference as an order adjustment and stores this reason on it,
+which you can read from
+[`OrderAdjustment.reason`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderAdjustment#field-OrderAdjustment.fields.reason).
+The reason isn't used when the refund fully refunds the order.
 """
 enum OrderAdjustmentInputDiscrepancyReason {
   """
-  The discrepancy reason is restocking.
+  The difference is due to restocking. This value only records the reason and doesn't restock inventory. `OrderAdjustment.reason` returns it as `RESTOCK`.
   """
   RESTOCK
   """
-  The discrepancy reason is damage.
+  The difference is due to damaged items. `OrderAdjustment.reason` returns it as `DAMAGE`.
   """
   DAMAGE
   """
-  The discrepancy reason is customer.
+  The difference is due to a reason related to the customer. `OrderAdjustment.reason` returns it as `CUSTOMER`.
   """
   CUSTOMER
   """
-  The discrepancy reason is not one of the predefined reasons.
+  The difference is due to a reason that none of the other values covers. This is the default when `discrepancyReason` is omitted or `null`. `OrderAdjustment.reason` returns it as `REFUND_DISCREPANCY`.
   """
   OTHER
 }
@@ -54891,19 +54956,19 @@ type OrderRiskAssessment {
 }
 
 """
-The input fields for creating an order risk assessment.
+The input fields for creating an order risk assessment with the [`orderRiskAssessmentCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderRiskAssessmentCreate) mutation. Every field is required: the order to assess, the risk level that the app assigns to it, and the facts that support that risk level.
 """
 input OrderRiskAssessmentCreateInput {
   """
-  The ID of the order to assess.
+  The ID of the order to assess. The order must belong to the shop, and it can't be deleted or fully fulfilled.
   """
   orderId: ID!
   """
-  The risk level assigned to the order.
+  The risk level that the app assigns to the order, such as `HIGH`, `MEDIUM`, or `LOW`. The created assessment returns this value in its `riskLevel` field.
   """
   riskLevel: RiskAssessmentResult!
   """
-  Facts to include with the risk assessment. Up to 20 facts can be provided.
+  A list of facts that explain the risk level, such as signals that the app found in the order. Up to 20 facts can be provided. Pass an empty list to create an assessment without facts.
   """
   facts: [OrderRiskAssessmentFactInput!]!
 }
@@ -54963,15 +55028,15 @@ enum OrderRiskAssessmentCreateUserErrorCode {
 }
 
 """
-The input fields for a risk assessment fact.
+The input fields for one fact in an order risk assessment that's created with the [`orderRiskAssessmentCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderRiskAssessmentCreate) mutation. A fact describes a signal that the app found and whether it raises or lowers the order's risk.
 """
 input OrderRiskAssessmentFactInput {
   """
-  Indicates whether the fact contributes negatively, neutrally, or positively to risk.
+  Whether the fact increases the order's risk (`NEGATIVE`), lowers it (`POSITIVE`), or doesn't affect it (`NEUTRAL`).
   """
   sentiment: RiskFactSentiment!
   """
-  Descriptions longer than 256 characters are truncated.
+  A short explanation of the fact, such as `The billing and shipping addresses are in different countries.` Can't be blank. Descriptions longer than 256 characters are truncated to that length, ending with `...`.
   """
   description: String!
 }
@@ -55295,32 +55360,19 @@ type OrderStagedChangeRemoveShippingLine {
 }
 
 """
-The `OrderTransaction` object represents a payment transaction that's associated with an order. An order
-transaction is a specific action or event that happens within the context of an order, such as a customer paying
-for a purchase or receiving a refund, or other payment-related activity.
-
-Use the `OrderTransaction` object to capture the complete lifecycle of a payment, from initial
-authorization to final settlement, including refunds and currency exchanges. Common use cases for using the
-`OrderTransaction` object include:
-
-- Processing new payments for orders
-- Managing payment authorizations and captures
-- Processing refunds for returned items
-- Tracking payment status and errors
-- Managing multi-currency transactions
-- Handling payment gateway integrations
-
-Each `OrderTransaction` object has a [`kind`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionKind)
-that defines the type of transaction and a [`status`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus)
-that indicates the current state of the transaction. The object stores detailed information about payment
-methods, gateway processing, and settlement details.
-
-Learn more about [payment processing](https://help.shopify.com/manual/payments)
-and [payment gateway integrations](https://www.shopify.com/ca/payment-gateways).
+A payment action on an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order),
+such as an authorization, capture, sale, refund, or void. Its
+[`kind`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionKind) says which action
+it records and its [`status`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus)
+says whether it succeeded. A capture, void, or refund points to the transaction it acts on through
+`parentTransaction`. Apps read order transactions to reconcile payments and to check what's left to capture or refund.
+Mutations such as [`orderCapture`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderCapture),
+[`transactionVoid`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/transactionVoid), and
+[`refundCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate) create them.
 """
 type OrderTransaction implements Node {
   """
-  The masked account number associated with the payment method.
+  The masked identifier of the payment method used for the order transaction, such as a masked card number (`•••• •••• •••• 4242`) or a masked gift card code. The value is an empty string when no identifier is recorded.
   """
   accountNumber: String
   """
@@ -55328,11 +55380,11 @@ type OrderTransaction implements Node {
   """
   amount: Money! @deprecated(reason: "Use \u0060amountSet\u0060 instead.")
   """
-  The rounding adjustment applied on the cash amount in shop and presentment currencies.
+  The cash rounding adjustment applied to the order transaction's amount, in shop and presentment currencies. Returns `null` when no rounding adjustment was applied.
   """
   amountRoundingSet: MoneyBag
   """
-  The amount and currency of the transaction in shop and presentment currencies.
+  The amount of money that the order transaction authorized, captured, or refunded, in shop and presentment currencies.
   """
   amountSet: MoneyBag!
   """
@@ -55344,35 +55396,35 @@ type OrderTransaction implements Node {
   """
   authorizationCode: String @deprecated(reason: "Use \u0060paymentId\u0060 instead.")
   """
-  The time when the authorization expires. This field is available only to stores on a Shopify Plus plan.
+  The date and time when the authorization expires, in ISO 8601 format. After this time, the authorization can't be captured. Returns `null` when the order transaction isn't a successful authorization, or when the payment gateway didn't report an expiry time.
   """
   authorizationExpiresAt: DateTime
   """
-  Date and time when the transaction was created.
+  The date and time when the order transaction was created, in ISO 8601 format.
   """
   createdAt: DateTime!
   """
-  An adjustment on the transaction showing the amount lost or gained  due to fluctuations in the currency exchange rate.
+  The amount gained or lost on a capture or refund because the exchange rate between the shop currency and the presentment currency changed since the parent transaction. A capture has an adjustment only when it captures the full authorized amount. Returns `null` for other kinds of order transactions, when the shop and presentment currencies are the same, or when the amount didn't change.
   """
   currencyExchangeAdjustment: CurrencyExchangeAdjustment
   """
-  The Shopify Point of Sale device used to process the transaction.
+  The Shopify POS device that processed the order transaction. Returns `null` when the order transaction wasn't processed on a Shopify POS device.
   """
   device: PointOfSaleDevice
   """
-  A standardized error code, independent of the payment provider.
+  The standardized reason that the order transaction failed, independent of the payment gateway. Returns `null` when the payment gateway didn't report an error code.
   """
   errorCode: OrderTransactionErrorCode
   """
-  The transaction fees charged on the order transaction. Only present for Shopify Payments transactions.
+  A list of the fees that Shopify Payments charged on the order transaction. The list is empty when the order transaction wasn't processed by Shopify Payments.
   """
   fees: [TransactionFee!]!
   """
-  The human-readable payment gateway name used to process the transaction.
+  The display name of the payment gateway that processed the order transaction, such as `Shopify Payments`. When the payment gateway is a generic credit card gateway, the value is the card company instead, such as `Visa`. When no payment gateway is recorded, the value is `No gateway - no payment received`.
   """
   formattedGateway: String
   """
-  The payment gateway used to process the transaction.
+  The handle of the payment gateway that processed the order transaction, such as `shopify_payments`, `manual`, or `gift_card`. For a name to show to merchants, use `formattedGateway`. Returns `null` when no payment gateway is recorded on the order transaction.
   """
   gateway: String
   """
@@ -55380,19 +55432,19 @@ type OrderTransaction implements Node {
   """
   id: ID!
   """
-  The kind of transaction.
+  The payment action that the order transaction records, such as `AUTHORIZATION`, `CAPTURE`, `SALE`, `REFUND`, or `VOID`.
   """
   kind: OrderTransactionKind!
   """
-  The physical location where the transaction was processed.
+  The location where the order transaction was processed, such as the retail store of a Shopify POS sale. Returns `null` when no location is recorded on the order transaction.
   """
   location: Location
   """
-  Whether the transaction is processed by manual payment gateway.
+  Whether the order transaction was processed by a manual payment gateway, such as cash on delivery or a bank deposit, where the merchant collects the money outside Shopify.
   """
   manualPaymentGateway: Boolean!
   """
-  Whether the transaction can be manually captured.
+  Whether the payment that the order transaction belongs to can be resolved manually, such as by marking it as paid, instead of through the payment gateway. This is `true` when the payment has a pending sale, an authorization that's about to expire, or a failed capture, and the payment isn't voided or fully captured.
   """
   manuallyCapturable: Boolean!
   """
@@ -55401,32 +55453,32 @@ type OrderTransaction implements Node {
   """
   maximumRefundable: Money @deprecated(reason: "Use \u0060maximumRefundableV2\u0060 instead.")
   """
-  Specifies the available amount with currency to refund on the gateway.
-  This value is only available for transactions of type `SuggestedRefund`.
+  The maximum amount, with currency, that the payment gateway can refund for a suggested refund.
+  Only order transactions whose `kind` is `SUGGESTED_REFUND` have this value. For every other order transaction, the value is `null`.
   """
   maximumRefundableV2: MoneyV2
   """
-  Whether the transaction can be captured multiple times.
+  Whether the authorization that the order transaction belongs to can be captured in several partial captures instead of one. The value depends on the payment gateway and the payment method.
   """
   multiCapturable: Boolean!
   """
-  The associated order.
+  The order that the order transaction pays for or refunds.
   """
   order: Order
   """
-  The associated parent transaction, for example the authorization of a capture.
+  The order transaction that this order transaction acts on, such as the authorization that a capture or void settles, or the sale or capture that a refund returns. Returns `null` for an order transaction that starts a payment, such as an authorization or a sale.
   """
   parentTransaction: OrderTransaction
   """
-  The payment details for the transaction.
+  The details of the payment method used for the order transaction, such as a card, a local payment method, a PayPal wallet, or Shop Pay Installments. Returns `null` when no payment details are recorded on the order transaction.
   """
   paymentDetails: PaymentDetails
   """
-  The payment icon to display for the transaction.
+  The icon of the payment method used for the order transaction, such as a card company's logo, for display in an app. Returns `null` when no icon is available for the payment method.
   """
   paymentIcon(maxWidth: Int @deprecated(reason: "Use \u0060Image.url(transform: { maxWidth:})\u0060 instead."), maxHeight: Int @deprecated(reason: "Use \u0060Image.url(transform: { maxHeight:})\u0060 instead."), crop: CropRegion @deprecated(reason: "Use \u0060Image.url(transform: { crop:})\u0060 instead."), scale: Int = 1 @deprecated(reason: "Use \u0060Image.url(transform: { scale:})\u0060 instead.")): Image
   """
-  The payment ID associated with the transaction.
+  The payment reference ID of the order transaction, such as `c12345678.1` or `#1001.1`. The format depends on how the payment was processed.
   """
   paymentId: String
   """
@@ -55434,34 +55486,35 @@ type OrderTransaction implements Node {
   """
   paymentMethod: PaymentMethods @deprecated(reason: "Use \u0060paymentIcon\u0060 instead.")
   """
-  Date and time when the transaction was processed.
+  The date and time when the order transaction was processed, in ISO 8601 format. Returns `null` when no processing time is recorded.
   """
   processedAt: DateTime
   """
-  The transaction receipt that the payment gateway attaches to the transaction.
-  > **Note:** This field is **gateway-specific** and **not a stable contract**.
-  > Its structure and contents can vary by payment gateway and may change without notice.
-  > Apps **shouldn't parse or rely on this field for business logic**; prefer typed fields on `OrderTransaction` and related objects.
+  The receipt, as JSON, that the payment gateway attached to the order transaction.
+  > Note: This field is specific to each payment gateway and isn't a stable contract.
+  > Its structure and contents vary by payment gateway and can change without notice.
+  > Apps shouldn't parse or rely on this field for business logic.
+  > Use the typed fields on `OrderTransaction` and related objects instead.
   """
   receiptJson: JSON
   """
-  The settlement currency.
+  The currency that Shopify Payments settles the order transaction in, which is the default payout currency of the shop's Shopify Payments account. Returns `null` when the order transaction wasn't processed by Shopify Payments.
   """
   settlementCurrency: CurrencyCode
   """
-  The rate used when converting the transaction amount to settlement currency.
+  The exchange rate used to convert the order transaction's amount from its presentment currency to the currency in `settlementCurrency`. The value is `1` when the two currencies are the same. Returns `null` when `settlementCurrency` is `null`.
   """
   settlementCurrencyRate: Decimal
   """
-  Contains all Shopify Payments information related to an order transaction. This field is available only to stores on a Shopify Plus plan.
+  The Shopify Payments details of the order transaction, such as its extended authorization and refund details. Returns `null` when the order transaction wasn't processed by Shopify Payments.
   """
   shopifyPaymentsSet: ShopifyPaymentsTransactionSet
   """
-  The status of this transaction.
+  The processing state of the order transaction, such as `SUCCESS`, `PENDING`, or `FAILURE`. When no state is recorded yet, the value is `AWAITING_RESPONSE`.
   """
   status: OrderTransactionStatus!
   """
-  Whether the transaction is a test transaction.
+  Whether the order transaction was processed in test mode, so no real money moved.
   """
   test: Boolean!
   """
@@ -55486,7 +55539,7 @@ type OrderTransaction implements Node {
   """
   totalUnsettledV2: MoneyV2 @deprecated(reason: "Use \u0060totalUnsettledSet\u0060 instead.")
   """
-  Staff member who was logged into the Shopify POS device when the transaction was processed.
+  The staff member who was logged in to the Shopify POS device when the order transaction was processed. Returns `null` when no staff member is recorded on the order transaction.
   """
   user: StaffMember
 }
@@ -57149,7 +57202,7 @@ Learn how to [support different pricing models](https://shopify.dev/docs/apps/bu
 """
 type PriceList implements Node {
   """
-  The catalog that the price list is associated with.
+  The [catalog](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/Catalog) that uses the price list. The catalog's contexts, such as markets, company locations, or apps, determine which buyers see the price list's prices. Returns `null` when no catalog uses the price list.
   """
   catalog: Catalog
   """
@@ -57157,11 +57210,11 @@ type PriceList implements Node {
   """
   createdAt: DateTime!
   """
-  The currency for fixed prices associated with this price list.
+  The [currency](https://shopify.dev/docs/api/admin-graphql/latest/enums/CurrencyCode) of the fixed prices on the price list, such as `EUR`.
   """
   currency: CurrencyCode!
   """
-  The number of fixed prices on the price list.
+  The number of fixed prices on the price list, one for each product variant that has a fixed price. Product variants whose prices are calculated from the price list's adjustment aren't counted.
   """
   fixedPricesCount: Int!
   """
@@ -57169,19 +57222,21 @@ type PriceList implements Node {
   """
   id: ID!
   """
-  The unique name of the price list, used as a human-readable identifier.
+  The name of the price list, used as a human-readable identifier. When you create or rename a price list, the name must be unique among the shop's price lists, matched case-sensitively, and can have at most 255 characters.
   """
   name: String!
   """
-  Relative adjustments to other prices.
+  The [adjustment](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceListParent) that calculates relative prices on the price list: a percentage increase or decrease in `adjustment`, and how compare-at prices are set in `settings`. Relative prices apply to product variants that don't have a fixed price on the price list.
   """
   parent: PriceListParent
   """
-  A list of prices associated with the price list.
+  A list of [`PriceListPrice`](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceListPrice) objects, one for each of the shop's product variants. A fixed price is set on the price list for a product variant. A relative price is calculated from the product variant's price using the price list's [`parent`](https://shopify.dev/docs/api/admin-graphql/latest/objects/PriceListParent) adjustment.
+  
+  Use `originType` to return only fixed or only relative prices, and `query` to filter by product or product variant ID. Results are sorted by product variant ID by default.
   """
   prices(originType: PriceListPriceOriginType, first: Int, after: String, last: Int, before: String, reverse: Boolean = false, query: String): PriceListPriceConnection!
   """
-  A list of quantity rules associated with the price list, ordered by product variants.
+  A list of [`QuantityRule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/QuantityRule) objects for the price list's product variants. A quantity rule sets the minimum, maximum, and increment quantities that a buyer can purchase of a product variant. Results are sorted by ID by default.
   """
   quantityRules(originType: QuantityRuleOriginType, first: Int, after: String, last: Int, before: String, reverse: Boolean = false): QuantityRuleConnection!
 }
@@ -66320,7 +66375,7 @@ type QueryRoot {
   """
   Returns a paginated list of [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market) objects configured for the shop. Markets match buyers based on defined conditions to deliver customized shopping experiences.
   
-  Filter markets by [`MarketType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketType) and [`MarketStatus`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketStatus), search by name, and control sort order. Retrieve market configurations including [`MarketCurrencySettings`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketCurrencySettings), [`MarketWebPresence`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketWebPresence) objects, and [`MarketConditions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketConditions).
+  Filter markets by [`MarketType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketType) and [`MarketStatus`](https://shopify.dev/docs/api/admin-graphql/latest/enums/MarketStatus), search by name, and control sort order. Results are sorted by `NAME` in ascending order by default. Use the `sortKey` and `reverse` arguments to change the order. The list is paginated with cursors through the `first`, `last`, `after`, and `before` arguments. Retrieve market configurations including [`MarketCurrencySettings`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketCurrencySettings), [`MarketWebPresence`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketWebPresence) objects, and [`MarketConditions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MarketConditions).
   
   Learn more about [Shopify Markets](https://shopify.dev/docs/apps/build/markets).
   """
@@ -66926,9 +66981,11 @@ type QueryRoot {
   """
   shopifyqlQuery(query: String!): ShopifyqlQueryResponse
   """
-  Retrieves a [staff member](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember) by ID. If no ID is provided, the query returns the staff member that's making the request. A staff member is a user who can access the Shopify admin to manage store operations.
+  Returns a [staff member](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember) of the shop by ID. A staff member is a user who can access the Shopify admin to manage store operations. If you omit the `id` argument, then the query returns the staff member who's making the request, like the [`currentStaffMember`](https://shopify.dev/docs/api/admin-graphql/latest/queries/currentStaffMember) query.
   
-  Provides staff member details such as email, name, and shop owner status. When querying the current user (with or without an ID), additional [private data](https://shopify.dev/docs/api/admin-graphql/latest/queries/staffMember#returns-StaffMember.fields.privateData) becomes available.
+  The query returns `null` when the `id` doesn't match a staff member of the shop. It also returns `null` when you omit the `id` and no staff member is making the request, such as a request made with an app's offline access token.
+  
+  The staff member's [`privateData`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StaffMember#field-StaffMember.fields.privateData) field is available only when the returned staff member is the user who's making the request.
   """
   staffMember(id: ID): StaffMember
   """
@@ -70589,27 +70646,27 @@ type SearchFilterOptions {
 }
 
 """
-Represents an individual result returned from a search.
+A single resource that matches a search of the Shopify admin, such as a product, order, customer, or article. The `search` connection on the [`Shop`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop) object returns search results, and its `types` argument limits them to the resource types in [`SearchResultType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/SearchResultType). Apps use a search result to show a match's title, description, and image, link to the resource in the Shopify admin, or query the resource through the `reference` field.
 """
 type SearchResult {
   """
-  Returns the search result description text.
+  Secondary text about the resource. Its content depends on the resource type: for example, a product's vendor, or an order's number, customer, and date. The value is `null` when the resource type has no secondary text or the resource has no value for it.
   """
   description: String
   """
-  Returns the Image resource presented to accompany a search result.
+  An image that represents the resource, such as a product's image. The value is `null` when the resource type has no image, such as an order, or when the resource has no image.
   """
   image: Image
   """
-  Returns the resource represented by the search result.
+  The resource that the search result represents. Use an inline fragment on the resource's type, such as `... on Product`, to query its fields.
   """
   reference: Node!
   """
-  Returns the resource title.
+  The display title of the resource. Its text depends on the resource type: for example, a product's title, or a label with an order's number.
   """
   title: String!
   """
-  Returns the absolute URL to the resource in the search result.
+  The absolute URL of the resource's page. For most resource types, such as products and orders, it's the resource's page in the Shopify admin.
   """
   url: URL!
 }
@@ -73937,47 +73994,65 @@ type ShopPayInstallmentsPaymentDetails implements BasePaymentDetails {
 }
 
 """
-Represents a Shop Pay payment request.
+A snapshot of the cart that an app sent to Shop Pay with the Storefront API's
+[`shopPayPaymentRequestSessionSubmit`](https://shopify.dev/docs/api/storefront/latest/mutations/shopPayPaymentRequestSessionSubmit)
+mutation: its line items, discounts, shipping, totals, and currency, plus the buyer's shipping address. It's
+stored on the [`ShopPayPaymentRequestReceipt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestReceipt) and returned by its `paymentRequest` field, which
+the [`shopPayPaymentRequestReceipt`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopPayPaymentRequestReceipt) and [`shopPayPaymentRequestReceipts`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopPayPaymentRequestReceipts) queries read.
+Shop Pay charges only `total`. The other amounts and the line items are display data from the merchant's cart.
 """
 type ShopPayPaymentRequest {
   """
-  The discounts for the payment request order.
+  A list of the order-level [discounts](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestDiscount) that the app sent with the request, each with a label and an
+  amount. Discounts on individual line items are on `lineItems`, and discounts on shipping are on
+  `totalShippingPrice`. An empty list means the request has no order-level discounts.
   """
   discounts: [ShopPayPaymentRequestDiscount!]
   """
-  The line items for the payment request.
+  A list of the [line items](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestLineItem) in the merchant's cart, as the app sent them. They're display data for
+  the buyer: Shop Pay doesn't match them to the shop's product variants. The list is empty when the request
+  has no line items.
   """
   lineItems: [ShopPayPaymentRequestLineItem!]!
   """
-  The presentment currency for the payment request.
+  The currency that the buyer pays in. `total` is always in this currency.
   """
   presentmentCurrency: CurrencyCode!
   """
-  The delivery method type for the payment request.
+  How the buyer receives the order: `SHIPPING` or `PICKUP`. See
+  [`ShopPayPaymentRequestDeliveryMethodType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/ShopPayPaymentRequestDeliveryMethodType). Defaults to `SHIPPING` when the app didn't set a
+  delivery method type.
   """
   selectedDeliveryMethodType: ShopPayPaymentRequestDeliveryMethodType!
   """
-  The shipping address for the payment request.
+  The [shipping address](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestContactField) that the buyer chose in Shop Pay. Shop Pay reads it from the buyer's payment
+  method when the payment request is submitted, not from the app's request. Returns `null` when the buyer's
+  payment method has no shipping address.
   """
   shippingAddress: ShopPayPaymentRequestContactField
   """
-  The shipping lines for the payment request.
+  A list of the [shipping lines](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestShippingLine) that the app sent with the request, each with a label, a code, and an
+  amount. The list is empty when the request has no shipping lines.
   """
   shippingLines: [ShopPayPaymentRequestShippingLine!]!
   """
-  The subtotal amount for the payment request.
+  The subtotal that the app sent with the request. It's display data from the merchant's cart: Shop Pay
+  doesn't recalculate it from `lineItems` and doesn't charge it.
   """
   subtotal: MoneyV2!
   """
-  The total amount for the payment request.
+  The amount that Shop Pay charges the buyer. It's always in `presentmentCurrency`. It's the only amount on
+  the payment request that Shop Pay charges: `subtotal`, `totalShippingPrice`, `totalTax`, `discounts`, and
+  `lineItems` are display data from the merchant's cart.
   """
   total: MoneyV2!
   """
-  The total shipping price for the payment request.
+  The [shipping total](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestTotalShippingPrice) that the app sent with the request, with its original and final amounts and its
+  shipping discounts. Returns `null` when the request has no shipping total.
   """
   totalShippingPrice: ShopPayPaymentRequestTotalShippingPrice
   """
-  The total tax for the payment request.
+  The total tax that the app sent with the request. Returns `null` when the request has no total tax.
   """
   totalTax: MoneyV2
 }
@@ -74385,7 +74460,7 @@ type ShopPayPaymentRequestTotalShippingPrice {
 }
 
 """
-The shop's billing plan and subscription details. Indicates the plan tier (such as Basic, Advanced, or Plus), whether the shop has a Shopify Plus subscription, and if it's a dev store for testing.
+The Shopify plan that a shop is on, returned by the [`Shop.plan`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-Shop.fields.plan) field. Includes the plan's public name and whether the shop is a Shopify Plus store or a development store. Apps read this object to adapt to the merchant's plan, such as turning on features that only some plans support, or to recognize development stores that are used for building and testing instead of selling.
 """
 type ShopPlan {
   """
@@ -74393,15 +74468,15 @@ type ShopPlan {
   """
   displayName: String! @deprecated(reason: "Use \u0060publicDisplayName\u0060 instead.")
   """
-  Whether the shop is a partner development shop for testing purposes.
+  Whether the shop is a development store, which is used to build and test apps and themes instead of selling to customers. Returns `true` for development stores that partners create, including Plus partner sandbox stores, and for app development stores.
   """
   partnerDevelopment: Boolean!
   """
-  The public display name of the shop's billing plan. Possible values are: Advanced, Agentic, Agentic Enterprise, Basic, Development, Grow, Inactive, Lite, Other, Paused, Plus, Plus Trial, Retail, Shop Component, Shop Component Plus, Staff Business, Starter, and Trial.
+  The name of the shop's Shopify plan as merchants see it, such as `Basic`, `Grow`, `Advanced`, or `Plus`. Use this field to tell plans apart, including plans that [`shopifyPlus`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPlan#field-ShopPlan.fields.shopifyPlus) doesn't report as Shopify Plus, such as `Plus Trial` and `Shop Component Plus`. The value comes from the plan of the shop's active subscription. When the shop has no active subscription, it comes from the shop's stored plan, which can give values such as `Paused` or `Inactive`. A plan without its own public name returns `Other`. Possible values are: Advanced, Agentic, Agentic Enterprise, Basic, Development, Grow, Inactive, Lite, Other, Paused, Plus, Plus Trial, Retail, Shop Component, Shop Component Plus, Staff Business, Starter, and Trial.
   """
   publicDisplayName: String!
   """
-  Whether the shop has a Shopify Plus subscription.
+  Whether the shop is on the Shopify Plus plan. Also `true` for Plus partner sandbox stores, which partners use to build and test for Shopify Plus merchants. Returns `false` during a Plus trial and on some other plans that [`publicDisplayName`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPlan#field-ShopPlan.fields.publicDisplayName) reports as `Plus` or `Shop Component Plus`. To tell plans apart, use `publicDisplayName`.
   """
   shopifyPlus: Boolean!
 }
@@ -74469,39 +74544,39 @@ input ShopPolicyInput {
 }
 
 """
-Available shop policy types.
+The type of a shop's legal policy, such as its refund policy or privacy policy. [`ShopPolicy`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPolicy) returns it in `type` to identify which policy a record is, and [`shopPolicyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopPolicyUpdate) takes it in `ShopPolicyInput.type` to choose which policy to write. A shop has at most one active policy of each type, so updating a type that already has a policy changes that policy.
 """
 enum ShopPolicyType {
   """
-  The refund policy.
+  The shop's refund policy, which tells customers whether and how they can return items and get refunds.
   """
   REFUND_POLICY
   """
-  The shipping policy.
+  The shop's shipping policy, which tells customers how and where the shop ships orders.
   """
   SHIPPING_POLICY
   """
-  The privacy policy.
+  The shop's privacy policy, which tells customers what personal information the shop collects and how it uses and shares that information.
   """
   PRIVACY_POLICY
   """
-  The terms of service.
+  The shop's terms of service, which tell customers the terms they agree to when they use the online store and buy from it.
   """
   TERMS_OF_SERVICE
   """
-  The terms of sale.
+  The shop's terms of sale, which tell customers the conditions that apply when they buy from the shop.
   """
   TERMS_OF_SALE
   """
-  The legal notice.
+  The shop's legal notice, which tells customers which business operates the store, such as its legal business name and how to contact it.
   """
   LEGAL_NOTICE
   """
-  The cancellation policy.
+  The shop's cancellation policy for subscription purchases, titled Cancellation policy in the Shopify admin, which tells customers how they can cancel a subscription. When the shop sells subscriptions, `shopPolicyUpdate` returns a user error for a blank body. When it doesn't, a blank body removes the policy.
   """
   SUBSCRIPTION_POLICY
   """
-  The contact information.
+  The shop's contact information, which tells customers how to reach the business, such as its name, address, email, and phone number.
   """
   CONTACT_INFORMATION
 }
@@ -74823,31 +74898,31 @@ type ShopifyPaymentsAddressBasic {
 }
 
 """
-The adjustment order object.
+An order that a Shopify Payments balance adjustment is attributed to, with the gross, fee, and net amounts of the attributed order transaction. Apps read it from the `adjustmentsOrders` field of a [`ShopifyPaymentsBalanceTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction) to find the [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) behind an adjustment. Currently, only Shop Cash adjustments return adjustment orders.
 """
 type ShopifyPaymentsAdjustmentOrder {
   """
-  The amount of the adjustment order.
+  The gross amount of the order transaction that the adjustment is attributed to, before fees. `fees` and `net` use the same currency.
   """
   amount: MoneyV2!
   """
-  The fee of the adjustment order.
+  The fees deducted from the order transaction's amount, including tax on those fees. The value is zero when no fees apply. Uses the same currency as `amount`.
   """
   fees: MoneyV2!
   """
-  The link to the adjustment order.
+  The URL of the order's page in the Shopify admin.
   """
   link: URL!
   """
-  The name of the adjustment order.
+  The name of the order, such as `#1001`.
   """
   name: String!
   """
-  The net of the adjustment order.
+  The amount of the order transaction after `fees` are deducted. When no fees apply, `net` equals `amount`. Uses the same currency as `amount`.
   """
   net: MoneyV2!
   """
-  The ID of the order transaction.
+  The numeric ID of the [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that the adjustment is attributed to.
   """
   orderTransactionId: BigInt!
 }
@@ -75018,27 +75093,27 @@ enum ShopifyPaymentsBalanceTransactionPayoutStatus {
 }
 
 """
-A bank account that can receive payouts.
+A bank account that a merchant set up to receive [`ShopifyPaymentsPayout`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsPayout) transfers from their [`ShopifyPaymentsAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount). Apps reach it through the account's `bankAccounts` connection or by ID. An account can have bank accounts in several currencies. Only redacted account details are exposed.
 """
 type ShopifyPaymentsBankAccount implements Node {
   """
-  The last digits of the account number (the rest is redacted).
+  The final digits of the bank account number. The rest of the number is redacted, and the number of digits returned can vary between bank accounts.
   """
   accountNumberLastDigits: String!
   """
-  The name of the bank.
+  The name of the bank where the account is held. Returns `null` when the bank name isn't known.
   """
   bankName: String
   """
-  The country of the bank.
+  The country where the bank account is held.
   """
   country: CountryCode!
   """
-  The date that the bank account was created.
+  The date and time when the bank account was created.
   """
   createdAt: DateTime!
   """
-  The currency of the bank account.
+  The currency that payouts to this bank account are made in.
   """
   currency: CurrencyCode!
   """
@@ -75050,7 +75125,7 @@ type ShopifyPaymentsBankAccount implements Node {
   """
   payouts(transactionType: ShopifyPaymentsPayoutTransactionType, first: Int, after: String, last: Int, before: String, reverse: Boolean = false, sortKey: PayoutSortKeys = ISSUED_AT, query: String, savedSearchId: ID): ShopifyPaymentsPayoutConnection!
   """
-  The status of the bank account.
+  The verification state of the bank account, as a [`ShopifyPaymentsBankAccountStatus`](https://shopify.dev/docs/api/admin-graphql/latest/enums/ShopifyPaymentsBankAccountStatus) value. The status changes as the bank account is validated and when a payout to it fails.
   """
   status: ShopifyPaymentsBankAccountStatus!
 }
@@ -75917,26 +75992,19 @@ enum ShopifyPaymentsPayoutInterval {
 }
 
 """
-The payment schedule for a payments account.
+How often Shopify Payments pays out a merchant's balance, and on which day. Returned by the [`payoutSchedule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount#field-ShopifyPaymentsAccount.fields.payoutSchedule) field of [`ShopifyPaymentsAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount). The `interval` decides which anchor applies: `weeklyAnchor` for weekly payouts and `monthlyAnchor` for monthly payouts. Apps read the schedule to show merchants when funds arrive.
 """
 type ShopifyPaymentsPayoutSchedule {
   """
-  The interval at which payouts are sent to the connected bank account.
+  How often payouts are sent, as a [`ShopifyPaymentsPayoutInterval`](https://shopify.dev/docs/api/admin-graphql/latest/enums/ShopifyPaymentsPayoutInterval) value. `DAILY` pays out each business day. `WEEKLY` pays out on the day in `weeklyAnchor`. `MONTHLY` pays out on the day in `monthlyAnchor`. `MANUAL` means payouts aren't sent automatically.
   """
   interval: ShopifyPaymentsPayoutInterval!
   """
-  The day of the month funds will be paid out.
-  
-  The value can be any day of the month from the 1st to the 31st.
-  If the payment interval is set to monthly, this value will be used.
-  Payouts scheduled between 29-31st of the month are sent on the last day of shorter months.
+  The day of the month that payouts are sent when `interval` is `MONTHLY`, from `1` to `31`. When the value is `29`, `30`, or `31` and a month has fewer days, the payout is sent on the last day of that month. For other intervals, this field isn't used and can be `null`.
   """
   monthlyAnchor: Int
   """
-  The day of the week funds will be paid out.
-  
-  The value can be any weekday from Monday to Friday.
-  If the payment interval is set to weekly, this value will be used.
+  The day of the week that payouts are sent when `interval` is `WEEKLY`. The value is a weekday from `MONDAY` to `FRIDAY`. For other intervals, this field isn't used and can be `null`.
   """
   weeklyAnchor: DayOfTheWeek
 }
@@ -76158,7 +76226,7 @@ type ShopifyPaymentsTransactionSet {
 }
 
 """
-The possible types of transactions.
+The type of a Shopify Payments balance transaction, returned by the `type` field of [`ShopifyPaymentsBalanceTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction). The type tells an app what kind of money movement changed the balance, such as charges, refunds, disputes, reserves, payouts, fees, lending remittances, Shop Cash, Shopify Collective payments, and Managed Markets duties, taxes, and shipping costs. In API versions where a newer transaction type isn't available yet, that type is returned as `ADJUSTMENT`.
 """
 enum ShopifyPaymentsTransactionType {
   """
@@ -77713,19 +77781,19 @@ type StoreCreditAccountCreditTransaction implements Node & StoreCreditAccountTra
   """
   account: StoreCreditAccount!
   """
-  The amount of the transaction.
+  The amount that the transaction changed the account's balance by, in the account's currency. Credit and debit revert transactions have a positive amount. Debit and expiration transactions have a negative amount.
   """
   amount: MoneyV2!
   """
-  The balance of the account after the transaction.
+  The account's balance immediately after the transaction was applied, in the account's currency.
   """
   balanceAfterTransaction: MoneyV2!
   """
-  The date and time when the transaction was created.
+  The date and time when the transaction was created. For an expiration transaction, this is when the credit expired.
   """
   createdAt: DateTime!
   """
-  The event that caused the store credit account transaction.
+  The [`StoreCreditSystemEvent`](https://shopify.dev/docs/api/admin-graphql/latest/enums/StoreCreditSystemEvent) that caused the transaction. For example, credits and debits made with the [`storeCreditAccountCredit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountCredit) and [`storeCreditAccountDebit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountDebit) mutations have the `ADJUSTMENT` event, and store credit used to pay for a one-time order has the `ORDER_PAYMENT` event.
   """
   event: StoreCreditSystemEvent!
   """
@@ -77738,7 +77806,7 @@ type StoreCreditAccountCreditTransaction implements Node & StoreCreditAccountTra
   """
   id: ID!
   """
-  The origin of the store credit account transaction.
+  The [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that caused the transaction, such as the order payment that spent the store credit or the refund that returned it. Returns `null` when no order transaction caused the transaction, such as for credits and debits made with the `storeCreditAccountCredit` and `storeCreditAccountDebit` mutations. When an order transaction is linked but the app doesn't have access to the `OrderTransaction` object, the field returns an access-denied error.
   """
   origin: StoreCreditAccountTransactionOrigin
   """
@@ -77838,15 +77906,15 @@ type StoreCreditAccountDebitRevertTransaction implements Node & StoreCreditAccou
   """
   account: StoreCreditAccount!
   """
-  The amount of the transaction.
+  The amount that the transaction changed the account's balance by, in the account's currency. Credit and debit revert transactions have a positive amount. Debit and expiration transactions have a negative amount.
   """
   amount: MoneyV2!
   """
-  The balance of the account after the transaction.
+  The account's balance immediately after the transaction was applied, in the account's currency.
   """
   balanceAfterTransaction: MoneyV2!
   """
-  The date and time when the transaction was created.
+  The date and time when the transaction was created. For an expiration transaction, this is when the credit expired.
   """
   createdAt: DateTime!
   """
@@ -77854,7 +77922,7 @@ type StoreCreditAccountDebitRevertTransaction implements Node & StoreCreditAccou
   """
   debitTransaction: StoreCreditAccountDebitTransaction!
   """
-  The event that caused the store credit account transaction.
+  The [`StoreCreditSystemEvent`](https://shopify.dev/docs/api/admin-graphql/latest/enums/StoreCreditSystemEvent) that caused the transaction. For example, credits and debits made with the [`storeCreditAccountCredit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountCredit) and [`storeCreditAccountDebit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountDebit) mutations have the `ADJUSTMENT` event, and store credit used to pay for a one-time order has the `ORDER_PAYMENT` event.
   """
   event: StoreCreditSystemEvent!
   """
@@ -77862,7 +77930,7 @@ type StoreCreditAccountDebitRevertTransaction implements Node & StoreCreditAccou
   """
   id: ID!
   """
-  The origin of the store credit account transaction.
+  The [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that caused the transaction, such as the order payment that spent the store credit or the refund that returned it. Returns `null` when no order transaction caused the transaction, such as for credits and debits made with the `storeCreditAccountCredit` and `storeCreditAccountDebit` mutations. When an order transaction is linked but the app doesn't have access to the `OrderTransaction` object, the field returns an access-denied error.
   """
   origin: StoreCreditAccountTransactionOrigin
 }
@@ -77876,19 +77944,19 @@ type StoreCreditAccountDebitTransaction implements Node & StoreCreditAccountTran
   """
   account: StoreCreditAccount!
   """
-  The amount of the transaction.
+  The amount that the transaction changed the account's balance by, in the account's currency. Credit and debit revert transactions have a positive amount. Debit and expiration transactions have a negative amount.
   """
   amount: MoneyV2!
   """
-  The balance of the account after the transaction.
+  The account's balance immediately after the transaction was applied, in the account's currency.
   """
   balanceAfterTransaction: MoneyV2!
   """
-  The date and time when the transaction was created.
+  The date and time when the transaction was created. For an expiration transaction, this is when the credit expired.
   """
   createdAt: DateTime!
   """
-  The event that caused the store credit account transaction.
+  The [`StoreCreditSystemEvent`](https://shopify.dev/docs/api/admin-graphql/latest/enums/StoreCreditSystemEvent) that caused the transaction. For example, credits and debits made with the [`storeCreditAccountCredit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountCredit) and [`storeCreditAccountDebit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountDebit) mutations have the `ADJUSTMENT` event, and store credit used to pay for a one-time order has the `ORDER_PAYMENT` event.
   """
   event: StoreCreditSystemEvent!
   """
@@ -77896,7 +77964,7 @@ type StoreCreditAccountDebitTransaction implements Node & StoreCreditAccountTran
   """
   id: ID!
   """
-  The origin of the store credit account transaction.
+  The [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that caused the transaction, such as the order payment that spent the store credit or the refund that returned it. Returns `null` when no order transaction caused the transaction, such as for credits and debits made with the `storeCreditAccountCredit` and `storeCreditAccountDebit` mutations. When an order transaction is linked but the app doesn't have access to the `OrderTransaction` object, the field returns an access-denied error.
   """
   origin: StoreCreditAccountTransactionOrigin
 }
@@ -77967,15 +78035,15 @@ type StoreCreditAccountExpirationTransaction implements StoreCreditAccountTransa
   """
   account: StoreCreditAccount!
   """
-  The amount of the transaction.
+  The amount that the transaction changed the account's balance by, in the account's currency. Credit and debit revert transactions have a positive amount. Debit and expiration transactions have a negative amount.
   """
   amount: MoneyV2!
   """
-  The balance of the account after the transaction.
+  The account's balance immediately after the transaction was applied, in the account's currency.
   """
   balanceAfterTransaction: MoneyV2!
   """
-  The date and time when the transaction was created.
+  The date and time when the transaction was created. For an expiration transaction, this is when the credit expired.
   """
   createdAt: DateTime!
   """
@@ -77983,17 +78051,17 @@ type StoreCreditAccountExpirationTransaction implements StoreCreditAccountTransa
   """
   creditTransaction: StoreCreditAccountCreditTransaction!
   """
-  The event that caused the store credit account transaction.
+  The [`StoreCreditSystemEvent`](https://shopify.dev/docs/api/admin-graphql/latest/enums/StoreCreditSystemEvent) that caused the transaction. For example, credits and debits made with the [`storeCreditAccountCredit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountCredit) and [`storeCreditAccountDebit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountDebit) mutations have the `ADJUSTMENT` event, and store credit used to pay for a one-time order has the `ORDER_PAYMENT` event.
   """
   event: StoreCreditSystemEvent!
   """
-  The origin of the store credit account transaction.
+  The [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that caused the transaction, such as the order payment that spent the store credit or the refund that returned it. Returns `null` when no order transaction caused the transaction, such as for credits and debits made with the `storeCreditAccountCredit` and `storeCreditAccountDebit` mutations. When an order transaction is linked but the app doesn't have access to the `OrderTransaction` object, the field returns an access-denied error.
   """
   origin: StoreCreditAccountTransactionOrigin
 }
 
 """
-Interface for a store credit account transaction.
+An entry in a [`StoreCreditAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccount)'s history that changes the account's balance. A [`StoreCreditAccountCreditTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountCreditTransaction) adds store credit, and a [`StoreCreditAccountDebitTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountDebitTransaction) spends it. A [`StoreCreditAccountDebitRevertTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountDebitRevertTransaction) returns spent credit, for example when a store credit payment is refunded or voided. A [`StoreCreditAccountExpirationTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountExpirationTransaction) removes a credit's unspent amount when it expires. The account's [`transactions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccount#connection-transactions) connection returns these entries.
 """
 interface StoreCreditAccountTransaction {
   """
@@ -78001,23 +78069,23 @@ interface StoreCreditAccountTransaction {
   """
   account: StoreCreditAccount!
   """
-  The amount of the transaction.
+  The amount that the transaction changed the account's balance by, in the account's currency. Credit and debit revert transactions have a positive amount. Debit and expiration transactions have a negative amount.
   """
   amount: MoneyV2!
   """
-  The balance of the account after the transaction.
+  The account's balance immediately after the transaction was applied, in the account's currency.
   """
   balanceAfterTransaction: MoneyV2!
   """
-  The date and time when the transaction was created.
+  The date and time when the transaction was created. For an expiration transaction, this is when the credit expired.
   """
   createdAt: DateTime!
   """
-  The event that caused the store credit account transaction.
+  The [`StoreCreditSystemEvent`](https://shopify.dev/docs/api/admin-graphql/latest/enums/StoreCreditSystemEvent) that caused the transaction. For example, credits and debits made with the [`storeCreditAccountCredit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountCredit) and [`storeCreditAccountDebit`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/storeCreditAccountDebit) mutations have the `ADJUSTMENT` event, and store credit used to pay for a one-time order has the `ORDER_PAYMENT` event.
   """
   event: StoreCreditSystemEvent!
   """
-  The origin of the store credit account transaction.
+  The [`OrderTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction) that caused the transaction, such as the order payment that spent the store credit or the refund that returned it. Returns `null` when no order transaction caused the transaction, such as for credits and debits made with the `storeCreditAccountCredit` and `storeCreditAccountDebit` mutations. When an order transaction is linked but the app doesn't have access to the `OrderTransaction` object, the field returns an access-denied error.
   """
   origin: StoreCreditAccountTransactionOrigin
 }

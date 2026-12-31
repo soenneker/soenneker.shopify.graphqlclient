@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The shop's billing plan and subscription details. Indicates the plan tier (such as Basic, Advanced, or Plus), whether the shop has a Shopify Plus subscription, and if it's a dev store for testing.
+/// The Shopify plan that a shop is on, returned by the [`Shop.plan`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-Shop.fields.plan) field. Includes the plan's public name and whether the shop is a Shopify Plus store or a development store. Apps read this object to adapt to the merchant's plan, such as turning on features that only some plans support, or to recognize development stores that are used for building and testing instead of selling.
 /// </summary>
 public sealed partial class ShopPlan
 {
@@ -16,19 +16,19 @@ public sealed partial class ShopPlan
     public string DisplayName { get; init; } = null!;
 
     /// <summary>
-    /// Whether the shop is a partner development shop for testing purposes.
+    /// Whether the shop is a development store, which is used to build and test apps and themes instead of selling to customers. Returns `true` for development stores that partners create, including Plus partner sandbox stores, and for app development stores.
     /// </summary>
     [JsonPropertyName("partnerDevelopment")]
     public bool PartnerDevelopment { get; init; }
 
     /// <summary>
-    /// The public display name of the shop's billing plan. Possible values are: Advanced, Agentic, Agentic Enterprise, Basic, Development, Grow, Inactive, Lite, Other, Paused, Plus, Plus Trial, Retail, Shop Component, Shop Component Plus, Staff Business, Starter, and Trial.
+    /// The name of the shop's Shopify plan as merchants see it, such as `Basic`, `Grow`, `Advanced`, or `Plus`. Use this field to tell plans apart, including plans that [`shopifyPlus`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPlan#field-ShopPlan.fields.shopifyPlus) doesn't report as Shopify Plus, such as `Plus Trial` and `Shop Component Plus`. The value comes from the plan of the shop's active subscription. When the shop has no active subscription, it comes from the shop's stored plan, which can give values such as `Paused` or `Inactive`. A plan without its own public name returns `Other`. Possible values are: Advanced, Agentic, Agentic Enterprise, Basic, Development, Grow, Inactive, Lite, Other, Paused, Plus, Plus Trial, Retail, Shop Component, Shop Component Plus, Staff Business, Starter, and Trial.
     /// </summary>
     [JsonPropertyName("publicDisplayName")]
     public string PublicDisplayName { get; init; } = null!;
 
     /// <summary>
-    /// Whether the shop has a Shopify Plus subscription.
+    /// Whether the shop is on the Shopify Plus plan. Also `true` for Plus partner sandbox stores, which partners use to build and test for Shopify Plus merchants. Returns `false` during a Plus trial and on some other plans that [`publicDisplayName`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPlan#field-ShopPlan.fields.publicDisplayName) reports as `Plus` or `Shop Component Plus`. To tell plans apart, use `publicDisplayName`.
     /// </summary>
     [JsonPropertyName("shopifyPlus")]
     public bool ShopifyPlus { get; init; }

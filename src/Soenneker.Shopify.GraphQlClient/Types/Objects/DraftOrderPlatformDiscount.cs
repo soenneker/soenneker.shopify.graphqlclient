@@ -6,30 +6,30 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The platform discounts applied to the draft order.
+/// A Shopify discount, either automatic or applied with a code, that applies to a [`DraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) or [`CalculatedDraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CalculatedDraftOrder). It differs from the custom discount that the merchant sets in [`appliedDiscount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder#field-DraftOrder.fields.appliedDiscount). Read it from the `platformDiscounts` field to show which discounts apply, their amounts, and how each one is allocated to line items through [`DraftOrderPlatformDiscountAllocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrderPlatformDiscountAllocation).
 /// </summary>
 public sealed partial class DraftOrderPlatformDiscount
 {
     /// <summary>
-    /// Price reduction allocations across the draft order's lines.
+    /// A list of [`DraftOrderPlatformDiscountAllocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrderPlatformDiscountAllocation) objects that show how the discount's amount is distributed across the draft order's line items.
     /// </summary>
     [JsonPropertyName("allocations")]
     public List<DraftOrderPlatformDiscountAllocation> Allocations { get; init; } = [];
 
     /// <summary>
-    /// Whether the discount is an automatic discount.
+    /// Whether the discount applies automatically, without a discount code.
     /// </summary>
     [JsonPropertyName("automaticDiscount")]
     public bool AutomaticDiscount { get; init; }
 
     /// <summary>
-    /// Whether the discount is a buy x get y discount.
+    /// Whether the discount is a Buy X Get Y discount, which discounts items when the buyer buys other qualifying items.
     /// </summary>
     [JsonPropertyName("bxgyDiscount")]
     public bool BxgyDiscount { get; init; }
 
     /// <summary>
-    /// If a code-based discount, the code used to add the discount.
+    /// The discount code that applied the discount. Returns `null` for automatic discounts.
     /// </summary>
     [JsonPropertyName("code")]
     public string? Code { get; init; }
@@ -41,55 +41,55 @@ public sealed partial class DraftOrderPlatformDiscount
     public DiscountClass DiscountClass { get; init; }
 
     /// <summary>
-    /// The discount classes.
+    /// A list of the [`DiscountClass`](https://shopify.dev/docs/api/admin-graphql/latest/enums/DiscountClass) values of the discount, such as `PRODUCT`, `ORDER`, or `SHIPPING`. When the discount was deleted and is no longer available, the list contains the classes that the discount applied as on this draft order, or is empty.
     /// </summary>
     [JsonPropertyName("discountClasses")]
     public List<DiscountClass> DiscountClasses { get; init; } = [];
 
     /// <summary>
-    /// The discount node for the platform discount.
+    /// The [`DiscountNode`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DiscountNode) for the discount that this platform discount comes from. Returns `null` when the caller can't read the discount with the `discountNode` query, or when the discount was deleted and is no longer available.
     /// </summary>
     [JsonPropertyName("discountNode")]
     public DiscountNode? DiscountNode { get; init; }
 
     /// <summary>
-    /// The ID of the discount.
+    /// A globally-unique ID for the platform discount. Returns `null` when the discount isn't saved, such as on a calculated draft order from `draftOrderCalculate`.
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; init; }
 
     /// <summary>
-    /// Whether the discount is line, order or shipping level.
+    /// The level that the discount applies at: `line_level` for a product discount, `order_level` for an order discount, or `shipping_level` for a shipping discount.
     /// </summary>
     [JsonPropertyName("presentationLevel")]
     public string PresentationLevel { get; init; } = null!;
 
     /// <summary>
-    /// The short summary of the discount.
+    /// A shorter version of `summary` that describes the discount's value and what it applies to. Returns an empty string when the discount was deleted and is no longer available, or when an app sets its value.
     /// </summary>
     [JsonPropertyName("shortSummary")]
     public string ShortSummary { get; init; } = null!;
 
     /// <summary>
-    /// The summary of the discount.
+    /// A merchant-facing summary of the discount, such as its value, what it applies to, and any prerequisites like a minimum purchase. Returns an empty string when the discount was deleted and is no longer available, or when an app sets its value.
     /// </summary>
     [JsonPropertyName("summary")]
     public string Summary { get; init; } = null!;
 
     /// <summary>
-    /// The name of the discount.
+    /// The title of the discount, as set by the discount that Shopify applied. Every platform discount has a title.
     /// </summary>
     [JsonPropertyName("title")]
     public string Title { get; init; } = null!;
 
     /// <summary>
-    /// The discount total amount in shop currency.
+    /// The total amount that the discount reduces the draft order by, in the shop currency.
     /// </summary>
     [JsonPropertyName("totalAmount")]
     public MoneyV2 TotalAmount { get; init; } = null!;
 
     /// <summary>
-    /// The amount of money discounted, with values shown in both shop currency and presentment currency.
+    /// The total amount that the discount reduces the draft order by, in shop and presentment currencies.
     /// </summary>
     [JsonPropertyName("totalAmountPriceSet")]
     public MoneyBag TotalAmountPriceSet { get; init; } = null!;

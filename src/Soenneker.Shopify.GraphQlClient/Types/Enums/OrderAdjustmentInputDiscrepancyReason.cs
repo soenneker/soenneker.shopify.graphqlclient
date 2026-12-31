@@ -3,27 +3,33 @@
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// Discrepancy reasons for order adjustments.
+/// The reason a merchant gives for a refund discrepancy, passed as `discrepancyReason` to
+/// [`refundCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate).
+/// A refund discrepancy is the difference between the calculated refund amount and the refund's actual
+/// transaction amounts. Shopify records that difference as an order adjustment and stores this reason on it,
+/// which you can read from
+/// [`OrderAdjustment.reason`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderAdjustment#field-OrderAdjustment.fields.reason).
+/// The reason isn't used when the refund fully refunds the order.
 /// </summary>
 public enum OrderAdjustmentInputDiscrepancyReason
 {
     /// <summary>
-    /// The discrepancy reason is restocking.
+    /// The difference is due to restocking. This value only records the reason and doesn't restock inventory. `OrderAdjustment.reason` returns it as `RESTOCK`.
     /// </summary>
     RESTOCK,
 
     /// <summary>
-    /// The discrepancy reason is damage.
+    /// The difference is due to damaged items. `OrderAdjustment.reason` returns it as `DAMAGE`.
     /// </summary>
     DAMAGE,
 
     /// <summary>
-    /// The discrepancy reason is customer.
+    /// The difference is due to a reason related to the customer. `OrderAdjustment.reason` returns it as `CUSTOMER`.
     /// </summary>
     CUSTOMER,
 
     /// <summary>
-    /// The discrepancy reason is not one of the predefined reasons.
+    /// The difference is due to a reason that none of the other values covers. This is the default when `discrepancyReason` is omitted or `null`. `OrderAdjustment.reason` returns it as `REFUND_DISCREPANCY`.
     /// </summary>
     OTHER
 

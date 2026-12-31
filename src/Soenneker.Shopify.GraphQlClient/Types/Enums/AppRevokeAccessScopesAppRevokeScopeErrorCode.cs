@@ -8,37 +8,37 @@ namespace Soenneker.Shopify.GraphQlClient;
 public enum AppRevokeAccessScopesAppRevokeScopeErrorCode
 {
     /// <summary>
-    /// No app found on the access token.
+    /// The request's access token doesn't belong to an app.
     /// </summary>
     MISSINGSOURCEAPP,
 
     /// <summary>
-    /// The application cannot be found.
+    /// No app exists with the requested app ID.
     /// </summary>
     APPLICATIONCANNOTBEFOUND,
 
     /// <summary>
-    /// The requested list of scopes to revoke includes invalid handles.
+    /// One or more of the listed scopes isn't a known access scope handle. Nothing was revoked.
     /// </summary>
     UNKNOWNSCOPES,
 
     /// <summary>
-    /// Required scopes cannot be revoked.
+    /// One or more of the listed scopes is in the app's declared required scopes, or is a read scope that a required write scope implies. Required scopes can't be revoked. Nothing was revoked.
     /// </summary>
     CANNOTREVOKEREQUIREDSCOPES,
 
     /// <summary>
-    /// Already granted implied scopes cannot be revoked.
+    /// One or more of the listed read scopes is granted only because the app holds the matching write scope, for example `read_products` when `write_products` is granted. Revoke the write scope instead. Nothing was revoked.
     /// </summary>
     CANNOTREVOKEIMPLIEDSCOPES,
 
     /// <summary>
-    /// Cannot revoke optional scopes that haven't been declared.
+    /// The app's access scope configuration doesn't declare its required scopes, so the app can't revoke scopes. This happens when the app uses the legacy installation flow (`use_legacy_install_flow`) or doesn't declare a `scopes` field. Nothing was revoked.
     /// </summary>
     CANNOTREVOKEUNDECLAREDSCOPES,
 
     /// <summary>
-    /// App is not installed on shop.
+    /// The app isn't installed on the shop. Nothing was revoked.
     /// </summary>
     APPNOTINSTALLED
 

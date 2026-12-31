@@ -17,7 +17,7 @@ public sealed partial class CustomerAccountAppExtensionPage : CustomerAccountPag
     public string? AppExtensionUuid { get; init; }
 
     /// <summary>
-    /// The date and time when the customer account page was created.
+    /// The date and time when the page was created, in ISO 8601 format.
     /// </summary>
     [JsonPropertyName("createdAt")]
     public DateTimeOffset CreatedAt { get; init; }
@@ -29,19 +29,19 @@ public sealed partial class CustomerAccountAppExtensionPage : CustomerAccountPag
     public string DefaultCursor { get; init; } = null!;
 
     /// <summary>
-    /// A unique, human-friendly string for the customer account page.
+    /// A human-friendly identifier for the page, unique among the shop's customer account pages that aren't deleted. Leading and trailing whitespace is removed, and app extension page handles are stored in lowercase. For a native page, the handle is the last segment of the page's URL in customer accounts, such as `orders`.
     /// </summary>
     [JsonPropertyName("handle")]
     public string Handle { get; init; } = null!;
 
     /// <summary>
-    /// The unique ID for the customer account page.
+    /// A globally-unique ID for the customer account page.
     /// </summary>
     [JsonPropertyName("id")]
     public string Id { get; init; } = null!;
 
     /// <summary>
-    /// The title of the customer account page.
+    /// The page's title. Every page has a title, and leading and trailing whitespace is removed when the page is saved.
     /// </summary>
     [JsonPropertyName("title")]
     public string Title { get; init; } = null!;

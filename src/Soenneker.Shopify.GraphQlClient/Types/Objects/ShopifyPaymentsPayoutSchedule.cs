@@ -5,31 +5,24 @@ using System.Text.Json.Serialization;
 namespace Soenneker.Shopify.GraphQlClient;
 
 /// <summary>
-/// The payment schedule for a payments account.
+/// How often Shopify Payments pays out a merchant's balance, and on which day. Returned by the [`payoutSchedule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount#field-ShopifyPaymentsAccount.fields.payoutSchedule) field of [`ShopifyPaymentsAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount). The `interval` decides which anchor applies: `weeklyAnchor` for weekly payouts and `monthlyAnchor` for monthly payouts. Apps read the schedule to show merchants when funds arrive.
 /// </summary>
 public sealed partial class ShopifyPaymentsPayoutSchedule
 {
     /// <summary>
-    /// The interval at which payouts are sent to the connected bank account.
+    /// How often payouts are sent, as a [`ShopifyPaymentsPayoutInterval`](https://shopify.dev/docs/api/admin-graphql/latest/enums/ShopifyPaymentsPayoutInterval) value. `DAILY` pays out each business day. `WEEKLY` pays out on the day in `weeklyAnchor`. `MONTHLY` pays out on the day in `monthlyAnchor`. `MANUAL` means payouts aren't sent automatically.
     /// </summary>
     [JsonPropertyName("interval")]
     public ShopifyPaymentsPayoutInterval Interval { get; init; }
 
     /// <summary>
-    /// The day of the month funds will be paid out.
-    /// 
-    /// The value can be any day of the month from the 1st to the 31st.
-    /// If the payment interval is set to monthly, this value will be used.
-    /// Payouts scheduled between 29-31st of the month are sent on the last day of shorter months.
+    /// The day of the month that payouts are sent when `interval` is `MONTHLY`, from `1` to `31`. When the value is `29`, `30`, or `31` and a month has fewer days, the payout is sent on the last day of that month. For other intervals, this field isn't used and can be `null`.
     /// </summary>
     [JsonPropertyName("monthlyAnchor")]
     public int? MonthlyAnchor { get; init; }
 
     /// <summary>
-    /// The day of the week funds will be paid out.
-    /// 
-    /// The value can be any weekday from Monday to Friday.
-    /// If the payment interval is set to weekly, this value will be used.
+    /// The day of the week that payouts are sent when `interval` is `WEEKLY`. The value is a weekday from `MONDAY` to `FRIDAY`. For other intervals, this field isn't used and can be `null`.
     /// </summary>
     [JsonPropertyName("weeklyAnchor")]
     public DayOfTheWeek? WeeklyAnchor { get; init; }
